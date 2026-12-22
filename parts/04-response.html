@@ -311,14 +311,21 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
 <script>
 // 파트 파일을 따로 열면 다른 파트의 요소가 없다. 슬라이드 전용 초기화는 요소가 있을 때만 한다.
 const S=[...document.querySelectorAll('.slide')],stage=document.getElementById('stage');
+// TOC는 build.py가 각 파트의 data-title로 채운다: [파일, 파트 이름, [제목…]]. TC는 지금 파트 번호(주소에 .html이 없어도 된다), 합친 파일이면 -1
+const TOC=[["00-opening.html", "시작", ["표지", "목차", "목차 · 지구 한 바퀴"]], ["01-company-infra.html", "회사·인프라", ["간지 · 회사", "회사 소개", "팀 소개", "프로젝트 진행", "인프라 소개"]], ["02-incident.html", "침해사고 개요", ["간지 · 사고", "피해 한 줄", "침해사고 개요", "분석 대상 7대", "초동대응과 증거 보존", "인터뷰"]], ["03-analysis.html", "분석", ["간지 · 분석", "분석 · 공격 흐름", "분석 · 웹 서버 침투", "분석 · DB 조회", "분석 · 사칭 메일", "분석 · PC 감염 ① 압축파일 실행", "분석 · PC 감염 ② 리버스 셸과 정찰", "분석 · RDP 장악과 도구 반입", "분석 · 계정 탈취", "분석 · 권한 상승", "분석 · 워터링 홀", "분석 · 파일 암호화", "분석 · 타임라인", "분석 · 악성코드", "분석 · 악성코드 ② LiOUGKWO.exe", "분석 · IOC", "분석 · 영향", "분석 · 분석 도구", "공격 영상"]], ["04-response.html", "원인·대응", ["간지 · 대응", "원인", "조치 · 재발방지"]], ["05-ai.html", "AI 관제", ["AI 관제 · 표지", "왜 만들었나", "버린 설계 셋 · 네 원칙", "8단계 파이프라인", "로그 수집", "원본 로그 정규화", "AI 판단 프롬프트", "실시간 관제 화면", "분석가에게 넘기기", "이 도구의 자리"]], ["06-closing.html", "마무리", ["마무리"]]],TC=TOC.findIndex(p=>location.pathname.replace(/\.html$/,'').endsWith('/'+p[0].replace(/\.html$/,'')));
+// 발표 전체의 제목 목록. 목차 카드의 GATE 번호와 장수는 이것으로 센다
+const ALL=TC>=0?TOC.flatMap(p=>p[2]):S.map(s=>s.dataset.title);
+// 제목으로 이동. 이 파일에 없으면 그 장이 있는 파트 파일을 연다
+function goTitle(t){const n=S.findIndex(s=>s.dataset.title===t);if(n>=0){i=n;step=0;return show()}
+ const q=TOC.find(p=>p[2].includes(t));if(q)location.href=q[0]+'#'+(q[2].indexOf(t)+1)}
 let last=-1,i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1)),step=0;
 function fit(){const k=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`translate(-50%,-50%) scale(${k})`}
 function frags(s){return [...s.querySelectorAll('.f')]}
 const RP=document.getElementById('rpath'),RD=document.getElementById('rdone'),RL=RP?RP.getTotalLength():0,RPL=document.getElementById('rplane'),RSV=document.getElementById('rsvg');
 const RW=[...document.querySelectorAll('.leg2')].map((c,k)=>{const cx=(k+.5)/document.querySelectorAll('.leg2').length*1112;let best=0,bd=1e9;for(let L=0;L<=RL;L+=2){const d=Math.abs(RP.getPointAtLength(L).x-cx);if(d<bd){bd=d;best=L}}return best});
 if(RP)document.getElementById('rwps').innerHTML=RW.map((L,k)=>{const p=RP.getPointAtLength(L);return `<div class="rwp ${k===1?'r':''}" style="left:${p.x/1112*100}%;top:${p.y}px">${String(k*2+1).padStart(2,'0')}</div>`}).join('');
-document.querySelectorAll('.leg2').forEach((c,k)=>{const t=S.findIndex(x=>x.dataset.title===c.dataset.go);const ds=[...document.querySelectorAll('.leg2')].map(x=>S.findIndex(y=>y.dataset.title===x.dataset.go)),e2=(k<ds.length-1?ds[k+1]:S.length)-1+1,P=v=>String(v).padStart(2,'0');c.querySelector('.lf span').textContent=`GATE ${P(t+1)} – ${P(e2)} · ${e2-t}장`;c.querySelector('.gt').textContent='바로 가기 →';
- c.addEventListener('click',e=>{e.stopPropagation();i=t;step=0;show()})});
+document.querySelectorAll('.leg2').forEach((c,k)=>{const t=ALL.indexOf(c.dataset.go);const ds=[...document.querySelectorAll('.leg2')].map(x=>ALL.indexOf(x.dataset.go)),e2=(k<ds.length-1?ds[k+1]:ALL.length)-1+1,P=v=>String(v).padStart(2,'0');c.querySelector('.lf span').textContent=`GATE ${P(t+1)} – ${P(e2)} · ${e2-t}장`;c.querySelector('.gt').textContent='바로 가기 →';
+ c.addEventListener('click',e=>{e.stopPropagation();goTitle(c.dataset.go)})});
 if(RD)RD.style.strokeDasharray=RL;let RCUR=0,RA=0;
 function rpos(L){const w=RSV.getBoundingClientRect().width/1112||1,p=RP.getPointAtLength(L),q=RP.getPointAtLength(Math.min(RL,L+3)),a=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;
  RPL.style.transform=`translate(${p.x/1112*RSV.parentNode.offsetWidth}px,${p.y}px) rotate(${a}deg)`;RD.style.strokeDashoffset=RL-L}
@@ -329,8 +336,8 @@ function rfly(k){const to=k<0?0:k>=RW.length?RL:RW[k],from=RCUR,T=performance.no
 function infMode(k){document.getElementById('p01-inf').dataset.m=k}
 const W2L=[0,1,2,3].map(k=>document.getElementById('w2l'+k)),W2G=[0,1,2,3].map(k=>document.getElementById('w2gl'+k)),W2N=W2L.map(p=>p?p.getTotalLength():0),W2P=document.getElementById('fpl'),FLY=document.getElementById('fly'),GLEN=[8342, 12061, 8760, 8862],GTOT=GLEN.reduce((a,b)=>a+b);
 W2L.forEach((p,k)=>{if(!p)return;p.style.strokeDasharray=W2G[k].style.strokeDasharray=W2N[k];p.style.strokeDashoffset=W2G[k].style.strokeDashoffset=W2N[k]});
-document.querySelectorAll('.w2c').forEach((c,k,all)=>{const t=S.findIndex(x=>x.dataset.title===c.dataset.go),e=k<all.length-1?S.findIndex(x=>x.dataset.title===all[k+1].dataset.go):S.length,P=v=>String(v).padStart(2,'0');
- c.querySelector('.rg').textContent=`GATE ${P(t+1)} – ${P(e)} · ${e-t}장`;c.addEventListener('click',ev=>{ev.stopPropagation();i=t;step=0;show()})});
+document.querySelectorAll('.w2c').forEach((c,k,all)=>{const t=ALL.indexOf(c.dataset.go),e=k<all.length-1?ALL.indexOf(all[k+1].dataset.go):ALL.length,P=v=>String(v).padStart(2,'0');
+ c.querySelector('.rg').textContent=`GATE ${P(t+1)} – ${P(e)} · ${e-t}장`;c.addEventListener('click',ev=>{ev.stopPropagation();goTitle(c.dataset.go)})});
 let W2T=0,W2A=0,W2U=0;
 function w2set(T){const k=Math.min(3,Math.floor(T)),f=Math.min(1,T-k),p=W2L[k],L=W2N[k]*f,a=p.getPointAtLength(Math.max(0,Math.min(W2N[k],L))),q=p.getPointAtLength(Math.min(W2N[k],L+1.5)),o=p.getPointAtLength(Math.max(0,L-1.5)),ang=Math.atan2(q.y-o.y,q.x-o.x)*180/Math.PI;
  W2P.style.transform=`translate(${a.x}px,${a.y}px) rotate(${ang}deg) scale(1.45)`;
@@ -385,9 +392,9 @@ document.querySelectorAll('.slide:not(.p05) img[data-zoom]').forEach(m=>m.addEve
 ZV.addEventListener('click',zclose);
 addEventListener('keydown',e=>{if(!ZV.classList.contains('on')||!['Escape','ArrowRight','ArrowLeft',' ','Enter','PageDown','PageUp','Backspace','Home'].includes(e.key))return;
  e.preventDefault();e.stopImmediatePropagation();zclose()},true);
-// 작업용 장 바로 가기. TOC는 build.py가 각 파트의 data-title로 채운다: [파일, 파트 이름, [제목…]]
+// 작업용 장 바로 가기 (TOC, TC는 맨 위에 있다)
 // 파트 파일이면 다른 파트는 그 파일의 #장으로 열고, 합친 파일(파일 이름이 TOC에 없음)이면 전체 장 번호로 이동한다.
-const TOC=[["00-opening.html", "시작", ["표지", "목차", "목차 · 지구 한 바퀴"]], ["01-company-infra.html", "회사·인프라", ["간지 · 회사", "회사 소개", "팀 소개", "프로젝트 진행", "인프라 소개"]], ["02-incident.html", "침해사고 개요", ["간지 · 사고", "피해 한 줄", "침해사고 개요", "분석 대상 7대", "초동대응과 증거 보존", "인터뷰"]], ["03-analysis.html", "분석", ["간지 · 분석", "분석 · 공격 흐름", "분석 · 웹 서버 침투", "분석 · DB 조회", "분석 · 사칭 메일", "분석 · PC 감염 ① 압축파일 실행", "분석 · PC 감염 ② 리버스 셸과 정찰", "분석 · RDP 장악과 도구 반입", "분석 · 계정 탈취", "분석 · 권한 상승", "분석 · 워터링 홀", "분석 · 파일 암호화", "분석 · 타임라인", "분석 · 악성코드", "분석 · 악성코드 ② LiOUGKWO.exe", "분석 · IOC", "분석 · 영향", "분석 · 분석 도구", "공격 영상"]], ["04-response.html", "원인·대응", ["간지 · 대응", "원인", "조치 · 재발방지"]], ["05-ai.html", "AI 관제", ["AI 관제 · 표지", "왜 만들었나", "버린 설계 셋 · 네 원칙", "8단계 파이프라인", "로그 수집", "원본 로그 정규화", "AI 판단 프롬프트", "실시간 관제 화면", "분석가에게 넘기기", "이 도구의 자리"]], ["06-closing.html", "마무리", ["마무리"]]],TB=document.getElementById('tocb'),TL=document.getElementById('toc'),TC=TOC.findIndex(p=>location.pathname.endsWith('/'+p[0]));
+const TB=document.getElementById('tocb'),TL=document.getElementById('toc');
 function toc(on){
  if(on){let n=0;TL.innerHTML='<div>'+TOC.map(([f,name,ts],p)=>{if(TC>=0)n=0;const here=TC<0||p===TC;
   return `<section><b>${name}</b>${ts.map(t=>{n++;return `<a href="${here?'':f}#${n}"${here?` data-n="${n}"`:''}${here&&n===i+1?' aria-current="page"':''}><span>${n}</span>${t}</a>`}).join('')}</section>`}).join('')+'</div>'}
