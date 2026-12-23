@@ -902,7 +902,7 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
  </section>
  <script>
  (()=>{
- const RATE=2/1.5; // 재생 속도. 파일이 이미 1.5배속이라 실제의 2배속이 된다
+ let v;const RATE=2/1.5; // 재생 속도. 파일이 이미 1.5배속이라 실제의 2배속이 된다
  // 편 구간(초). 9편 고정, 한 편에 구간을 여러 개 둘 수 있다.
  const CLIPS=[
   {step:1,ranges:[[12,34],[46,78]]},
@@ -1118,7 +1118,10 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
  const ENTER=[16.77,24.6,31.3,48,56.93,61.53,67.13,69.6,77.17,89.83,114.93,124.17,133.9,154.17,158.87,169.1,171.4,177.27,191.07,194.87,196.07,201,213.03,
   261.8,265.3,268.6,279.83,296.2,307.37,332.1,374.8,380.87,430.23,517.4,555.97,574.33,577.3,594.27,674.23,678.4,688.73,701.93,708.7,749.93,757.83,762.3,768.77,772.4,777.57,780.9,
   797.57,811.27,824.13,888.33,908.07,916.67,947.37,957.27,961.6,966.9,973.2];
- const s=document.querySelector('[data-key="p03-video"]'),v=s.querySelector('video'),bar=s.querySelector('.p03-vd-b i'),
+ // 공유용: 영상이 편마다 한 파일이다. V 편마다 <video>, v 지금 편의 것. PIECE 편마다 [원래 영상의 프레임, 파일 안의 프레임](30fps) 조각의 시작
+ // 다른 코드는 모두 원래 영상 시각으로 움직이고, 파일 안 시각은 at()과 file()에서만 바꾼다
+ const PIECE=[[[345,0],[1365,690]],[[2571,0]],[[4545,0],[5655,990]],[[6765,0],[8655,1662]],[[9855,0],[10995,540]],[[11355,0],[12635,420],[12760,538],[15165,753],[16545,1443],[17115,1803],[17745,2163],[20115,2553],[20895,3243]],[[22455,0]],[[23805,0],[24255,396]],[[26205,0],[27165,810],[28365,1320]]];
+ const s=document.querySelector('[data-key="p03-video"]'),V=[s.querySelector('video')],bar=s.querySelector('.p03-vd-b i'),
   cam=s.querySelector('.p03-vd-z'),cv=cam.querySelector('canvas'),g=cv.getContext('2d'),pre=cv.cloneNode(),out=s.querySelector('.p03-vd-f>canvas'),
   map=s.querySelector('.p03-vd-m'),fig=s.querySelector('.p03-vd-a'),
   cap=s.querySelector('.p03-vd-c.now'),st=[...s.querySelectorAll('.st')],all=new URLSearchParams(location.search).has('all'),
@@ -1143,7 +1146,18 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
  let cover=out; // 밀려 나가는 앞 화면: out(복사한 영상 화면) 또는 map(항로 그림)
  function put(e){out.hidden=e!==out;map.hidden=e!==map;cover=e||out;cover.style.translate=map.style.opacity=cam.style.visibility=''}
  let c=0,r=0,run=false,mode='off',dir=0,T=0,shown,then,raf=0,last=0,cur,held,q=[],mv,view=FULL,P=0,goal=0; // P 편 시계(ms), goal 찾는 중인 영상 시각
- const now=()=>mode==='load'&&!cur?goal:Math.max(R()[0],v.currentTime); // 화면을 찾는 동안에는 아직 옛 시각이다
+ for(let k=1;k<CLIPS.length;k++){const e=V[0].cloneNode();e.muted=true;V[k-1].after(e);V.push(e)}
+ V.forEach((e,k)=>{if(k)e.style.cssText='position:absolute;left:0;top:0;opacity:0'});v=V[0];
+ const us=x=>Math.round(x*1e6)/1e6,
+  at=()=>{const f=v.currentTime,[o,l]=PIECE[V.indexOf(v)].filter(x=>x[1]/30<=f+1e-5).pop();return us(f+(o-l)/30)},
+  file=(k,t)=>{const [o,l]=PIECE[k].filter(x=>x[0]/30<=t+1e-5).pop();return us(t-(o-l)/30)},
+  aimAt=t=>{v.currentTime=file(V.indexOf(v),t)},
+  bad=k=>!!V[k]?.error;
+ function load(k){const e=V[k];if(!e)return;if(!e.hasAttribute('src'))e.src=(TC<0?'':'../')+`assets/video/attack-0${k+1}.mp4`;else if(e.error&&k===c)e.load()} // 못 불러온 편은 그 편으로 갈 때만 다시 해 본다
+ function drop(){V.forEach((e,k)=>{if(Math.abs(k-c)>1&&e.style.opacity==='0'&&e.hasAttribute('src')&&!e.error){e.removeAttribute('src');e.load()}})} // 멀리 있는 편은 내려놓는다(지금 보이는 것은 빼고)
+ function use(k){v=V[k];drop();load(k)} // 화면은 새 편의 첫 장면이 준비된 뒤(seeked) 바꾼다
+ function swap(){V.forEach(e=>{e.style.opacity=e===v?'':0});drop()}
+ const now=()=>mode==='load'&&!cur?goal:Math.max(R()[0],at()); // 화면을 찾는 동안에는 아직 옛 시각이다
  function caption(){
   const {step}=CLIPS[c],Q=CUES.filter(x=>x.step===step),t=now(),
    key=mode==='next'?'다음':Q.filter(x=>x.t<=t+.05).pop()||Q[0];
@@ -1153,7 +1167,7 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
   if(key.kst){const e=document.createElement('time');e.textContent=key.kst;b.prepend(e)}
   if(key.evidence==='임시')b.insertAdjacentHTML('beforeend','<small>임시</small>');
   cap.animate({opacity:[0,1]},250)}
- function draw(){clock();caption()}
+ function draw(){clock();caption();if(!all&&(v.readyState>3||mode==='next'))load(c+1)}
  // 확대 카메라. move는 ZOOM_MS 동안 옮기고 look은 바로 놓는다
  function look(a){view=a;const [z,x,y]=a;cam.style.transform=z>1?`scale(${z}) translate(${-x/W*100}%,${-y/H*100}%)`:''}
  function move(to){mv={a:view,b:to,T:0}}
@@ -1243,7 +1257,7 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
   const f=fx.find(([A,B])=>p>=A&&p<B);if(f)p=fwd&&k===c&&f[0]<=P+1?f[1]:f[0]; // 앞으로 가는데 지금 효과의 처음으로 되돌아가면 갇힌다: 그 효과의 끝으로
   const x=segs.filter(x=>x.at<=p).pop(),t=x.e?x.t:x.t+(p-x.at)/1000*RATE;
   hush();put();v.pause();mv=cur=held=null;q=[];T=0;cam.style.translate='';mode='load';
-  if(k!==c){c=k;step=k;show()} // 뼈대의 단계도 맞춘다. c가 이미 k라서 아래 감시는 start를 부르지 않는다
+  if(k!==c){c=k;use(k);step=k;show()}else if(bad(k))load(k) // 뼈대의 단계도 맞춘다. c가 이미 k라서 아래 감시는 start를 부르지 않는다
   r=x.r;P=p;goal=t+.001;
   if(!st[CLIPS[c].step-1].classList.contains('now'))mark();
   freeze();if(!run)for(const a of fig.getAnimations({subtree:true}))a.finish();
@@ -1252,7 +1266,8 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
  // k편의 편 시계 p에서 10초 옮기기. 편의 처음이나 끝을 넘으면 남은 만큼 옆 편에서 잇는다
  function skip(d,k=c,p=P){
   p+=d;
-  if(p<0&&k)p+=CK[--k].len;else if(p>=CK[k].len&&k<CK.length-1)p-=CK[k++].len;
+  if(p<0){let j=k-1;while(bad(j))j--;if(j>=0)p+=CK[k=j].len}
+  else if(p>=CK[k].len){let j=k+1;while(bad(j))j++;if(j<CK.length)p-=CK[k].len,k=j}
   jump(k,p,d>0)}
  function toggle(){if(mode==='end')return start(c,0);run=!run;if(!run){v.pause();hush()}else if(mode==='play')play();freeze()}
  // 타자 시작: 붙기 직전 화면을 뜨고, 덮은 채 영상만 붙은 뒤로 옮긴 다음 q(할 일)를 차례로 한다
@@ -1267,9 +1282,9 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
      {ms:HOLD_MS,f(){cv.hidden=true;if(e.ran)ent||=key(true)}}];
     if(e.still)q.push({ms:ZOOM_MS,on(){move(after(e))}});
     T=0;mode='hold'})};
-  if(v.currentTime>e.t0+.1)seek(e.t0,grab);else grab()}
+  if(at()>e.t0+.1)seek(e.t0,grab);else grab()}
  function play(){mode='play';if(run&&!document.hidden){v.playbackRate=RATE;v.play().catch(()=>{})}}
- function seek(t,f){v.pause();then=f;goal=was=t;if(v.readyState)v.currentTime=t} // 연타하면 then은 마지막 것만 남는다
+ function seek(t,f){v.pause();then=f;goal=was=t;if(v.readyState)aimAt(t)} // 연타하면 then은 마지막 것만 남는다
  // 구간 시작. 앞 구간에서 이어질 때 시작부터 확대할 곳이면 확대된 채로 넘어간다
  function range(k){
   mode='load';r=k;const e=TYPING.find(e=>Math.abs(e.t0-R()[0])<.06);
@@ -1283,7 +1298,7 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
    const [z,x,y]=view;out.getContext('2d').drawImage(cv.hidden?v:cv,...box(x,y,W/z,H/z),0,0,out.width,out.height);
    put(out)}
   if(!d)put();
-  reset();c=k;r=0;P=0;goal=R()[0];run=true;mode='load';dir=d;freeze();
+  reset();c=k;use(k);r=0;P=0;goal=R()[0];run=true;mode='load';dir=d;freeze();
   if(cover.hidden)mark();
   seek(R()[0],()=>{mark();if(cover.hidden)play();else{T=0;mode='slide';slide(0)}});
   audio();if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}}
@@ -1304,17 +1319,26 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
   if(mode!=='load')clock()}
  function tick(){
   if(v.seeking||!v.readyState)return;
-  const t=v.currentTime,[,b]=R(),e=TYPING.find(e=>t>=e.t0&&t<e.t1&&t<b);
+  const t=at(),[,b]=R(),e=TYPING.find(e=>t>=e.t0&&t<e.t1&&t<b);
   sound(Math.min(t,b));
   if(cur&&e!==cur&&t>=cur.t1){if(!e){const a=after(cur);if(a+''!==(mv?.b||view)+'')move(a)}cur=null}
   if(e&&e!==cur){cur=e;if(!e.kind)return begin(e);if(aim(e)+''!==(mv?.b||view)+'')move(aim(e))}
   if(e?.sel&&t>=e.sel&&held!==e){const ms=DRAG_MS-(e.t1-t)/RATE*1000;held=e;if(ms>0){v.pause();q=[{ms}];T=0;mode='hold';return}} // 모자란 만큼 세워 둔다
   if(t>=b||v.ended){
    if(r<CLIPS[c].ranges.length-1)return range(r+1);
-   v.pause();T=0;mode=c<CLIPS.length-1?'next':'end';if(mode==='next'){lit(c+1);put(map);map.style.opacity=0}}
+   v.pause();T=0;mode=c<CLIPS.length-1?'next':'end';if(mode==='next'){load(c+1);lit(c+1);put(map);map.style.opacity=0}}
   draw()}
- v.addEventListener('loadedmetadata',()=>{for(const k of [cv,pre,out]){k.width=v.videoWidth;k.height=v.videoHeight}if(all)v.currentTime=60;else if(mode==='load')v.currentTime=goal});
- v.addEventListener('seeked',()=>{if(v.seeking||!then)return;const f=then;then=null;f()});
+ V.forEach((e,n)=>{
+  e.addEventListener('loadedmetadata',()=>{
+   for(const k of [cv,pre,out])if(k.width!==e.videoWidth||k.height!==e.videoHeight){k.width=e.videoWidth;k.height=e.videoHeight} // 크기를 다시 넣으면 그려 둔 화면이 지워진다
+   if(all)e.currentTime=file(n,60);else if(e===v&&mode==='load')aimAt(goal);else e.currentTime=file(n,CLIPS[n].ranges[0][0])});
+  e.addEventListener('seeked',()=>{if(e!==v||v.seeking||!then)return;swap();const f=then;then=null;f()});
+  // 못 불러온 편은 길이가 없는 것으로 보고 건너뛴다. 옆 편도 미리 알아보고, 그 편에 서 있으면 항로 그림을 거쳐 다음 편으로 간다
+  e.addEventListener('error',()=>{
+   if(!e.error)return;if(n>=c)load(n+1);if(n<=c)load(n-1);
+   if(e!==v||all||mode==='off')return;
+   hush();then=mv=cur=held=null;q=[];cv.hidden=true;look(FULL);cam.style.translate='';put();swap();r=0;T=0;mode=c<CLIPS.length-1?'next':'end';mark();
+   if(mode==='next'){lit(c+1);put(map);if(run)map.style.opacity=0}})});
  // 영상 한 번 누르기: 바로 멈춤/재생. DBL_MS 안에 같은 쪽을 또 누르면 첫 번째를 없던 일로 하고 왼쪽은 10초 뒤로, 오른쪽은 앞으로
  const DBL_MS=350;let tap=null;
  s.querySelector('.p03-vd-f').addEventListener('click',e=>{
@@ -1340,8 +1364,11 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
   const d={ArrowLeft:-1e4,ArrowRight:1e4}[e.key],m=e.code==='KeyM'&&!e.shiftKey;if(!d&&!m&&e.code!=='KeyK')return;
   e.preventDefault();e.stopImmediatePropagation();
   if(d){
+   let k=c;do k+=d>0?1:-1;while(bad(k)); // 그쪽에서 볼 수 있는 가장 가까운 편. 없으면 장을 넘길 자리다
+   const leave=()=>{step=d>0?frags(s).length:0;go(d>0?1:-1)};
+   if(v.error){if(!e.repeat)V[k]?jump(k,d>0?0:CK[k].len+d):leave();return} // 이 편을 못 불러왔으면 →는 다음 편 처음, ←는 앞 편의 끝에서 10초 전
    if(!e.repeat)arrow=e.key;else if(arrow!==e.key)return;
-   if(d>0?mode==='end':!c&&P<=2000){if(!e.repeat)return go(d>0?1:-1);if(d>0)return}
+   if(!V[k]&&(d>0?mode==='end'||mode==='next':P<=2000)){if(!e.repeat)return leave();if(d>0)return}
    skip(d)}
   else if(e.repeat)return;else if(!m)toggle();
   else{mute=!mute;if(mute)hush();try{sessionStorage.setItem('p03-mute',mute?'1':'0')}catch{}}},true);
@@ -1352,7 +1379,7 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
   const k=Math.min(+s.dataset.m,CLIPS.length-1);
   if(mode==='off')start(k,0);else if(k!==c)start(k,k>c?1:-1)}).observe(s,{attributeFilter:['class','data-m']});
  // 영상은 파일 밖에 둔다. 파트 파일은 parts/ 안이라 한 칸 위, 합친 파일(TC=-1)은 바로 옆
- addEventListener('DOMContentLoaded',()=>{v.src=(TC<0?'':'../')+'attack_sharp.mp4'});
+ addEventListener('DOMContentLoaded',()=>load(c));
  })();
  </script>
 
