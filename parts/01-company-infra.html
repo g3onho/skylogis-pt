@@ -171,33 +171,6 @@ html,body{height:100%;background:#DCEAF5;font-family:"PretendardSub",Pretendard,
 .slide:not(.p05) .leg2 .lf{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding-top:9px;border-top:1px solid var(--line);font-size:12px;color:var(--mute);font-weight:700}
 .slide:not(.p05) .leg2 .lf u{text-decoration:none;font:800 12px/1 "PretendardSub",Pretendard;color:var(--navy);background:var(--sky3);padding:5px 8px;border-radius:6px}
 .slide:not(.p05) .stepm{display:none}
-.slide:not(.p05) .bps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
-.slide:not(.p05) .bp{position:relative;background:#fff;border-radius:18px;box-shadow:0 14px 34px #12355b1c;overflow:hidden;display:flex;flex-direction:column;height:432px}
-.slide:not(.p05) .bp.f{transform:translateY(30px) rotate(-1.2deg)}.slide:not(.p05) .bp.f.show{transform:none}
-.slide:not(.p05) .bh{display:flex;justify-content:space-between;background:var(--navy);color:#fff;padding:13px 18px;font:800 11.5px/1 "PretendardSub",Pretendard;letter-spacing:.16em}
-.slide:not(.p05) .bp.cap .bh{background:linear-gradient(90deg,#12355B,#1E4E80)}.slide:not(.p05) .bp.cap .bh span:first-child:after{content:" ★";color:#F0C36A}
-.slide:not(.p05) .bm{padding:16px 20px 10px;flex:1}
-.slide:not(.p05) .bn small,.slide:not(.p05) .bf small,.slide:not(.p05) .bg small{display:block;font:800 10px/1 "PretendardSub",Pretendard;letter-spacing:.16em;color:var(--mute);margin-bottom:5px}
-.slide:not(.p05) .bn b{display:block;font:700 38px/1.1 "GmarketSans","PretendardSub",Pretendard;color:var(--navy);letter-spacing:-.02em}
-.slide:not(.p05) .bn i{display:block;font-style:normal;font-size:15px;font-weight:700;color:var(--sky);margin-top:6px}
-.slide:not(.p05) .bp.cap .bn i{color:#B7791F}
-.slide:not(.p05) .bf{display:grid;grid-template-columns:1.1fr .7fr 1.2fr;gap:8px;margin:14px 0 12px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.slide:not(.p05) .bf b{font:800 15px/1.2 "PretendardSub",Pretendard;color:var(--navy)}
-.slide:not(.p05) .bm ul{list-style:none}.slide:not(.p05) .bm li{font-size:14px;color:var(--ink);line-height:1.35;padding:4px 0 4px 16px;position:relative}
-.slide:not(.p05) .bm li:before{content:"";position:absolute;left:2px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--sky2)}
-.slide:not(.p05) .bs{position:relative;display:flex;align-items:center;gap:14px;padding:14px 20px 16px;border-top:2px dashed var(--line);background:#F8FBFE}
-.slide:not(.p05) .bs:before,.slide:not(.p05) .bs:after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--bg)}
-.slide:not(.p05) .bs:before{left:-11px}.slide:not(.p05) .bs:after{right:-11px}
-.slide:not(.p05) .bc{flex:1;height:38px;background:repeating-linear-gradient(90deg,var(--navy) 0 2px,transparent 2px 4px,var(--navy) 4px 7px,transparent 7px 9px,var(--navy) 9px 10px,transparent 10px 13px);opacity:.85;border-radius:2px}
-.slide:not(.p05) .bg{text-align:right}.slide:not(.p05) .bg b{display:block;font:800 16px/1.1 "PretendardSub",Pretendard;color:var(--navy);letter-spacing:.04em}.slide:not(.p05) .bg small:last-child{margin:4px 0 0;letter-spacing:.02em;font-weight:700}
-.slide:not(.p05) .bh{border-radius:18px 18px 0 0}.slide:not(.p05) .bs{border-radius:0 0 18px 18px}
-.slide.tear.slide:not(.p05) .bp{overflow:visible}
-.slide.tear.slide:not(.p05) .bs{transform-origin:0 0;animation:bpTear .85s cubic-bezier(.5,0,.75,.2) forwards}
-.slide.tear.slide:not(.p05) .bp:nth-child(2) .bs{animation-delay:.12s}.slide.tear.slide:not(.p05) .bp:nth-child(3) .bs{animation-delay:.24s}
-@keyframes bpTear{0%{transform:none}22%{transform:rotate(3deg)}100%{transform:translate(24px,260px) rotate(20deg);opacity:0}}
-.slide:not(.p05) .bp:after{content:"BOARDED";position:absolute;right:20px;top:205px;font:800 17px/1 "PretendardSub",Pretendard;letter-spacing:.2em;color:var(--sky);border:3px solid var(--sky);border-radius:8px;padding:8px 12px;transform:rotate(-12deg) scale(1.8);opacity:0;pointer-events:none}
-.slide.tear.slide:not(.p05) .bp:after{animation:bpStamp .35s .5s cubic-bezier(.3,1.6,.5,1) forwards}.slide.tear.slide:not(.p05) .bp:nth-child(2):after{animation-delay:.62s}.slide.tear.slide:not(.p05) .bp:nth-child(3):after{animation-delay:.74s}
-@keyframes bpStamp{to{opacity:.92;transform:rotate(-12deg) scale(1)}}
 .hint{position:fixed;right:14px;bottom:10px;font-size:12px;color:#5B708999}
 /* 보고서 사진 눌러서 확대: img[data-zoom] (AI 파트 제외). 아직 안 나타난 단계(.f) 사진은 클릭을 넘김으로 보낸다 */
 .slide:not(.p05) img[data-zoom]{cursor:zoom-in}.slide:not(.p05) .f:not(.show) img[data-zoom]{pointer-events:none}
@@ -262,6 +235,24 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
 .p01 .p01-ar>div:not(:first-child)::before{left:-.8em;font-size:1.2em;margin-left:0}
 .p01 .p01-bl{list-style:none}.p01 .p01-bl li{padding:.12em 0 .12em .8em;position:relative}
 .p01 .p01-bl li::before{content:"";position:absolute;left:0;top:.75em;width:.3em;height:.3em;border-radius:50%;background:var(--sky)}
+/* 4주 일정: 막대는 --s(시작일)~--e(끝일), 12월 날짜. 진행 중인 줄의 끝은 .p01-gt의 --today 하나로 바꾼다 */
+.p01 .p01-gt{--w:236px;--today:23;flex:1;min-height:0;position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px 22px 10px 20px;box-shadow:0 6px 20px #12355b0d;color:var(--ink)}
+.p01 .p01-lg{position:absolute;right:84px;top:138px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--ink)}
+.p01 .p01-lg i{width:34px;height:14px;border-radius:4px;border:1.5px solid var(--navy);background:#fff}.p01 .p01-lg i.a{margin-left:14px;border:0;background:var(--sky)}
+.p01 .p01-bgd{position:absolute;left:calc(20px + var(--w));right:22px;top:32px;bottom:10px}
+.p01 :is(.p01-bgd,.p01-ga) i{position:absolute;left:calc((var(--s) - 2)/27*100%);width:calc((var(--e) - var(--s) + 1)/27*100%)}
+.p01 .p01-bgd i{top:0;bottom:0;background:var(--sky3)}
+.p01 .p01-bgd b{position:absolute;right:-6px;top:-24px;bottom:0;padding-right:8px;border-right:2px solid var(--navy);font-size:15px;line-height:20px;color:var(--navy)}
+.p01 .p01-dy{position:relative;display:grid;grid-template-columns:repeat(27,1fr);margin-left:var(--w);height:28px;align-items:center;font-size:12px;color:var(--mute)}
+.p01 .p01-dy>*{justify-self:center}.p01 .p01-dy b{font-size:13px;color:var(--navy);letter-spacing:-.03em}
+.p01 .p01-gw{position:relative;flex:1 1 auto;display:grid;grid-template-columns:var(--w) 1fr;align-items:center;border-top:1px solid var(--line);padding:4px 0;font-size:14px;line-height:1.3}
+.p01 .p01-gw strong{display:block;font-size:17px;color:var(--navy)}
+.p01 .p01-ga{position:relative;height:42px;font-style:normal}
+.p01 .p01-ga i{height:18px;border-radius:5px;font-style:normal}
+.p01 .p01-ga .pl{top:1px;border:1.5px solid var(--navy);background:#fff}
+.p01 .p01-ga .ac{top:23px;background:var(--sky)}
+.p01 .p01-ga .op{border-radius:5px 0 0 5px;padding-left:10px;font-weight:700;line-height:18px;white-space:nowrap}
+.p01 .p01-ga em{position:absolute;left:calc(9/27*100% + 8px);top:21px;font-style:normal;font-weight:800;font-size:16px;line-height:22px;color:var(--navy);white-space:nowrap}
 @media screen{
 .p01:not([data-m="99"]) .p01-box{display:block}
 .p01:not([data-m="99"]) .p01-pn{position:absolute;inset:20px 32px;font-size:21px;line-height:1.4;opacity:0;visibility:hidden}
@@ -301,6 +292,39 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
 .p01 .p01-inf:not([data-m="0"]) .z{opacity:.4}
 .p01 .p01-inf[data-m="3"] :is(.r,.bad){opacity:1}}
 @media print{.p01 .p01-inf .p01-md:nth-of-type(1){display:block}}
+/* 실제 환경: 왼쪽 사진(664x445)과 번호, 오른쪽 설명. 번호 위치 --x --y는 사진 크기의 %, 화면 글자와 로고를 피한 자리 */
+.p01 .p01-env{display:grid;grid-template-columns:664px 1fr;gap:32px}
+.p01 .p01-ph{position:relative}.p01 .p01-ph img{display:block;width:100%;border-radius:16px}
+.p01 .p01-env b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sky);color:#fff;font:700 16px/30px "PretendardSub",Pretendard;text-align:center}
+.p01 .p01-ph b{position:absolute;left:var(--x);top:var(--y);margin:-15px;box-shadow:0 0 0 3px #fff}
+.p01 .p01-env ol{list-style:none;display:flex;flex-direction:column;justify-content:space-between}
+.p01 .p01-env li{display:flex;gap:14px;font-size:16px;line-height:1.4;color:var(--ink)}
+.p01 .p01-env strong{font-size:21px;color:var(--navy)}.p01 .p01-env small{font-size:15px;font-weight:600;color:var(--mute);margin-left:10px}
+/* 팀 소개: 옆으로 긴 탑승권을 위아래로 쌓는다. 왼쪽 본권(.bh 띠 + .bm), 오른쪽 뜯는 쪽(.bs) */
+.slide:not(.p05) .bps{--stub:226px;--band:30px;display:grid;gap:12px}
+.slide:not(.p05) .bp{display:grid;grid-template:var(--band) 1fr/1fr var(--stub);height:142px;border-radius:18px;box-shadow:0 6px 18px #12355b1c}
+.slide:not(.p05) .bp.f{transform:translateY(30px) rotate(-1.2deg)}.slide:not(.p05) .bp.f.show{transform:none}
+/* 절취선 위아래 반원 홈은 양쪽 조각을 실제로 파낸다(벌어져도 자연스럽게) */
+.slide:not(.p05) .bh{display:flex;justify-content:space-between;align-items:center;background:var(--navy);color:#fff;padding:0 22px;font:800 14px/1 "PretendardSub",Pretendard;letter-spacing:.16em;border-radius:18px 0 0 0;-webkit-mask:radial-gradient(circle at 100% 0,transparent 9px,#000 9.5px);mask:radial-gradient(circle at 100% 0,transparent 9px,#000 9.5px)}
+.slide:not(.p05) .cap .bh{background:linear-gradient(90deg,#12355B,#1E4E80)}.slide:not(.p05) .cap .bh span:first-child:after{content:" ★";color:#F0C36A}
+.slide:not(.p05) .bm{display:grid;grid-template-columns:172px 270px 1fr;align-items:center;background:#fff;padding:0 14px 0 22px;border-radius:0 0 0 18px;-webkit-mask:radial-gradient(circle at 100% 100%,transparent 9px,#000 9.5px);mask:radial-gradient(circle at 100% 100%,transparent 9px,#000 9.5px)}
+.slide:not(.p05) .bn small,.slide:not(.p05) .bf small,.slide:not(.p05) .bg small{display:block;font:800 12px/1 "PretendardSub",Pretendard;letter-spacing:.16em;color:var(--mute);margin-bottom:6px}
+.slide:not(.p05) .bn b{display:block;font:700 38px/1.1 "GmarketSans","PretendardSub",Pretendard;color:var(--navy);letter-spacing:-.03em}
+.slide:not(.p05) .bn i{display:block;font-style:normal;font-size:15px;line-height:1.2;font-weight:700;color:var(--sky);margin-top:3px}.slide:not(.p05) .cap .bn i{color:#B7791F}
+.slide:not(.p05) .bf{display:grid;grid-template-columns:92px 54px 1fr;gap:8px;padding:14px 0 14px 18px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.slide:not(.p05) .bf b{font:800 16px/1.2 "PretendardSub",Pretendard;color:var(--navy);white-space:nowrap}
+.slide:not(.p05) .bm ul{list-style:none;display:grid;grid-template:repeat(3,auto)/190px auto;grid-auto-flow:column;justify-content:start;column-gap:14px;padding-left:16px}
+.slide:not(.p05) .bm li{font-size:14px;line-height:1.35;padding:4px 0 4px 14px;position:relative;white-space:nowrap}
+.slide:not(.p05) .bm li:before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--sky2)}
+.slide:not(.p05) .bs{will-change:transform;grid-area:1/2/3/3;position:relative;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 20px 0 22px;background:#F8FBFE;border-top:var(--band) solid var(--navy);border-radius:0 18px 18px 0;-webkit-mask:radial-gradient(circle at 0 0,transparent 9px,#000 9.5px) top/100% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 9px,#000 9.5px) bottom/100% 50% no-repeat;mask:radial-gradient(circle at 0 0,transparent 9px,#000 9.5px) top/100% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 9px,#000 9.5px) bottom/100% 50% no-repeat;mask-origin:border-box;mask-clip:border-box}
+.slide:not(.p05) .cap .bs{border-top-color:#1E4E80}
+.slide:not(.p05) .bs:before{content:"";position:absolute;left:0;top:calc(12px - var(--band));bottom:12px;border-left:2px dashed var(--sky2)}
+.slide:not(.p05) .bc{height:40px;background:repeating-linear-gradient(90deg,var(--navy) 0 2px,transparent 2px 4px,var(--navy) 4px 7px,transparent 7px 9px,var(--navy) 9px 10px,transparent 10px 13px);opacity:.85;border-radius:2px}
+.slide:not(.p05) .bg{display:grid;grid-template-columns:1fr auto;align-items:end}.slide:not(.p05) .bg b{grid-area:2/1;font:800 18px/1 "PretendardSub",Pretendard;color:var(--navy);letter-spacing:.04em}
+.slide:not(.p05) .bg small:last-child{grid-area:2/2;margin:0;font-size:14px;letter-spacing:.02em;font-weight:700}
+/* 넘길 때: 오른쪽 조각만 10px 떨어지고 200ms 뒤 다음 장(_frame.html go()). 다시 들어오면 show()가 붙인다 */
+@media screen{.slide.tear.slide:not(.p05) .bs{transform:translateX(10px);transition:transform .18s ease-out}}
+@media print{.slide:not(.p05) .bp.f{opacity:1;transform:none}}
 </style>
  <section class="slide photo" data-title="간지 · 회사" style="background-image:url(../assets/photo/photo-cargo.jpg)"><div class="in">
   <div class="sn">01</div><div class="eyebrow">Company</div><h1>하늘길로 잇는<br><em>종합물류</em></h1><p class="lead">택배 · 3PL · 운송 중개, 거래처 2,000개사의 물류를 잇는 하늘로지스</p></div></section>
@@ -308,11 +332,11 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
  <!-- 3 회사 소개 -->
  <section class="slide" data-title="회사 소개">
   <div class="eyebrow">01 · Company</div><h2>하늘로지스 <em>Sky Logis</em></h2>
-  <div class="grid" style="grid-template-columns:1.3fr 1fr 1fr 1fr">
-   <div class="card f"><div class="k">BUSINESS</div><h3>중견 종합물류</h3><p>택배 배송 · 3PL 창고 · 기업 간 운송 중개<br>하늘그룹 물류 자회사 (지분 100%)</p></div>
+  <div class="grid" style="grid-template-columns:max-content 1fr 1fr max-content;grid-template-rows:162.6px">
+   <div class="card f"><div class="k">GROUP</div><h3 style="line-height:28px">하늘그룹</h3><p>지주회사 · 하늘로지스 지분 100%<br>자회사의 월간 · 연간 결산을 받는 모기업</p></div>
+   <div class="card f"><div class="k">BUSINESS</div><h3 style="line-height:28px">중견 종합물류</h3><p>택배 배송 · 3PL 창고<br>기업 간 운송 중개</p></div>
    <div class="card f"><div class="k">STAFF</div><div class="big">120<small>명</small></div></div>
    <div class="card f"><div class="k">PARTNERS</div><div class="big">2,000<small>개사</small></div></div>
-   <div class="card f"><div class="k">HUB</div><div class="big" style="font-size:40px">ICN01<br>EUM02</div></div>
   </div>
   <div class="card f" style="margin-top:20px">
    <div class="k">HISTORY</div>
@@ -385,6 +409,22 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
      <div class="p01-ln"><b>지침</b><div class="p01-gr"><div><strong>조직도</strong></div><div><strong>R&amp;R</strong></div><div><strong>비상연락망</strong></div><div><strong>등급 기준</strong></div><div><strong>사고대응 프로세스</strong></div></div></div>
      <div class="p01-ln"><b>매뉴얼</b><div class="p01-gr"><div><strong>유형별 대응 매뉴얼</strong></div></div></div></div></div>
   </div><i class="f stepm"></i><i class="f stepm"></i><i class="f stepm"></i><i class="f stepm"></i><i class="f stepm"></i>
+ </section>
+
+ <!-- 4주 일정 (계획: docs wbs-schedule §2·§3, 실제: 공격 3.1~3.5, 분석은 앞 장). 단계 넘기기 없음 -->
+ <section class="slide p01 p01-col" data-title="4주 일정">
+  <div class="eyebrow">01 · Schedule</div><h2 class="p01-h">4주 <em>일정</em></h2>
+  <div class="p01-lg"><i></i>계획<i class="a"></i>실제</div>
+  <div class="p01-gt">
+   <div class="p01-bgd"><i style="--s:5;--e:6"></i><i style="--s:12;--e:13"></i><i style="--s:19;--e:20"></i><i style="--s:25;--e:27"></i><b>제출·발표</b></div>
+   <div class="p01-dy"><b>12/02</b><span>3</span><span>4</span><span>5</span><span>6</span><b>12/07</b><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><b>12/14</b><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><b>12/21</b><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><b>12/28</b></div>
+   <div class="p01-gw"><div><strong>기획</strong>전원</div><div class="p01-ga"><i class="pl" style="--s:2;--e:4"></i><i class="ac" style="--s:2;--e:4"></i></div></div>
+   <div class="p01-gw"><div><strong>피해 환경 구축</strong>심수용 방화벽·Windows<br>최락영 SIEM·DB<br>구건호 AWS·포털</div><div class="p01-ga"><i class="pl" style="--s:3;--e:11"></i><i class="ac" style="--s:3;--e:10"></i></div></div>
+   <div class="p01-gw"><div><strong>공격 수행</strong>심수용</div><div class="p01-ga"><i class="pl" style="--s:14;--e:16"></i><i class="ac" style="--s:10;--e:10"></i><em>계획보다 4일 앞당김 (12/14 → 12/10)</em></div></div>
+   <div class="p01-gw"><div><strong>사고 대응·분석</strong>최락영 (전원 참여)</div><div class="p01-ga"><i class="pl" style="--s:16;--e:21"></i><i class="ac" style="--s:11;--e:18"></i></div></div>
+   <div class="p01-gw"><div><strong>재발방지 검증</strong>심수용 (전원 참여)</div><div class="p01-ga"><i class="pl" style="--s:21;--e:23"></i><i class="ac op" style="--s:21;--e:var(--today)">진행 중</i></div></div>
+   <div class="p01-gw"><div><strong>ISMS 지침·매뉴얼</strong>심수용 (전원 참여)</div><div class="p01-ga"><i class="pl" style="--s:21;--e:28"></i><i class="ac op" style="--s:21;--e:var(--today)">진행 중</i></div></div>
+  </div>
  </section>
 
  <!-- 인프라 구조도: 보고서 1.2 구성도(assets/report/1.2-infra-architecture.png)를 옮긴 그림.
@@ -466,7 +506,7 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
      <text x="682" y="278" class="n">SKY-FW01</text><text x="682" y="295" class="p">pfSense + Suricata</text><text x="682" y="312" class="v">wg0: 10.99.0.2</text>
      <path class="w" d="M708 239H838" marker-start="url(#p01-a)" marker-end="url(#p01-a)"/><text x="753" y="231" class="k">em2 (.1)</text><text x="753" y="256" class="p">3306·5000·25</text>
      <path d="M841 226h42v26h-42z" fill="#fff" stroke="#1e293b" stroke-width="1.5"/><path class="i" style="stroke-width:1.2" d="M848 235h26M870 232l4 3-4 3M876 243h-26M854 240l-4 3 4 3"/>
-     <text x="862" y="270" class="n">L2 Switch</text><text x="862" y="287" class="s">VLAN / Segment</text>
+     <text x="862" y="270" class="n">가상 스위치</text><text x="862" y="287" class="s">VLAN / Segment</text>
      <path class="w" d="M884 239H922"/>
     </g>
     <!-- 업무망 -->
@@ -503,6 +543,22 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
   </div><i class="f stepm"></i><i class="f stepm"></i><i class="f stepm"></i>
  </section>
 
+ <!-- 실제 환경: 사진은 KakaoTalk 원본을 잘라 부가 정보를 지운 사본. 단계 넘기기 없음 -->
+ <section class="slide p01 p01-col" data-title="실제 환경">
+  <div class="eyebrow">02 · Infrastructure</div><h2 class="p01-h">실제로 만든 <em>환경</em></h2>
+  <div class="p01-env">
+   <div class="p01-ph"><img src="../assets/photo/env-desk.jpg" alt="책상 위에 놓인 실습 장비"><b style="--x:37.5%;--y:45.5%">1</b><b style="--x:81.7%;--y:55.2%">2</b><b style="--x:60%;--y:59.9%">3</b><b style="--x:31.2%;--y:17%">4</b><b style="--x:41.6%;--y:10.5%">5</b><b style="--x:85.6%;--y:25.9%">6</b></div>
+   <ol>
+    <li><b>1</b><div><strong>사내 장비 6대</strong><small>노트북 1</small><br>SKY-FW01 · DC01 · DB01 · API01 · FS01 · PC01</div></li>
+    <li><b>2</b><div><strong>SKY-SIEM01</strong><small>노트북 2</small><br>Wazuh로 보안 로그 수집 · 관제</div></li>
+    <li><b>3</b><div><strong>관제망 L2 스위치</strong><small>공유기</small><br>폐쇄 관제망 유선 연결</div></li>
+    <li><b>4</b><div><strong>Kali Linux</strong><small>공격자 PC</small><br>모의 공격을 실행한 장비</div></li>
+    <li><b>5</b><div><strong>배송 포털</strong><small>AWS</small><br>skylogis-web-ec2 · 배송 조회 · 양식 배포</div></li>
+    <li><b>6</b><div><strong>SKY-AI01</strong><small>AI 서버</small><br>대응 단계에서 추가, 로그 분석 · 티켓 생성</div></li>
+   </ol>
+  </div>
+ </section>
+
 <!--/PART--> <div id="foot"><span>SKY LOGIS · Incident Response</span><span id="pg"></span></div>
 </div>
 <div class="hint">← → / Space · F 전체화면</div>
@@ -513,7 +569,7 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
 // 파트 파일을 따로 열면 다른 파트의 요소가 없다. 슬라이드 전용 초기화는 요소가 있을 때만 한다.
 const S=[...document.querySelectorAll('.slide')],stage=document.getElementById('stage');
 // TOC는 build.py가 각 파트의 data-title로 채운다: [파일, 파트 이름, [제목…]]. TC는 지금 파트 번호(주소에 .html이 없어도 된다), 합친 파일이면 -1
-const TOC=[["00-opening.html", "시작", ["표지", "목차"]], ["01-company-infra.html", "회사·인프라", ["간지 · 회사", "회사 소개", "팀 소개", "프로젝트 진행", "인프라 소개"]], ["02-incident.html", "침해사고 개요", ["간지 · 사고", "피해 한 줄", "침해사고 개요", "분석 대상 7대", "초동대응과 증거 보존", "인터뷰"]], ["03-analysis.html", "분석", ["간지 · 분석", "분석 · 공격 흐름", "분석 · 웹 서버 침투", "분석 · DB 조회", "분석 · 사칭 메일", "분석 · PC 감염 ① 압축파일 실행", "분석 · PC 감염 ② 리버스 셸과 정찰", "분석 · RDP 장악과 도구 반입", "분석 · 계정 탈취", "분석 · 권한 상승", "분석 · 워터링 홀", "분석 · 파일 암호화", "분석 · 타임라인", "분석 · 악성코드", "분석 · 악성코드 ② LiOUGKWO.exe", "분석 · IOC", "분석 · 영향", "분석 · 분석 도구", "공격 영상"]], ["04-response.html", "원인·대응", ["간지 · 대응", "기술적 원인", "관리적 원인", "조치", "재발방지 검증"]], ["05-ai.html", "AI 관제", ["AI 관제 · 표지", "왜 만들었나", "버린 설계 셋 · 네 원칙", "8단계 파이프라인", "로그 수집", "원본 로그 정규화", "AI 판단 프롬프트", "실시간 관제 화면", "분석가에게 넘기기", "이 도구의 자리"]], ["06-closing.html", "마무리", ["마무리"]]],TC=TOC.findIndex(p=>location.pathname.replace(/\.html$/,'').endsWith('/'+p[0].replace(/\.html$/,'')));
+const TOC=[["00-opening.html", "시작", ["표지", "목차"]], ["01-company-infra.html", "회사·인프라", ["간지 · 회사", "회사 소개", "팀 소개", "프로젝트 진행", "4주 일정", "인프라 소개", "실제 환경"]], ["02-incident.html", "침해사고 개요", ["간지 · 사고", "피해 한 줄", "침해사고 개요", "분석 대상 7대", "초동대응과 증거 보존", "인터뷰"]], ["03-analysis.html", "분석", ["간지 · 분석", "분석 · 공격 흐름", "분석 · 웹 서버 침투", "분석 · DB 조회", "분석 · 사칭 메일", "분석 · PC 감염 ① 압축파일 실행", "분석 · PC 감염 ② 리버스 셸과 정찰", "분석 · RDP 장악과 도구 반입", "분석 · 계정 탈취", "분석 · 권한 상승", "분석 · 워터링 홀", "분석 · 파일 암호화", "분석 · 타임라인", "분석 · 악성코드", "분석 · 악성코드 ② LiOUGKWO.exe", "분석 · IOC", "분석 · 영향", "분석 · 분석 도구", "공격 영상"]], ["04-response.html", "원인·대응", ["간지 · 대응", "기술적 원인", "관리적 원인", "조치", "재발방지 검증"]], ["05-ai.html", "AI 관제", ["AI 관제 · 표지", "왜 만들었나", "버린 설계 셋 · 네 원칙", "8단계 파이프라인", "로그 수집", "원본 로그 정규화", "AI 판단 프롬프트", "실시간 관제 화면", "분석가에게 넘기기", "이 도구의 자리"]], ["06-closing.html", "마무리", ["마무리"]]],TC=TOC.findIndex(p=>location.pathname.replace(/\.html$/,'').endsWith('/'+p[0].replace(/\.html$/,'')));
 // 발표 전체의 제목 목록. 목차 카드의 GATE 번호와 장수는 이것으로 센다
 const ALL=TC>=0?TOC.flatMap(p=>p[2]):S.map(s=>s.dataset.title);
 // 제목으로 이동. 이 파일에 없으면 그 장이 있는 파트 파일을 연다
@@ -540,7 +596,7 @@ let TEAR=0;
 const RDEF=document.querySelector('#route .from').textContent+'|'+document.querySelector('#route .to').textContent,FDEF=document.querySelector('#foot span').textContent;
 function show(){
  S.forEach((s,n)=>{s.classList.toggle('on',n===i);s.classList.toggle('past',n<i)});
- const s=S[i];frags(s).forEach((f,n)=>f.classList.toggle('show',n<step));
+ const s=S[i];s.classList.remove('tear');frags(s).forEach((f,n)=>f.classList.toggle('show',n<step));
  const [rf,rt]=(s.dataset.route||RDEF).split('|');document.querySelector('#route .from').textContent=rf;document.querySelector('#route .to').textContent=rt;
  document.querySelector('#foot span').textContent=s.dataset.foot||FDEF;
  const p=S.length>1?i/(S.length-1)*100:0;
@@ -559,7 +615,7 @@ function show(){
 function go(d){
  const fs=frags(S[i]);
  if(TEAR)return;
- if(d>0&&step>=fs.length&&S[i].dataset.title==='팀 소개'&&i+1<S.length){const sl=S[i];TEAR=1;sl.classList.add('tear');setTimeout(()=>{TEAR=0;if(S[i]===sl){i++;step=0;show()}setTimeout(()=>sl.classList.remove('tear'),300)},1250);return}
+ if(d>0&&step>=fs.length&&S[i].dataset.title==='팀 소개'&&i+1<S.length){const sl=S[i];TEAR=1;sl.classList.add('tear');setTimeout(()=>{TEAR=0;if(S[i]===sl){i++;step=0;show()}},200);return}
  if(d>0&&step<fs.length){step++;return show()}
  if(d<0&&step>0&&(step<fs.length||step===fs.length&&'m' in S[i].dataset)){step--;return show()}
  const n=i+d;if(n<0||n>=S.length){const q=TC>=0&&TOC[TC+d];if(q)location.href=q[0]+(d<0?'#'+q[2].length+'e':'');return}i=n;step=d>0?0:frags(S[i]).length;show();

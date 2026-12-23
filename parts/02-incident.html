@@ -171,33 +171,6 @@ html,body{height:100%;background:#DCEAF5;font-family:"PretendardSub",Pretendard,
 .slide:not(.p05) .leg2 .lf{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding-top:9px;border-top:1px solid var(--line);font-size:12px;color:var(--mute);font-weight:700}
 .slide:not(.p05) .leg2 .lf u{text-decoration:none;font:800 12px/1 "PretendardSub",Pretendard;color:var(--navy);background:var(--sky3);padding:5px 8px;border-radius:6px}
 .slide:not(.p05) .stepm{display:none}
-.slide:not(.p05) .bps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
-.slide:not(.p05) .bp{position:relative;background:#fff;border-radius:18px;box-shadow:0 14px 34px #12355b1c;overflow:hidden;display:flex;flex-direction:column;height:432px}
-.slide:not(.p05) .bp.f{transform:translateY(30px) rotate(-1.2deg)}.slide:not(.p05) .bp.f.show{transform:none}
-.slide:not(.p05) .bh{display:flex;justify-content:space-between;background:var(--navy);color:#fff;padding:13px 18px;font:800 11.5px/1 "PretendardSub",Pretendard;letter-spacing:.16em}
-.slide:not(.p05) .bp.cap .bh{background:linear-gradient(90deg,#12355B,#1E4E80)}.slide:not(.p05) .bp.cap .bh span:first-child:after{content:" ★";color:#F0C36A}
-.slide:not(.p05) .bm{padding:16px 20px 10px;flex:1}
-.slide:not(.p05) .bn small,.slide:not(.p05) .bf small,.slide:not(.p05) .bg small{display:block;font:800 10px/1 "PretendardSub",Pretendard;letter-spacing:.16em;color:var(--mute);margin-bottom:5px}
-.slide:not(.p05) .bn b{display:block;font:700 38px/1.1 "GmarketSans","PretendardSub",Pretendard;color:var(--navy);letter-spacing:-.02em}
-.slide:not(.p05) .bn i{display:block;font-style:normal;font-size:15px;font-weight:700;color:var(--sky);margin-top:6px}
-.slide:not(.p05) .bp.cap .bn i{color:#B7791F}
-.slide:not(.p05) .bf{display:grid;grid-template-columns:1.1fr .7fr 1.2fr;gap:8px;margin:14px 0 12px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.slide:not(.p05) .bf b{font:800 15px/1.2 "PretendardSub",Pretendard;color:var(--navy)}
-.slide:not(.p05) .bm ul{list-style:none}.slide:not(.p05) .bm li{font-size:14px;color:var(--ink);line-height:1.35;padding:4px 0 4px 16px;position:relative}
-.slide:not(.p05) .bm li:before{content:"";position:absolute;left:2px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--sky2)}
-.slide:not(.p05) .bs{position:relative;display:flex;align-items:center;gap:14px;padding:14px 20px 16px;border-top:2px dashed var(--line);background:#F8FBFE}
-.slide:not(.p05) .bs:before,.slide:not(.p05) .bs:after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--bg)}
-.slide:not(.p05) .bs:before{left:-11px}.slide:not(.p05) .bs:after{right:-11px}
-.slide:not(.p05) .bc{flex:1;height:38px;background:repeating-linear-gradient(90deg,var(--navy) 0 2px,transparent 2px 4px,var(--navy) 4px 7px,transparent 7px 9px,var(--navy) 9px 10px,transparent 10px 13px);opacity:.85;border-radius:2px}
-.slide:not(.p05) .bg{text-align:right}.slide:not(.p05) .bg b{display:block;font:800 16px/1.1 "PretendardSub",Pretendard;color:var(--navy);letter-spacing:.04em}.slide:not(.p05) .bg small:last-child{margin:4px 0 0;letter-spacing:.02em;font-weight:700}
-.slide:not(.p05) .bh{border-radius:18px 18px 0 0}.slide:not(.p05) .bs{border-radius:0 0 18px 18px}
-.slide.tear.slide:not(.p05) .bp{overflow:visible}
-.slide.tear.slide:not(.p05) .bs{transform-origin:0 0;animation:bpTear .85s cubic-bezier(.5,0,.75,.2) forwards}
-.slide.tear.slide:not(.p05) .bp:nth-child(2) .bs{animation-delay:.12s}.slide.tear.slide:not(.p05) .bp:nth-child(3) .bs{animation-delay:.24s}
-@keyframes bpTear{0%{transform:none}22%{transform:rotate(3deg)}100%{transform:translate(24px,260px) rotate(20deg);opacity:0}}
-.slide:not(.p05) .bp:after{content:"BOARDED";position:absolute;right:20px;top:205px;font:800 17px/1 "PretendardSub",Pretendard;letter-spacing:.2em;color:var(--sky);border:3px solid var(--sky);border-radius:8px;padding:8px 12px;transform:rotate(-12deg) scale(1.8);opacity:0;pointer-events:none}
-.slide.tear.slide:not(.p05) .bp:after{animation:bpStamp .35s .5s cubic-bezier(.3,1.6,.5,1) forwards}.slide.tear.slide:not(.p05) .bp:nth-child(2):after{animation-delay:.62s}.slide.tear.slide:not(.p05) .bp:nth-child(3):after{animation-delay:.74s}
-@keyframes bpStamp{to{opacity:.92;transform:rotate(-12deg) scale(1)}}
 .hint{position:fixed;right:14px;bottom:10px;font-size:12px;color:#5B708999}
 /* 보고서 사진 눌러서 확대: img[data-zoom] (AI 파트 제외). 아직 안 나타난 단계(.f) 사진은 클릭을 넘김으로 보낸다 */
 .slide:not(.p05) img[data-zoom]{cursor:zoom-in}.slide:not(.p05) .f:not(.show) img[data-zoom]{pointer-events:none}
@@ -277,7 +250,7 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
 .p02-imp .sp>.h{transform:translateZ(-2px)}.p02-imp .sp>.h.b{top:auto;bottom:0}
 .p02-imp .lf .h.b{transform:rotateX(180deg)}
 /* 랜섬노트 창: 다 잠긴 뒤 작업 표시줄에서 열리듯 아래에서 올라오고, ←면 아래로 줄어든다. 제자리에서 수량·현황·합계는 가리지 않는다 */
-.p02-imp .nt.nt{position:absolute;left:409.8px;top:431px;width:385px;border-radius:8px;overflow:hidden;background:#fff;border:1.5px solid var(--mute);box-shadow:0 14px 34px #12355b59;transform:translateY(120px) scale(.7);transform-origin:50% 100%;transition:opacity .18s ease-in,transform .18s ease-in}
+.p02-imp .nt.nt{position:absolute;left:378px;top:403px;width:435px;max-height:303px;border-radius:8px;overflow:hidden;background:#fff;border:1.5px solid var(--mute);box-shadow:0 14px 34px #12355b59;transform:translateY(120px) scale(.7);transform-origin:50% 100%;transition:opacity .18s ease-in,transform .18s ease-in}
 .p02-imp .nt.nt.show{transform:none;transition:opacity .15s ease-out,transform .42s cubic-bezier(.36,.7,.3,1)}
 .p02-imp .nt p{font-size:17px;line-height:28px;font-weight:800;color:var(--navy);padding:0 16px;background:var(--sky3)}
 .p02-imp .nt img{display:block;width:100%;aspect-ratio:526/323;object-view-box:inset(2px 236px 120px 15px)}
@@ -495,7 +468,7 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
 // 파트 파일을 따로 열면 다른 파트의 요소가 없다. 슬라이드 전용 초기화는 요소가 있을 때만 한다.
 const S=[...document.querySelectorAll('.slide')],stage=document.getElementById('stage');
 // TOC는 build.py가 각 파트의 data-title로 채운다: [파일, 파트 이름, [제목…]]. TC는 지금 파트 번호(주소에 .html이 없어도 된다), 합친 파일이면 -1
-const TOC=[["00-opening.html", "시작", ["표지", "목차"]], ["01-company-infra.html", "회사·인프라", ["간지 · 회사", "회사 소개", "팀 소개", "프로젝트 진행", "인프라 소개"]], ["02-incident.html", "침해사고 개요", ["간지 · 사고", "피해 한 줄", "침해사고 개요", "분석 대상 7대", "초동대응과 증거 보존", "인터뷰"]], ["03-analysis.html", "분석", ["간지 · 분석", "분석 · 공격 흐름", "분석 · 웹 서버 침투", "분석 · DB 조회", "분석 · 사칭 메일", "분석 · PC 감염 ① 압축파일 실행", "분석 · PC 감염 ② 리버스 셸과 정찰", "분석 · RDP 장악과 도구 반입", "분석 · 계정 탈취", "분석 · 권한 상승", "분석 · 워터링 홀", "분석 · 파일 암호화", "분석 · 타임라인", "분석 · 악성코드", "분석 · 악성코드 ② LiOUGKWO.exe", "분석 · IOC", "분석 · 영향", "분석 · 분석 도구", "공격 영상"]], ["04-response.html", "원인·대응", ["간지 · 대응", "기술적 원인", "관리적 원인", "조치", "재발방지 검증"]], ["05-ai.html", "AI 관제", ["AI 관제 · 표지", "왜 만들었나", "버린 설계 셋 · 네 원칙", "8단계 파이프라인", "로그 수집", "원본 로그 정규화", "AI 판단 프롬프트", "실시간 관제 화면", "분석가에게 넘기기", "이 도구의 자리"]], ["06-closing.html", "마무리", ["마무리"]]],TC=TOC.findIndex(p=>location.pathname.replace(/\.html$/,'').endsWith('/'+p[0].replace(/\.html$/,'')));
+const TOC=[["00-opening.html", "시작", ["표지", "목차"]], ["01-company-infra.html", "회사·인프라", ["간지 · 회사", "회사 소개", "팀 소개", "프로젝트 진행", "4주 일정", "인프라 소개", "실제 환경"]], ["02-incident.html", "침해사고 개요", ["간지 · 사고", "피해 한 줄", "침해사고 개요", "분석 대상 7대", "초동대응과 증거 보존", "인터뷰"]], ["03-analysis.html", "분석", ["간지 · 분석", "분석 · 공격 흐름", "분석 · 웹 서버 침투", "분석 · DB 조회", "분석 · 사칭 메일", "분석 · PC 감염 ① 압축파일 실행", "분석 · PC 감염 ② 리버스 셸과 정찰", "분석 · RDP 장악과 도구 반입", "분석 · 계정 탈취", "분석 · 권한 상승", "분석 · 워터링 홀", "분석 · 파일 암호화", "분석 · 타임라인", "분석 · 악성코드", "분석 · 악성코드 ② LiOUGKWO.exe", "분석 · IOC", "분석 · 영향", "분석 · 분석 도구", "공격 영상"]], ["04-response.html", "원인·대응", ["간지 · 대응", "기술적 원인", "관리적 원인", "조치", "재발방지 검증"]], ["05-ai.html", "AI 관제", ["AI 관제 · 표지", "왜 만들었나", "버린 설계 셋 · 네 원칙", "8단계 파이프라인", "로그 수집", "원본 로그 정규화", "AI 판단 프롬프트", "실시간 관제 화면", "분석가에게 넘기기", "이 도구의 자리"]], ["06-closing.html", "마무리", ["마무리"]]],TC=TOC.findIndex(p=>location.pathname.replace(/\.html$/,'').endsWith('/'+p[0].replace(/\.html$/,'')));
 // 발표 전체의 제목 목록. 목차 카드의 GATE 번호와 장수는 이것으로 센다
 const ALL=TC>=0?TOC.flatMap(p=>p[2]):S.map(s=>s.dataset.title);
 // 제목으로 이동. 이 파일에 없으면 그 장이 있는 파트 파일을 연다
@@ -522,7 +495,7 @@ let TEAR=0;
 const RDEF=document.querySelector('#route .from').textContent+'|'+document.querySelector('#route .to').textContent,FDEF=document.querySelector('#foot span').textContent;
 function show(){
  S.forEach((s,n)=>{s.classList.toggle('on',n===i);s.classList.toggle('past',n<i)});
- const s=S[i];frags(s).forEach((f,n)=>f.classList.toggle('show',n<step));
+ const s=S[i];s.classList.remove('tear');frags(s).forEach((f,n)=>f.classList.toggle('show',n<step));
  const [rf,rt]=(s.dataset.route||RDEF).split('|');document.querySelector('#route .from').textContent=rf;document.querySelector('#route .to').textContent=rt;
  document.querySelector('#foot span').textContent=s.dataset.foot||FDEF;
  const p=S.length>1?i/(S.length-1)*100:0;
@@ -541,7 +514,7 @@ function show(){
 function go(d){
  const fs=frags(S[i]);
  if(TEAR)return;
- if(d>0&&step>=fs.length&&S[i].dataset.title==='팀 소개'&&i+1<S.length){const sl=S[i];TEAR=1;sl.classList.add('tear');setTimeout(()=>{TEAR=0;if(S[i]===sl){i++;step=0;show()}setTimeout(()=>sl.classList.remove('tear'),300)},1250);return}
+ if(d>0&&step>=fs.length&&S[i].dataset.title==='팀 소개'&&i+1<S.length){const sl=S[i];TEAR=1;sl.classList.add('tear');setTimeout(()=>{TEAR=0;if(S[i]===sl){i++;step=0;show()}},200);return}
  if(d>0&&step<fs.length){step++;return show()}
  if(d<0&&step>0&&(step<fs.length||step===fs.length&&'m' in S[i].dataset)){step--;return show()}
  const n=i+d;if(n<0||n>=S.length){const q=TC>=0&&TOC[TC+d];if(q)location.href=q[0]+(d<0?'#'+q[2].length+'e':'');return}i=n;step=d>0?0:frags(S[i]).length;show();
