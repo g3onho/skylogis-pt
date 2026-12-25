@@ -385,6 +385,19 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
 @media screen{:root:not(.p03-all) .p04 .p04-all{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .35s}
 :root:not(.p03-all) .p04[data-m="4"] .p04-all{opacity:1;visibility:visible}
 :root:not(.p03-all) .p04[data-m="4"] .p04-vw>.p03-body{opacity:0;visibility:hidden}}
+/* 재발방지 검증: 사진을 조치 전·조치 후 두 칸으로 */
+.p04 .p03-stack.vf{justify-content:space-evenly;gap:4px;padding:6px 10px}
+.p04 .vf-g{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:0}
+.p04 .vf-g+.vf-g{border-top:1px solid var(--line);padding-top:9px}
+.p04 .vf-h{align-self:stretch;display:flex;align-items:center;gap:10px;margin:0;font-size:16px;line-height:24px;font-weight:700;color:var(--navy)}
+.p04 .vf-h small{font-size:14px;font-weight:500;color:var(--mute);margin-left:4px}
+.slide.p04 .vf-h b,.slide.p04 .p03-focus.vfx .p03-ev ul li>b{flex:none;align-self:start;font:700 14px/22px "PretendardSub",Pretendard!important;border-radius:5px;padding:0 8px;color:#b91c1c;background:#fbeaea}
+.slide.p04 .vf-g.a .vf-h b,.slide.p04 .p03-focus.vfx .p03-ev ul li+li>b{color:#fff;background:#2a5c84}
+.p04 .p03-shots .vf img{width:calc(min(100cqw - 20px,(100cqh - var(--pad,112px))/var(--hh))*var(--w,1))}
+:root:not(.p03-all) .slide.p04 .vfx .p03-ev ul li{display:grid;grid-template-columns:auto 1fr;gap:9px;font-size:16px;line-height:22px;padding:3px 0}
+:root:not(.p03-all) .slide.p04 .vfx .p03-ev ul li:not(:has(b)){display:block}
+.p03-all .p04 .vf-h{display:none}.p03-all .p04 .p03-shots .vf{--pad:34px!important}
+@media print{.p04 .vf-h{display:none}.p04 .p03-shots .vf{--pad:34px!important}}
 /* 전체 보기·인쇄: 왼쪽 목록을 빼고 그때·지금 4묶음을 가로로, 그 아래 표 */
 .p03-all .p04 .p04-vw>.p03-body{flex:none;height:80px;grid-template-columns:1fr;margin-bottom:4px}.p03-all .p04 .p04-vw .p03-facts{display:none}.p03-all .p04 .p04-vw .p03-shots{grid-template:minmax(0,1fr)/repeat(4,minmax(0,1fr))}
 .p03-all .p04 .p04-vw figcaption{display:none}.p03-all .p04 .p04-vw .p03-stack:last-child{--pad:16px!important}.p03-all .p04 .p04-all .p04-tbl td{height:30px;line-height:1.15;font-size:13px;padding-top:0;padding-bottom:0}.p03-all .p04 .p04-all .p04-tbl td img{max-height:26px}.p03-all .p04 .p04-all .p04-tbl td.two img{max-height:13px}
@@ -598,47 +611,72 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
   <div class="eyebrow">08 · Verification</div><h2 class="p03-h">재발방지 <em>검증</em></h2>
   <p class="p03-key">공격에 쓰인 경로를 다시 시도했다. 접속은 막혔고, Log4Shell 시도는 경보로 남았다.</p>
   <div class="p04-vw">
-  <div class="p03-body p03-focus" style="--fs:380px">
+  <div class="p03-body p03-focus vfx" style="--fs:380px">
    <div class="p03-facts">
     <ol class="p03-ev">
      <li><b class="h">1</b><strong>외부 RDP 접속</strong>
-      <ul><li><b>그때</b> 공격 서버가 업무 PC 세션에 접속했다.</li> <li><b>지금</b> pfSense가 3389 접속을 차단했다.</li></ul></li>
+      <ul><li><b>조치 전</b> 공격 서버가 업무 PC 세션에 접속했다.</li> <li><b>조치 후</b> pfSense가 3389 접속을 차단했다.</li></ul></li>
      <li class="f"><b class="h">2</b><strong>웹 서버 → 메일 서버</strong>
-      <ul><li><b>그때</b> 웹 서버에서 피싱 메일을 보냈다.</li> <li><b>지금</b> 메일 서버(25) 연결이 실패했다.</li></ul></li>
+      <ul><li><b>조치 전</b> 웹 서버에서 피싱 메일을 보냈다.</li> <li><b>조치 후</b> 메일 서버(25) 연결이 실패했다.</li></ul></li>
      <li class="f"><b class="h">3</b><strong>svc_backup의 Finance 접근</strong>
-      <ul><li><b>그때</b> 이 계정으로 DC01의 Finance 파일을 암호화했다.</li> <li><b>지금</b> FS01의 Finance 공유 접근이 거부됐다.</li></ul></li>
+      <ul><li><b>조치 전</b> 이 계정으로 DC01의 Finance 파일을 암호화했다.</li> <li><b>조치 후</b> FS01의 Finance 공유 접근이 거부됐다.</li></ul></li>
      <li class="f"><b class="h">4</b><strong>Log4Shell 시도</strong>
-      <ul><li><b>그때</b> JNDI 요청으로 서버에서 명령이 실행됐다.</li> <li><b>지금</b> 시도는 경보로 잡혔고, 패치 뒤에는 통하지 않았다.</li></ul></li>
+      <ul><li><b>조치 전</b> JNDI 요청으로 서버에서 명령이 실행됐다.</li> <li><b>조치 후</b> 시도는 경보로 잡혔고, 패치 뒤에는 통하지 않았다.</li></ul></li>
      <li class="f"><b class="h">5</b><strong>나머지 조치</strong>
-      <ul><li>공격 단계별 전 → 후와 확인 화면</li></ul></li>
+      <ul><li>공격 단계별 조치 전 → 후와 확인 화면</li></ul></li>
     </ol>
    </div>
    <div class="p03-shots g2">
-    <div class="p03-stack" style="--h:0.420;--pad:62px;gap:6px">
-     <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb5-then-rdp-time.png" width="900" height="52" alt="RDP 접속 기록 시각 2026-12-10 18:15:57"></span></figure>
-     <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb5-then-rdp.png" width="520" height="198" alt="10.30.10.20의 EMP-014 RDP 세션 연결 성공" style="--w:0.55"></span><figcaption>그때 · 10.30.10.20이 RDP로 EMP-014 세션 접속 (12/10 18:15)</figcaption></figure>
-     <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb5-e05-04.png" width="1290" height="200" alt="pfSense 3389 차단 기록"><i style="left:31.5%;top:2.0%;width:19.5%;height:95.0%"></i><i style="left:52.6%;top:2.0%;width:38.6%;height:95.0%"></i></span><figcaption>지금 · pfSense가 3389 접속을 차단 (12/24 14:01)</figcaption></figure>
+    <div class="p03-stack vf" style="--hh:0.380;--pad:102px">
+     <div class="vf-g b">
+      <p class="vf-h"><b>조치 전</b><span>10.30.10.20이 RDP로 EMP-014 세션 접속 <small>12/10 18:15</small></span></p>
+      <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb5-then-rdp-time.png" width="900" height="52" alt="RDP 접속 기록 시각 2026-12-10 18:15:57"></span></figure>
+      <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb5-then-rdp.png" width="520" height="198" alt="10.30.10.20의 EMP-014 RDP 세션 연결 성공" style="--w:0.44"></span></figure>
+     </div>
+     <div class="vf-g a">
+      <p class="vf-h"><b>조치 후</b><span>pfSense가 3389 접속을 차단 <small>12/24 14:01</small></span></p>
+      <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb5-e05-04.png" width="1290" height="200" alt="pfSense 3389 차단 기록"><i style="left:31.5%;top:2.0%;width:19.5%;height:95.0%"></i><i style="left:52.6%;top:2.0%;width:38.6%;height:95.0%"></i></span></figure>
+     </div>
     </div>
-    <div class="p03-stack" style="--h:0.154;--pad:62px;gap:6px">
-     <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb5-then-mail-a.png" width="1195" height="37" alt="swaks 메일 발송 명령"></span></figure>
-     <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb5-then-mail-b.png" width="547" height="37" alt="메일 서버 10.20.30.10 25번 포트" style="--w:0.458"><i style="left:0.5%;top:3.0%;width:99.0%;height:94.0%"></i></span><figcaption>그때 · 웹 서버에서 메일 서버(25)로 피싱 메일 발송 (12/10 18:10)</figcaption></figure>
-     <figure><span class="p04-rb"><img data-zoom src="../assets/rb5-e06-02.png" width="1393" height="128" alt="메일 서버 25 연결 시간 초과"><i style="left:52.4%;top:44.0%;width:13.4%;height:27.0%"></i></span><figcaption>지금 · 웹 서버에서 10.20.30.10:25 연결 실패, 시간 초과 (12/24)</figcaption></figure>
+    <div class="p03-stack vf" style="--hh:0.154;--pad:100px">
+     <div class="vf-g b">
+      <p class="vf-h"><b>조치 전</b><span>웹 서버에서 메일 서버(25)로 피싱 메일 발송 <small>12/10 18:10</small></span></p>
+      <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb5-then-mail-a.png" width="1195" height="37" alt="swaks 메일 발송 명령"></span></figure>
+      <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb5-then-mail-b.png" width="547" height="37" alt="메일 서버 10.20.30.10 25번 포트" style="--w:0.458"><i style="left:0.5%;top:3.0%;width:99.0%;height:94.0%"></i></span></figure>
+     </div>
+     <div class="vf-g a">
+      <p class="vf-h"><b>조치 후</b><span>웹 서버에서 10.20.30.10:25 연결 실패, 시간 초과 <small>12/24</small></span></p>
+      <figure><span class="p04-rb"><img data-zoom src="../assets/rb5-e06-02.png" width="1393" height="128" alt="메일 서버 25 연결 시간 초과"><i style="left:52.4%;top:44.0%;width:13.4%;height:27.0%"></i></span></figure>
+     </div>
     </div>
-    <div class="p03-stack" style="--h:0.262;--pad:62px;gap:6px">
-     <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb5-then-finance-time.png" width="1300" height="38" alt="암호화 명령 실행 시각 2026-12-10 18:42:42"></span></figure>
-     <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb5-then-finance.png" width="1671" height="262" alt="svc_backup의 Finance 파일 XOR 암호화 명령"></span><figcaption>그때 · svc_backup이 DC01의 Finance 파일 암호화 (12/10 18:42)</figcaption></figure>
-     <figure><span class="p04-rb"><img data-zoom src="../assets/rb5-e24-05.png" width="660" height="50" alt="svc_backup Finance 접근 거부"><i style="left:0.0%;top:66.0%;width:54.0%;height:32.0%"></i></span><figcaption>지금 · svc_backup의 FS01 Finance 공유 접근 거부 (12/24)</figcaption></figure>
+    <div class="p03-stack vf" style="--hh:0.262;--pad:100px">
+     <div class="vf-g b">
+      <p class="vf-h"><b>조치 전</b><span>svc_backup이 DC01의 Finance 파일 암호화 <small>12/10 18:42</small></span></p>
+      <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb5-then-finance-time.png" width="1300" height="38" alt="암호화 명령 실행 시각 2026-12-10 18:42:42"></span></figure>
+      <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb5-then-finance.png" width="1671" height="262" alt="svc_backup의 Finance 파일 XOR 암호화 명령"></span></figure>
+     </div>
+     <div class="vf-g a">
+      <p class="vf-h"><b>조치 후</b><span>svc_backup의 FS01 Finance 공유 접근 거부 <small>12/24</small></span></p>
+      <figure><span class="p04-rb"><img data-zoom src="../assets/rb5-e24-05.png" width="660" height="50" alt="svc_backup Finance 접근 거부"><i style="left:0.0%;top:66.0%;width:54.0%;height:32.0%"></i></span></figure>
+     </div>
     </div>
-    <div class="p03-stack" style="--h:0.383;--pad:100px;gap:0;justify-content:space-evenly">
-     <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb5-then-jndi.png" width="1500" height="200" alt="app.log의 JNDI 문자열 요청"></span><figcaption>그때 · JNDI 문자열을 넣은 요청 (app.log, 12/10 18:05)</figcaption></figure>
-     <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb8-alert-after.png" width="1090" height="84" alt="Wazuh 룰 100102 경보, 12/24 17:24:21"><i style="left:0.30%;top:52.00%;width:99.40%;height:45.00%"></i></span><figcaption>지금 · 패치 뒤에도 시도는 경보로 탐지 (12/24 17:24)</figcaption></figure>
-     <figure><span class="p04-rb"><img data-zoom src="../assets/rb7-patchtest.png" width="952" height="164" alt="패치 뒤 재시도: nc는 Listening만, app.log에 jndi 문자열이 글자로 기록"><i style="left:0.63%;top:28.05%;width:51.26%;height:21.34%"></i><i style="left:2.73%;top:72.56%;width:96.64%;height:21.95%"></i></span><figcaption>지금 · 같은 방식으로 다시 시도: 접속 없음, 글자로만 기록 (12/24 17:38)</figcaption></figure>
+    <div class="p03-stack vf" style="--hh:0.382;--pad:127px">
+     <div class="vf-g b">
+      <p class="vf-h"><b>조치 전</b><span>JNDI 문자열을 넣은 요청 <small>app.log, 12/10 18:05</small></span></p>
+      <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb5-then-jndi.png" width="1500" height="200" alt="app.log의 JNDI 문자열 요청"></span></figure>
+     </div>
+     <div class="vf-g a">
+      <p class="vf-h"><b>조치 후</b><span>패치 뒤에도 시도는 경보로 탐지 <small>12/24 17:24</small></span></p>
+      <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb8-alert-after.png" width="1090" height="84" alt="Wazuh 룰 100102 경보, 12/24 17:24:21"><i style="left:0.30%;top:52.00%;width:99.40%;height:45.00%"></i></span></figure>
+      <p class="vf-h"><span>같은 방식으로 다시 시도: 접속 없음, 글자로만 기록 <small>12/24 17:38</small></span></p>
+      <figure><span class="p04-rb"><img data-zoom src="../assets/rb7-patchtest.png" width="952" height="164" alt="패치 뒤 재시도: nc는 Listening만, app.log에 jndi 문자열이 글자로 기록"><i style="left:0.63%;top:28.05%;width:51.26%;height:21.34%"></i><i style="left:2.73%;top:72.56%;width:96.64%;height:21.95%"></i></span></figure>
+     </div>
     </div>
    </div>
   </div>
   <div class="p04-all"><table class="p04-tbl">
    <colgroup><col style="width:112px"><col style="width:176px"><col style="width:236px"><col style="width:216px"><col></colgroup>
-   <thead><tr><th colspan="2">공격 단계</th><th>전</th><th>후</th><th>확인 화면</th></tr></thead>
+   <thead><tr><th colspan="2">공격 단계</th><th>조치 전</th><th>조치 후</th><th>확인 화면</th></tr></thead>
    <tbody>
     <tr class="c1"><td class="ph" rowspan="2">PHASE 1<br>초기 침투</td><td class="t"><i>1</i>정찰 · Log4Shell</td><td>Log4j 2.14.1</td><td>2.25.6 배포, 외부 LDAP 허용 제거</td><td class="two"><img data-zoom src="../assets/rb6-log4j-deployed.png" style="--v:inset(202px 268px 0px 534px)" alt="운영 서버 jar 안의 log4j-core-2.25.6.jar"><img data-zoom src="../assets/rb5-e07-03-title.png" alt="E07-03 아웃바운드 규칙 8개"></td></tr>
     <tr class="c1"><td class="t"><i>2</i>DB 정보 조회</td><td>모든 곳에서 DB 접속, 직원 테이블 조회 가능</td><td>웹 서버에서만 접속, 직원 테이블 조회 권한 회수</td><td class="two"><img data-zoom src="../assets/rem-e09-02.png" style="--v:inset(114px 499px 38px 0px)" alt="E09-02 DB 접속 호스트 10.30.20.10"><img data-zoom src="../assets/rem-e10-03.png" style="--v:inset(3px 872px 244px 149px)" alt="E10-03 직원 테이블 조회 권한 회수"></td></tr>

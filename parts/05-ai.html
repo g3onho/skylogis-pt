@@ -684,21 +684,43 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
   <div class="pfoot f"><span>프롬프트 5종</span><button data-p="0">분석 <i>↗</i></button><button data-p="1">티켓 요약 <i>↗</i></button><button data-p="2">단계 번역 <i>↗</i></button><button data-p="3">초동 조치 가이드 <i>↗</i></button><button data-p="4">증적 분석 가이드 <i>↗</i></button><small>누르면 실제 프롬프트</small></div>
  </section>
 
- <!-- 6 관제 화면: CASE-R4 영상 한 편. 질문 → 누르면 재생 → 마지막 장면에서 멈춤 -->
+ <!-- 6 AI 관제 광고 영상(59초, 소리 있음). 로고 → 누르면 재생 → 마지막 장면에서 멈춤 -->
  <section data-foot="SKY LOGIS · AI SOC" class="slide p05 p05lv" data-title="실시간 관제 화면" data-key="p05-live">
-  <div class="p05lv-q"><h2>아까 그 공격, <em>AI는 어디까지</em> 알아챘을까?</h2></div>
+  <video playsinline preload="auto"></video>
+  <img class="p05lv-q" src="../assets/ai/ad-logo.png" alt="Sky Logis AI SOC 통합 관제">
+  <img class="p05lv-print" src="../assets/ai/ad-film-still.png" alt="AI 관제 광고 영상의 마지막 장면: 12:32 이상 없음, 13:28 공격 유력. 로그 한 줄도, AI는 놓치지 않습니다.">
  </section>
  <style>
- .slide.p05.p05lv{padding:0;z-index:6;background:#eef2f7;word-break:keep-all}
+ .slide.p05.p05lv{padding:0;z-index:6;background:#fff;word-break:keep-all}
  .p05lv>*{position:absolute}
- .p05lv>video,.p05lv .p05lv-print{left:0;top:0;width:1280px;height:720px}
- .p05lv .p05lv-q{inset:0;display:flex;align-items:center;justify-content:center;background:#eef2f7}
- .p05lv .p05lv-q h2{font-size:44px;margin:0;text-align:center}
+ .p05lv>video,.p05lv .p05lv-q,.p05lv .p05lv-print{left:0;top:0;width:1280px;height:720px}
  .p05lv .p05lv-q[hidden],.p05lv .p05lv-print{display:none}
- 
- 
+ .p05lv.still .p05lv-print{display:block;z-index:2}
+ @media print{.p05lv .p05lv-print{display:block;z-index:2}}
  </style>
- 
+ <script>
+ (()=>{
+ const s=document.querySelector('[data-key="p05-live"]'),V=s.querySelector('video'),ask=s.querySelector('.p05lv-q'),
+  all=new URLSearchParams(location.search).has('all');
+ const intro=()=>{V.pause();ask.hidden=false;if(V.readyState)V.currentTime=0};
+ const begin=()=>{ask.hidden=true;V.play().catch(()=>{})};
+ const live=()=>!all&&s.classList.contains('on')&&!V.error; // 영상이 없으면 뼈대가 그냥 넘긴다
+ // 뼈대의 넘김보다 먼저 등록한다. 가로채지 않은 누름은 뼈대가 장을 넘긴다(재생 중·끝난 뒤 앞으로 = 9번)
+ document.getElementById('stage').addEventListener('click',e=>{
+  if(!live()||ask.hidden!==e.clientX<innerWidth/3)return; // 왼쪽 1/3은 뒤로: 로고에서는 7번, 재생 중·끝에서는 로고
+  e.stopImmediatePropagation();ask.hidden?intro():begin()});
+ addEventListener('keydown',e=>{
+  if(!live()||e.ctrlKey||e.metaKey||e.altKey||!document.getElementById('toc').hidden)return;
+  const next=['ArrowRight','PageDown',' ','Enter'].includes(e.key),back=['ArrowLeft','PageUp','Backspace'].includes(e.key);
+  if(!next&&!back||!e.repeat&&(ask.hidden?next:back))return;
+  e.preventDefault();e.stopImmediatePropagation();
+  if(!e.repeat)ask.hidden?intro():begin()},true); // 누르고 있는 키는 재생도 장도 넘기지 않는다
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&live()&&ask.hidden&&!V.ended)V.play().catch(()=>{})});
+ let was=false;new MutationObserver(()=>{const on=s.classList.contains('on');if(on===was)return;was=on;on?intro():V.pause()}).observe(s,{attributeFilter:['class']});
+ if(all)s.classList.add('still');
+ addEventListener('DOMContentLoaded',()=>{if(!all)V.src=(TC<0?'':'../')+'assets/ai/ad-film.mp4'});
+ })();
+ </script>
 
  <!-- 7 티켓 상세 분석 -->
  <style>

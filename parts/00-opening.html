@@ -224,6 +224,7 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
 .p01 .p01-ln>b{flex:none;width:4.2em;color:var(--sky);font-weight:800}
 .p01 .p01-ln>span{text-wrap:balance}
 .p01 .p01-ln>strong{flex:none;width:5.2em;color:var(--navy);font-size:1.1em}
+.p01 .p01-sv>.p01-ln{padding:0}
 .p01 .p01-ol{list-style:none}
 .p01 .p01-ol li>b{flex:none;width:1.6em;height:1.6em;border-radius:50%;background:var(--navy);color:#fff;font:800 .87em/1.6em "PretendardSub",Pretendard;text-align:center}
 .p01 .p01-gr{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.6em}
@@ -315,11 +316,11 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
   <div class="bps"><div class="bp f cap"><div class="bh"><span>SKY LOGIS IR</span><span>BOARDING PASS</span></div>
  <div class="bm"><div class="bn"><small>PASSENGER</small><b>심수용</b><i>팀장 · 총괄</i></div>
   <div class="bf"><div><small>CREW</small><b>CAPTAIN</b></div><div><small>SEAT</small><b>01A</b></div><div><small>ZONE</small><b>온프레미스</b></div></div>
-  <ul><li>총괄 · 최종 결정</li><li>경계망 pfSense · Suricata</li><li>Windows 표적 환경 (DC · PC)</li><li>공격 시나리오 실행</li><li>재발방지 · ISMS-P 취합</li><li>로그·아티팩트 분석</li></ul></div>
+  <ul><li>총괄 · 최종 결정</li><li>Windows 표적 환경 (DC · PC)</li><li>공격 시나리오 실행</li><li>재발방지 · ISMS-P 취합</li><li>로그·아티팩트 분석</li><li>악성코드 분석 · 보고서</li></ul></div>
  <div class="bs"><div class="bc"></div><div class="bg"><small>FLIGHT</small><b>SKY 1210</b><small>12.28 · 발표</small></div></div></div><div class="bp f "><div class="bh"><span>SKY LOGIS IR</span><span>BOARDING PASS</span></div>
- <div class="bm"><div class="bn"><small>PASSENGER</small><b>최락영</b><i>관제 · 악성코드 분석</i></div>
+ <div class="bm"><div class="bn"><small>PASSENGER</small><b>최락영</b><i>관제 · 대응</i></div>
   <div class="bf"><div><small>CREW</small><b>ANALYST</b></div><div><small>SEAT</small><b>01B</b></div><div><small>ZONE</small><b>관제망</b></div></div>
-  <ul><li>Wazuh SIEM · 탐지 룰</li><li>DB · API 서버</li><li>악성코드 분석 · 보고서</li></ul></div>
+  <ul><li>Wazuh SIEM · 탐지 룰</li><li>경계망 pfSense · Suricata</li><li>DB · API 서버</li><li>초동대응 수집도구 개발</li><li>재발방지 조치 적용·검증</li></ul></div>
  <div class="bs"><div class="bc"></div><div class="bg"><small>FLIGHT</small><b>SKY 1210</b><small>12.28 · 발표</small></div></div></div><div class="bp f "><div class="bh"><span>SKY LOGIS IR</span><span>BOARDING PASS</span></div>
  <div class="bm"><div class="bn"><small>PASSENGER</small><b>구건호</b><i>클라우드 · AI · 문서</i></div>
   <div class="bf"><div><small>CREW</small><b>ENGINEER</b></div><div><small>SEAT</small><b>01C</b></div><div><small>ZONE</small><b>AWS · AI</b></div></div>
@@ -426,7 +427,8 @@ addEventListener('DOMContentLoaded',()=>{
      <div class="p01-ln"><b>목적</b><span>통합 로그·메모리·디스크 증거로 모의 사고의 원인과 피해 범위를 조사하고, 탐지·접근통제·보안 패치의 효과를 검증한다</span></div>
      <div class="p01-ln"><b>정한 것</b><div class="p01-gr"><div><strong>가상기업</strong></div><div><strong>자산 식별 대장</strong></div><div><strong>인프라 구성도</strong></div><div><strong>WBS</strong></div></div></div></div></div>
    <div class="p01-pn"><h3><i>02</i>피해 환경 구축</h3>
-    <div class="p01-bd">
+    <div class="p01-bd p01-sv">
+     <div class="p01-ln"><b>서버</b><strong>AD · PC</strong><span>DC·DB·API·파일 서버·업무 PC(사내), 배송 포털 웹 서버(AWS)</span></div>
      <div class="p01-ln"><b>방화벽</b><strong>pfSense</strong><span>AWS↔온프레미스 WireGuard 경계 통제, 망분리</span></div>
      <div class="p01-ln"><b>IDS</b><strong>Suricata</strong><span>pfSense 내장. 내부 DB 조회, 피싱 C2, 내부 이동 탐지</span></div>
      <div class="p01-ln"><b>SIEM</b><strong>Wazuh</strong><span>웹·에이전트·FW/IDS 로그 통합 수집, 상관분석, ATT&amp;CK 매핑</span></div></div></div>
