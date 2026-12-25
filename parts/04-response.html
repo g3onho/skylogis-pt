@@ -155,17 +155,17 @@ html,body{height:100%;background:#DCEAF5;font-family:"PretendardSub",Pretendard,
 .slide:not(.p05) .rwp.on{border-color:var(--sky);background:var(--sky);color:#fff;box-shadow:0 0 0 7px #3BA0DA22}
 .slide:not(.p05) .rwp.on.r{border-color:var(--alert);background:var(--alert);box-shadow:0 0 0 7px #E5484D22}
 .slide:not(.p05) .rplane{position:absolute;left:0;top:0;font-size:30px;color:var(--navy);margin:-21px 0 0 -15px;line-height:1;will-change:transform;filter:drop-shadow(0 6px 8px #12355b33)}
-.slide:not(.p05) .legs2{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
-.slide:not(.p05) .leg2{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;box-shadow:0 8px 22px #12355b10;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.slide:not(.p05) .legs2{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:22px}
+.slide:not(.p05) .leg2{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 16px 14px;box-shadow:0 8px 22px #12355b10;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
 .slide:not(.p05) .leg2:before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--sky)}
 .slide:not(.p05) .leg2.r:before{background:var(--alert)}.slide:not(.p05) .leg2.g:before{background:#1C8C5A}
 .slide:not(.p05) .leg2:hover{transform:translateY(-3px);box-shadow:0 14px 30px #12355b22}
 .slide:not(.p05) .leg2 .lt{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--sky)}
 .slide:not(.p05) .leg2.r .lt{color:var(--alert)}.slide:not(.p05) .leg2.g .lt{color:#1C8C5A}
 .slide:not(.p05) .leg2 .lt i{font-style:normal;font-weight:700;letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
-.slide:not(.p05) .leg2>b{display:block;font-size:27px;color:var(--navy);margin:12px 0 12px;letter-spacing:-.03em}
+.slide:not(.p05) .leg2>b{display:block;font-size:24px;line-height:32px;color:var(--navy);margin:12px 0 12px;letter-spacing:-.03em}
 .slide:not(.p05) .leg2 ul{list-style:none;border-top:1px dashed var(--line);padding-top:10px;min-height:86px}
-.slide:not(.p05) .leg2 li{display:flex;gap:8px;font-size:15px;color:var(--ink);line-height:1.4;margin-bottom:7px}
+.slide:not(.p05) .leg2 li{display:flex;gap:8px;word-break:keep-all;font-size:15px;color:var(--ink);line-height:1.4;margin-bottom:7px}
 .slide:not(.p05) .leg2 li em{font:800 12px/1.6 "PretendardSub",Pretendard;font-style:normal;color:var(--sky);flex:none}
 .slide:not(.p05) .leg2.r li em{color:var(--alert)}.slide:not(.p05) .leg2.g li em{color:#1C8C5A}
 .slide:not(.p05) .leg2 .lf{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding-top:9px;border-top:1px solid var(--line);font-size:12px;color:var(--mute);font-weight:700}
@@ -209,25 +209,130 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
 .slide.p04 h2{margin-bottom:14px}.p04 :is(li,p){text-wrap:balance}
 .slide.p04 small{font-size:14px;font-weight:500;color:var(--mute)}
 .p04 ul{list-style:none}
-/* 기술적 원인: 공격이 지나간 순서대로 4칸 */
-.p04 .p04-c4{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.slide.p04 .p04-c4 .card{position:relative;padding:16px 16px 10px}
-.slide.p04 .p04-c4 .card:not(:first-child)::before,.p04 .p04-vf>div:not(:first-child)::before{content:"→";position:absolute;left:-12px;top:50%;transform:translate(-50%,-50%);font-size:18px;color:var(--sky);font-weight:800}
-.p04 .p04-c4 li{font-size:17px;line-height:1.38;color:var(--ink);padding:8px 0;border-top:1px dashed var(--line)}
-.p04 .p04-c4 small{display:block}
-/* 관리적 원인 */
-.p04 .p04-c2{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:20px}
-.slide.p04 .p04-c2 .card{display:flex;flex-direction:column;justify-content:center}
-.slide.p04 .p04-c2 h3{font-size:24px}.slide.p04 .p04-c2 p{font-size:19px;color:var(--ink);margin-bottom:8px}
+/* 원인 장: 아래는 03-analysis.html의 .p03-col·.p03-focus 규칙을 .p04로 옮긴 것(이름·값 같음). ?all 표시는 03과 같은 html.p03-all */
+.slide.p04.p03-col{display:flex;flex-direction:column}
+.slide.p04 h2.p03-h{margin-bottom:12px}
+.p04 .p03-key{font-size:19px;font-weight:700;color:var(--navy);line-height:1.45;margin-bottom:14px;word-break:keep-all}
+.p04 .p03-body{flex:1;min-height:0;display:grid;grid-template-columns:var(--fc,380px) minmax(0,1fr);gap:18px}
+.p04 .p03-facts{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px;box-shadow:0 6px 20px #12355b0d;overflow:hidden;min-height:0}
+.p04 .p03-facts .k{font-size:13px;letter-spacing:.16em;color:var(--sky);font-weight:800;margin:2px 0 2px}
+.p04 .p03-tl{list-style:none}
+.p04 .p03-tl li{display:flex;gap:10px;font-size:15px;line-height:1.42;color:var(--ink);padding:5px 0;border-bottom:1px dashed var(--line);word-break:keep-all}
+.p04 .p03-tl li:last-child{border-bottom:0}
+.p04 .p03-tl li>b{flex:none;min-width:72px;font:700 13px/1.65 ui-monospace,Consolas,monospace;color:var(--navy)}
+.p04 .p03-tl li>b.h{min-width:42px;font:800 12px/1.8 "PretendardSub",Pretendard;color:var(--sky)}
+.p04 .p03-tl small{display:block;font-size:13px;color:var(--mute)}
+.p04 .p03-tl small.i{display:inline;margin-left:4px}
+.p04 .p03-tl.d li{padding:3px 0}
+.p04 code{font:13px/1.4 ui-monospace,Consolas,monospace;color:var(--navy);word-break:break-all}
+.p04 .p03-ioc{margin-top:6px;padding:7px 10px;border-radius:10px;background:var(--alert2);font-size:13px;color:var(--ink);line-height:1.45;word-break:break-all}
+.p04 .p03-ioc b{color:var(--alert);font-size:12px;letter-spacing:.12em;margin-right:6px}
+.p04 .p03-note{margin-top:6px;font-size:13px;color:var(--mute);line-height:1.45;word-break:keep-all}
+.p04 .p03-shots{display:grid;gap:10px;min-height:0;min-width:0;grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr))}
+.p04 .p03-shots.g2{grid-template-columns:1fr}
+.p04 .p03-shots.g3>figure:first-child{grid-column:1/3}
+.p04 .p03-shots.g3b>figure:last-child{grid-column:1/3}
+.p04 figure.p03-fig,.p04 .p03-shots figure{display:flex;flex-direction:column;min-height:0;min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 6px 4px}
+.p04 figure.p03-fig img,.p04 .p03-shots img{flex:1;min-height:0;width:100%;object-fit:contain}
+.p04 figure.p03-fig figcaption,.p04 .p03-shots figcaption{flex:none;font-size:12px;color:var(--mute);padding-top:3px;white-space:nowrap;overflow:hidden}
+/* 한 단계에 그림 두 장(위아래). --h: 폭 1일 때 두 그림 높이의 합. 카드에 들어가는 가장 큰 폭을 쓰고, --w로 글자 크기를 맞춘다 */
+.p04 .p03-stack{container-type:size;display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:0;min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:2px 6px}
+.p04 .p03-shots .p03-stack figure{flex:none;align-items:center;border:0;padding:0;background:none}
+.slide.p04 .p03-focus .p03-stack figcaption{line-height:17px;padding-top:1px}
+.p04 .p03-shots .p03-stack img{flex:none;width:calc(min(100cqw,(100cqh - var(--pad,42px))/var(--h))*var(--w,1));height:auto;object-view-box:var(--v)}
+.p03-all .p04 .p03-shots.stk{--pad:80px;grid-template-rows:minmax(0,2.4fr) minmax(0,1fr)}
+@media print{.slide.p04 .p03-shots.stk{--pad:80px;grid-template-rows:minmax(0,2.4fr) minmax(0,1fr)}}
+.p04 .p03-src{flex:none;margin-top:10px;font-size:13px;color:var(--mute);line-height:1.5;white-space:nowrap}
+.p04 .p03-src b{color:var(--navy);margin-right:6px}
+/* 공격 항로 (보고서 assets/report/2-attack-path.png를 옮긴 그림). .f 9개(화살표)가 순서대로 켜지고, 상자·국면·시간줄은 :has()로 그 상태를 따라간다 */
+/* 한 번에 사건 하나, 증거 하나: <div class="p03-body p03-focus">. 사건 li와 사진 figure를 같은 순서로 같은 수만큼 둔다(최대 6개). 2번째부터 li에 .f.
+   사진에서 보일 범위는 img의 --v:inset(위 오른쪽 아래 왼쪽). 기본 모양은 인쇄·?all용(모두 펼침)이고, 화면용은 @media screen에만 있다 */
+.slide.p04 .p03-key:has(+.p03-focus){font-size:20px;text-wrap:balance}
+.slide.p04 .p03-focus{--fc:var(--fp,490px)}
+.slide.p04 .p03-focus+.p03-src,.slide.p04 .p03-focus figcaption{font-size:14px;white-space:normal;word-break:keep-all;text-wrap:balance}
+.p04 .p03-ev,.p04 .p03-ev ul{list-style:none}
+.slide.p04 .p03-ev>li{opacity:1;transform:none;display:grid;grid-template-columns:76px 1fr;column-gap:10px;padding:3px 0;border-bottom:1px dashed var(--line);color:var(--navy);word-break:keep-all}
+.slide.p04 .p03-ev>li:last-child{border-bottom:0}
+.p04 .p03-ev>li>b{font:700 16px/24px ui-monospace,Consolas,monospace}
+.p04 .p03-ev>li>strong{font-size:16px;line-height:24px;font-weight:700;text-wrap:balance}
+.p04 .p03-ev ul{grid-column:1/3}
+.p04 .p03-ev ul li{font-size:15px;line-height:20px;color:var(--ink)}
+.p04 .p03-ev ul b{font:700 15px/20px ui-monospace,Consolas,monospace;color:var(--navy)}
+.slide.p04 .p03-focus .p03-ev b.h{font-family:"PretendardSub",Pretendard}
+.p04 .p03-ev:has(>li>b>br)>li{grid-template-columns:86px 1fr!important}
+.p04 .p03-focus code,.p04 .p03-focus .p03-ev ul b{font-family:ui-monospace,Consolas,"PretendardSub",Pretendard,monospace}
+.p04 .p03-focus code{font-size:15px;word-break:keep-all;overflow-wrap:anywhere}
+.p04 .p03-focus .p03-ioc code{display:inline-block}
+.p04 .p03-focus .p03-ioc{flex:none;font-size:15px}
+.p04 .p03-focus .p03-ioc b{font-size:14px}
+/* .dense: 사건이 많아 인쇄·?all에서 넘칠 때. 보조 줄을 제목에 이어 흘려 쓴다(화면은 아래 @media screen이 되돌린다) */
+.slide.p04 .dense .p03-ev>li{display:block;padding:2px 0;font-size:15px;line-height:21px}
+.p04 .dense .p03-ev>li>:is(b,strong),.p04 .dense .p03-ev ul li{margin-right:8px}
+.p04 .dense .p03-ev ul,.p04 .dense .p03-ev ul li{display:inline}
+.p04 .dense .p03-shots{grid-template-rows:repeat(3,minmax(0,1fr))}
+.p04 .dense img{object-view-box:var(--v)}
+.p03-all .slide.p04 .p03-focus.dense figcaption{font-size:12px}
+@media print{.slide.p04 .p03-focus.dense figcaption{font-size:12px}}
+.p04 .p03-sum{border-top:1px solid var(--line);padding-top:6px;font-size:15px;line-height:22px;font-weight:700;color:var(--navy);word-break:keep-all}
+.p04 .p03-sum b{color:var(--alert)}
+@media screen{
+:root:not(.p03-all) .p04 .p03-focus{--fc:var(--fs,400px)}
+:root:not(.p03-all) .p04 .p03-focus .p03-facts{padding:12px 16px 12px 0}
+:root:not(.p03-all) .p04 .p03-ev{height:100%;display:flex;flex-direction:column;justify-content:space-between}
+:root:not(.p03-all) .p04 .p03-ev>li{padding:9px 0 9px 14px;border-left:4px solid transparent;border-bottom:0;color:var(--mute);transition:color .25s,border-color .25s}
+:root:not(.p03-all) .p04 .p03-focus .p03-ev>li{display:grid}
+:root:not(.p03-all) .p04 .p03-ev>li>b{font-size:17px;line-height:26px}
+:root:not(.p03-all) .p04 .p03-ev>li>strong{font-size:19px;line-height:26px}
+:root:not(.p03-all) .p04 .p03-ev>li>*{opacity:.8;transition:opacity .25s}
+:root:not(.p03-all) .p04 .p03-ev ul{display:none;margin-top:6px}
+:root:not(.p03-all) .p04 .p03-ev ul li{display:list-item;line-height:21px;padding:1px 0}
+:root:not(.p03-all) .p04 .p03-ev>li:is(:first-child,.show):not(:has(+.show)){color:var(--navy);border-left-color:var(--sky)}
+:root:not(.p03-all) .p04 .p03-ev>li:is(:first-child,.show):not(:has(+.show))>*{opacity:1}
+:root:not(.p03-all) .p04 .p03-ev>li:is(:first-child,.show):not(:has(+.show))>ul{display:block}
+:root:not(.p03-all) .p04 .p03-focus :is(.p03-shots,.p04-doc){grid-template:minmax(0,1fr)/minmax(0,1fr)}
+:root:not(.p03-all) .p04 .p03-focus :is(.p03-shots,.p04-doc)>*{grid-area:1/1;transition:opacity .25s,visibility .25s}
+:root:not(.p03-all) .p04 .p03-focus img{object-view-box:var(--v)}
+:root:not(.p03-all) .p04 .p03-focus:not(:has(.p03-ev>li:nth-child(2).show)) :is(.p03-shots,.p04-doc)>:nth-child(2),
+:root:not(.p03-all) .p04 .p03-focus:not(:has(.p03-ev>li:nth-child(3).show)) :is(.p03-shots,.p04-doc)>:nth-child(3),
+:root:not(.p03-all) .p04 .p03-focus:not(:has(.p03-ev>li:nth-child(4).show)) :is(.p03-shots,.p04-doc)>:nth-child(4),
+:root:not(.p03-all) .p04 .p03-focus:not(:has(.p03-ev>li:nth-child(5).show)) :is(.p03-shots,.p04-doc)>:nth-child(5),
+:root:not(.p03-all) .p04 .p03-focus:not(:has(.p03-ev>li:nth-child(6).show)) :is(.p03-shots,.p04-doc)>:nth-child(6){opacity:0;visibility:hidden}
+:root:not(.p03-all) .p04 .p03-focus.dense .p03-ev ul{margin-top:4px}
+:root:not(.p03-all) .p04 .p03-focus.dense .p03-ev ul li{padding:0}
+/* 사건이 2개뿐인 장: 왼쪽을 좁히고 글자를 키운다 */
+:root:not(.p03-all) .p04 .p03-focus:not(:has(.p03-ev>li:nth-child(3))){--fc:var(--fs,370px)}
+:root:not(.p03-all) .p04 .p03-focus:not(:has(.p03-ev>li:nth-child(3))) .p03-ev>li>strong{font-size:20px}
+:root:not(.p03-all) .p04 .p03-focus:not(:has(.p03-ev>li:nth-child(3))) .p03-ev ul li{font-size:16px;line-height:23px;padding:2px 0}
+:root:not(.p03-all) .p04 .p03-focus.tight .p03-ev>li{padding-top:5px;padding-bottom:5px}
+:root:not(.p03-all) .p04 .p03-focus.tight:not(:has(.p03-ev>li:nth-child(3))) .p03-ev ul li{font-size:15px;line-height:21px;padding:1px 0}
+:root:not(.p03-all) .p04 .p03-facts:has(>.p03-sum){display:flex;flex-direction:column}
+:root:not(.p03-all) .p04 .p03-facts:has(>.p03-sum) .p03-ev{flex:1;min-height:0}
+:root:not(.p03-all) .p04 .p03-sum{margin-left:18px;letter-spacing:-.03em;white-space:nowrap}}
+/* 04에만: 번호 칸, 화면에 얹는 빨간 네모, 관리적 원인 */
+.slide.p04 .p03-focus .p03-ev>li{grid-template-columns:24px 1fr}
+.p04 .p03-shots>*{position:relative}
+.p04 .p04-rb{position:relative;display:block;line-height:0}
+.p04 .p04-rb i{position:absolute;outline:2px solid var(--alert);border-radius:2px;pointer-events:none}
+.p04 .p04-edge{border:1px solid color-mix(in srgb,var(--line) 80%,var(--mute));border-radius:4px}.p04 .p04-edge img{border-radius:3px}
+.p04 span.p04-edge{display:block}.p04 .p04-col{position:relative;display:block;height:24px;font-size:14px;line-height:24px;color:var(--mute);white-space:nowrap}.p04 .p04-col>span{position:absolute}
+.p04 .p04-edge:has(>.p04-col){padding:14px 0;margin-bottom:8px}
+.p04 .p03-focus .p04-rb img{height:auto}
+#zoomv img[src*="/rb"]{width:100%}
+.slide.p04 .p03-focus .p03-ev ul li{text-wrap:wrap}
+.slide.p04 .p03-focus .p03-ev ul li>b{display:block;font-family:inherit;color:var(--navy)}
+.p04 .p04-nw{white-space:nowrap}
 /* 조치: 위 3칸은 그대로 두고 아래 상자 내용만 단계(0~2)마다 바뀐다. 단계는 _frame.html show()가 data-m으로 넘긴다.
    기본 모양은 ?all(99)·인쇄용으로 세 시기를 3열로 모두 펼친다. 화면용은 @media screen에만 있다 */
-.p04 .p04-flow,.p04 .p04-box,.p04 .p04-vf{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.p04 .p04-flow,.p04 .p04-box{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .p04 .p04-flow{margin-bottom:12px}
-.p04 .p04-flow>div,.p04 .p04-vf>div{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 16px;font-size:20px;font-weight:700;color:var(--navy)}
+.p04 .p04-flow>div{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 16px;font-size:20px;font-weight:700;color:var(--navy)}
 .p04 .p04-flow>div{text-align:center}
 .p04 .p04-box{flex:1;min-height:0;position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 16px;box-shadow:0 6px 20px #12355b0d}
-.p04 .p04-pn li{font-size:12.5px;line-height:1.35;padding:3px 0;border-bottom:1px dashed var(--line);color:var(--navy)}
-.slide.p04 .p04-pn small{font-size:12px}
+.p04 .p04-pn li{font-size:12px;line-height:1.28;padding:2px 0;border-bottom:1px dashed var(--line);color:var(--navy)}
+.p04 .p04-pn li b{font-weight:400}
+.slide.p04 .p04-pn small{font-size:11.5px}
+.p04 .p04-pn .st{margin-left:6px;font-style:normal;font-weight:800;color:#1C8C5A;white-space:nowrap}.p04 .p04-pn .st.ing{color:var(--sky)}.p04 .p04-pn .st.plan{color:var(--mute)}
+.slide.p04 small.p04-cat{line-height:0;font-size:12px;margin-left:4px;white-space:nowrap}
 @media screen{
 .p04:not([data-m="99"]) .p04-box{display:block}
 .p04:not([data-m="99"]) .p04-pn{position:absolute;inset:8px 24px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(var(--r),auto);grid-auto-flow:column;align-content:space-evenly;column-gap:36px;opacity:0;visibility:hidden}
@@ -235,89 +340,370 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
 .slide.p04:not([data-m="99"]) .p04-pn small{display:block;font-size:14px}
 .p04[data-m="0"] .p04-pn:nth-child(1),.p04[data-m="1"] .p04-pn:nth-child(2),.p04[data-m="2"] .p04-pn:nth-child(3){opacity:1;visibility:visible;transition:opacity .35s}
 .p04[data-m="0"] .p04-flow>:nth-child(1),.p04[data-m="1"] .p04-flow>:nth-child(2),.p04[data-m="2"] .p04-flow>:nth-child(3){border-color:var(--sky2);background:var(--sky3)}}
+/* 관리적 원인은 사진 2장+표 2개: 전체 보기·인쇄는 2x2 */
+.p03-all .slide.p04[data-key="p04-mgmt"] .p03-shots{grid-template:minmax(0,4fr) minmax(0,5fr)/1fr 1fr}.p03-all .slide.p04[data-key="p04-mgmt"] .p04-doc{padding:4px 6px;font-size:13px}.p03-all .slide.p04[data-key="p04-mgmt"] .p04-doc :is(th,.p04-note>b){font-size:13px;height:18px}.p03-all .slide.p04[data-key="p04-mgmt"] .p04-note{line-height:1.25}.p03-all .slide.p04[data-key="p04-mgmt"] .p03-focus .p03-ev>li{padding:1px 0}.p03-all .slide.p04[data-key="p04-mgmt"] .p03-ev>li>:is(b,strong){font-size:14px;line-height:17px}.p03-all .slide.p04[data-key="p04-mgmt"] .p03-focus .p03-ev ul li{font-size:13px;line-height:15px}.p03-all .slide.p04[data-key="p04-mgmt"] .p03-focus .p03-ev ul li>b{display:inline;margin-right:6px;font-size:13px}
+@media print{.slide.p04[data-key="p04-mgmt"] .p03-shots{grid-template:minmax(0,4fr) minmax(0,5fr)/1fr 1fr}.slide.p04[data-key="p04-mgmt"] .p04-doc{padding:4px 6px;font-size:13px}.slide.p04[data-key="p04-mgmt"] .p04-doc :is(th,.p04-note>b){font-size:13px;height:18px}.slide.p04[data-key="p04-mgmt"] .p04-note{line-height:1.25}.slide.p04[data-key="p04-mgmt"] .p03-focus .p03-ev>li{padding:1px 0}.slide.p04[data-key="p04-mgmt"] .p03-ev>li>:is(b,strong){font-size:14px;line-height:17px}.slide.p04[data-key="p04-mgmt"] .p03-focus .p03-ev ul li{font-size:13px;line-height:15px}.slide.p04[data-key="p04-mgmt"] .p03-focus .p03-ev ul li>b{display:inline;margin-right:6px;font-size:13px}}
+/* 대응 지침·매뉴얼: 틀은 원인 장(.p03-*), 오른쪽만 사진 대신 표·도식(.p04-doc의 자식을 단계마다 하나씩 겹쳐 보인다) */
+.p04 .p04-doc{display:grid;gap:10px;min-height:0;min-width:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px 12px;box-shadow:0 6px 20px #12355b0d;font-size:15px;line-height:1.3;color:var(--ink);word-break:keep-all}
+.p04 .p04-doc>*{display:flex;flex-direction:column;gap:5px;background:#fff;min-height:0;min-width:0}
+.p04 .p04-doc b{color:var(--navy)}
+.p04 .p04-bx{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1px solid var(--line);border-radius:10px;background:var(--sky3);padding:1px 8px}
+.p04 .p04-bx b{font-size:16px}
+.p04 .p04-row{flex:1.3;display:flex;gap:6px}
+.p04 .p04-arw{flex:none;text-align:center;color:var(--sky);font-weight:800;line-height:9px;font-size:13px}
+.p04 .p04-doc table{width:100%;height:100%;border-collapse:collapse;table-layout:fixed}
+.p04 .p04-doc th{background:var(--navy);color:#fff;font-size:14px;text-align:left;padding:2px 8px;height:24px}
+.p04 .p04-doc td{border-bottom:1px solid var(--line);padding:0 8px;vertical-align:middle;text-wrap:balance}
+.p04 .p04-doc td:first-child{font-weight:700;color:var(--navy)}
+.p04 .p04-doc tr.hit td{background:var(--alert2)}
+.p04 .p04-doc tr.hit{outline:2px solid var(--alert);outline-offset:-2px}
+.p04 .p04-doc tr.hit em{display:block;font-style:normal;font-size:13px;font-weight:800;color:var(--alert)}
+.p04 .p04-steps{flex:1;display:flex;gap:4px;align-items:stretch}
+.p04 .p04-steps>div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:10px;padding:12px 10px;background:var(--sky3);text-align:center}
+.p04 .p04-steps>div>b{font-size:17px}.p04 .p04-steps>i{align-self:center;font-style:normal;color:var(--sky);font-weight:800}
+.p04 .p04-steps span{font-weight:700;color:var(--navy);border-top:1px solid var(--line);padding-top:8px}
+.p04 .p04-note{flex:none;margin:0;padding:3px 10px;border-radius:10px;border:1px solid var(--line);text-wrap:wrap}
+.p04 .p04-note>b{display:block;font-size:14px}
+.p04 .p04-steps small{font-size:13px!important}
+:root:not(.p03-all) .p04 .p03-facts:has(>.p04-etc){display:flex;flex-direction:column}:root:not(.p03-all) .p04 .p03-facts:has(>.p04-etc) .p03-ev{flex:1;min-height:0}
+.p04 .p04-note.on{background:var(--sky3);border:1px solid var(--line)}
+.p04 .p04-note code{font-size:14px}
+.p04 .p04-etc{flex:none;margin:0 0 0 18px;font-size:14px;color:var(--mute)}
 @media print{.slide.p04 .f{opacity:1;transform:none}}
-/* 재발방지 검증: 흐름과 결과 자리 */
-.p04 .p04-vf{margin:10px 0 24px}.p04 .p04-vf>div{padding:22px 16px;font-size:24px;text-align:center}
-.p04 .p04-rs{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.p04 .p04-rs>div{display:flex;flex-direction:column;background:#fff;border:2px dashed var(--sky2);border-radius:16px;padding:18px 24px}
-.p04 .p04-rs b{font-size:20px;color:var(--navy)}
-.p04 .p04-rs span{margin:auto;font-size:20px;color:var(--mute)}
+/* 재발방지 검증: 공격 단계별 전 → 후. 표 모양은 03 IOC 표, PHASE 색은 03 영상 장. 표는 5단계에서 보인다 */
+.p04 .p04-tbl{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px;table-layout:fixed}
+.p04 .p04-tbl th{background:var(--navy);color:#fff;font-size:14px;letter-spacing:.14em;text-align:left;padding:6px 10px;font-weight:700}
+.p04 .p04-tbl td{height:44px;padding:3px 10px;border-top:1px solid var(--line);color:var(--ink);vertical-align:middle;line-height:1.3;transition:opacity .45s ease,background-color .45s ease}
+.p04 .p04-tbl td.ph{font-size:14px;font-weight:800;color:var(--c);border-left:4px solid var(--c)}
+.p04 .p04-tbl td.t{font-weight:700;color:var(--navy)}.p04 .p04-tbl td.t i{font-style:normal;font-weight:800;color:var(--c);margin-right:6px}
+.p04 .p04-tbl .c1{--c:#2a5c84;--w:#e8f0f7}.p04 .p04-tbl .c2{--c:#7a552e;--w:#f1ebe3}.p04 .p04-tbl .c3{--c:#2a6363;--w:#e4f0f0}.p04 .p04-tbl .c4{--c:#b91c1c;--w:#fbeaea}
+.p04 .p04-tbl img{display:block;width:auto;height:auto;max-width:100%;max-height:34px;object-view-box:var(--v)}
+.p04 .p04-tbl td.two img{max-height:21px}.p04 .p04-tbl td.two img+img{margin-top:3px}
+.p04 .p04-tbl td.no{color:var(--mute);font-size:14px}
+.p04 .p04-sum{margin-top:10px;font-size:16px;font-weight:700;color:var(--navy)}
+.p04 .p04-vw{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}.p04 .p04-vw .p04-tbl td{height:37px;padding-top:1px;padding-bottom:1px}.p04 .p04-vw .p04-tbl th{padding:3px 10px}.p04 .p04-vw .p04-tbl td.two img{max-height:17px}.p04 .p04-vw .p04-tbl td.two img+img{margin-top:2px}
+@media screen{:root:not(.p03-all) .p04 .p04-all{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .35s}
+:root:not(.p03-all) .p04[data-m="4"] .p04-all{opacity:1;visibility:visible}
+:root:not(.p03-all) .p04[data-m="4"] .p04-vw>.p03-body{opacity:0;visibility:hidden}}
+/* 전체 보기·인쇄: 왼쪽 목록을 빼고 그때·지금 4묶음을 가로로, 그 아래 표 */
+.p03-all .p04 .p04-vw>.p03-body{flex:none;height:80px;grid-template-columns:1fr;margin-bottom:4px}.p03-all .p04 .p04-vw .p03-facts{display:none}.p03-all .p04 .p04-vw .p03-shots{grid-template:minmax(0,1fr)/repeat(4,minmax(0,1fr))}
+.p03-all .p04 .p04-vw figcaption{display:none}.p03-all .p04 .p04-vw .p03-stack:last-child{--pad:16px!important}.p03-all .p04 .p04-all .p04-tbl td{height:30px;line-height:1.15;font-size:13px;padding-top:0;padding-bottom:0}.p03-all .p04 .p04-all .p04-tbl td img{max-height:26px}.p03-all .p04 .p04-all .p04-tbl td.two img{max-height:13px}
+@media print{.p04 .p04-vw>.p03-body{flex:none;height:80px;grid-template-columns:1fr;margin-bottom:4px}.p04 .p04-vw .p03-facts,.p04 .p04-vw figcaption{display:none}.p04 .p04-vw .p03-stack:last-child{--pad:16px!important}.p04 .p04-vw .p03-shots{grid-template:minmax(0,1fr)/repeat(4,minmax(0,1fr))}.p04 .p04-all .p04-tbl td{height:30px;line-height:1.15;font-size:13px;padding-top:0;padding-bottom:0}.p04 .p04-all .p04-tbl td img{max-height:26px}.p04 .p04-all .p04-tbl td.two img{max-height:13px}}
 </style>
  <section class="slide photo" data-title="간지 · 대응" style="background-image:url(../assets/photo/photo-response.jpg)"><div class="in">
   <div class="sn">07</div><div class="eyebrow">Root cause & Response</div><h1>다시<br><em>안전한 항로</em>로</h1><p class="lead">원인과 즉시 · 단기 · 중장기 대응</p></div></section>
 
- <!-- 기술적 원인 (보고서 6.1). 칸마다 원인, 작은 글은 보고서의 관련 단계 -->
- <section class="slide p04" data-title="기술적 원인" data-key="p04-tech">
-  <div class="eyebrow">07 · Root Cause</div><h2>기술적 <em>원인</em></h2>
-  <div class="p04-c4">
-   <div class="card f"><h3>웹 서버 침투</h3><ul><li>취약한 Log4j 2.14.1 사용, JVM 원격 코드 로딩 허용 <small>3.1</small></li><li>아웃바운드 전체 허용, 호스트 방화벽(ufw) 미사용 <small>3.1, 3.2, 3.8</small></li><li>DB 비밀번호 평문 저장, DB 계정의 과도한 접속 호스트·조회 권한 <small>3.2</small></li><li>메일 서버(25) 접속 허용, 내부 발신 인증 없음, 첨부파일 차단 미사용 <small>3.3, 3.4</small></li></ul></div>
-   <div class="card f"><h3>업무 PC 감염</h3><ul><li>취약한 WinRAR 6.22 사용 <small>3.4</small></li><li>외부 RDP(3389) 허용, RDP 클립보드 미차단 <small>3.5, 3.6</small></li><li>업무망 아웃바운드 전체 허용, 구간 간 차단 규칙 꺼짐 <small>3.4, 3.5, 3.9</small></li></ul></div>
-   <div class="card f"><h3>권한 획득</h3><ul><li>서비스 계정의 RC4 전용 암호화와 추측 가능한 비밀번호 <small>3.6</small></li><li>백신 실시간 보호 꺼짐, LSA 보호와 Credential Guard 미적용 <small>3.4~3.7</small></li></ul></div>
-   <div class="card f"><h3>확산·암호화</h3><ul><li>svc_backup이 Domain Admins 소속, Finance 공유·폴더 쓰기 가능 <small>3.6, 3.9</small></li><li>웹 서비스 계정의 다운로드 폴더 쓰기 허용, 배포 파일 무결성 검증 미흡 <small>3.8</small></li></ul></div>
+ <!-- 기술적 원인 4장 (보고서 3장·6.1)과 관리적 원인. 틀은 03 분석 장: 왼쪽 원인(li마다 한 단계), 오른쪽 사진. 빨간 네모는 화면에만 얹는다 -->
+ <section class="slide p04 p03-col" data-title="기술적 원인 · 웹 서버 침투" data-key="p04-tech-web" data-m="0">
+  <div class="eyebrow">07 · Root Cause</div><h2 class="p03-h">기술적 <em>원인</em> · 웹 서버 침투</h2>
+  <p class="p03-key">취약한 Log4j와 전부 열린 통신 규칙이 웹 서버 침투로 이어졌다.<br>필요한 통신만 남기고, 공격 시도를 탐지한다.</p>
+  <div class="p03-body p03-focus tight" style="--fs:380px">
+   <div class="p03-facts">
+    <ol class="p03-ev">
+     <li><b class="h">1</b><strong>취약한 Log4j <small class="p04-cat">취약점 관리</small></strong>
+      <ul><li><b>왜 뚫렸나</b> Log4j 2.14.1을 쓰고 JVM 원격 코드 로딩이 허용돼 있었다.</li> <li><b>어떻게 고쳤나</b> Log4j를 2.25.6으로 올려 운영 서버에 배포했다.</li></ul></li>
+     <li class="f"><b class="h">2</b><strong>전부 열린 아웃바운드 <small class="p04-cat">네트워크 통제</small></strong>
+      <ul><li><b>왜 뚫렸나</b> 웹 서버에서 밖으로 나가는 통신이 전부 허용돼 있었다.</li> <li><b>어떻게 고쳤나</b> 전체 허용을 없애고 필요한 규칙 8개만 남겼다.</li></ul></li>
+     <li class="f"><b class="h">3</b><strong>DB 계정 노출 <small class="p04-cat">계정·권한</small></strong>
+      <ul><li><b>왜 뚫렸나</b> DB 비밀번호가 평문이었고 접속 호스트와 조회 권한이 넓었다.</li> <li><b>어떻게 고쳤나</b> 접속은 웹 서버만, 직원 테이블 권한 회수, 비밀번호 교체·암호화 저장.</li></ul></li>
+     <li class="f"><b class="h">4</b><strong>메일 발송 경로 <small class="p04-cat">네트워크 통제</small></strong>
+      <ul><li><b>왜 뚫렸나</b> 웹 서버가 <span class="p04-nw">메일 서버(25)에</span> 접속했고 내부 발신에 인증이 없었다.</li> <li><b>어떻게 고쳤나</b> 웹→메일 차단, SMTP 인증 필수화, 위험 확장자 첨부 차단.</li></ul></li>
+    </ol>
+   </div>
+   <div class="p03-shots">
+    <div class="p03-stack" style="--h:0.387;--pad:64px;gap:4px">
+     <figure><span class="p04-rb"><img data-zoom src="../assets/rb-e08-01.png" width="900" height="200" alt="E08-01 pom.xml 버전을 2.14.1에서 2.25.6으로 변경"><i style="left:0.22%;top:1.00%;width:82.00%;height:27.00%"></i></span><figcaption>E08-01 · pom.xml 버전을 2.14.1에서 2.25.6으로 변경</figcaption></figure>
+     <figure><span class="p04-rb"><img data-zoom src="../assets/rb6-log4j-deployed.png" width="1416" height="234" alt="운영 서버 jar 교체 07:45:21 UTC, 서비스 시작 07:45:24 UTC, log4j-api·core 2.25.6"><i style="left:13.70%;top:14.10%;width:10.31%;height:11.54%"></i><i style="left:45.20%;top:42.74%;width:10.45%;height:13.25%"></i><i style="left:37.57%;top:71.79%;width:43.50%;height:27.35%"></i></span><figcaption>운영 서버 파일 교체 후 재시작, log4j-api·core 2.25.6 (12/24 16:45)</figcaption></figure>
+    </div>
+    <div class="p03-stack" style="--h:0.408;--pad:104px;gap:4px">
+     <figure><span class="p04-edge"><span class="p04-col"><span style="left:0.69%">유형</span><span style="left:25.70%">프로토콜</span><span style="left:38.19%">포트 범위</span><span style="left:50.72%">대상</span></span><span class="p04-rb"><img data-zoom src="../assets/rb4-e07-02.png" width="1385" height="102" alt="E07-02 조치 전 편집 화면: 모든 트래픽, 0.0.0.0/0"><i style="left:0.65%;top:11.76%;width:23.47%;height:39.22%"></i><i style="left:75.67%;top:59.80%;width:10.18%;height:35.29%"></i></span></span><figcaption>E07-02 · 조치 전: 모든 트래픽을 모든 곳(0.0.0.0/0)으로 허용</figcaption></figure>
+     <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb5-e07-03.png" width="1150" height="384" alt="E07-03 조치 후 아웃바운드 규칙 8개"><i style="left:48.3%;top:11.5%;width:11.0%;height:85.0%"></i></span><figcaption>E07-03 · 조치 후: 규칙 8개, 메일(25)·LDAP(1389) 허용 없음</figcaption></figure>
+    </div>
+    <div class="p03-stack" style="--h:0.427;--pad:92px;gap:12px">
+     <figure><span class="p04-rb"><img data-zoom src="../assets/rb2-e09-02.png" width="660" height="101" alt="E09-02 DB 접속 호스트를 10.30.20.10(웹 서버)으로 제한" style="--w:0.886"><i style="left:1.36%;top:68.32%;width:36.06%;height:18.81%"></i></span><figcaption>E09-02 · DB 접속 호스트를 10.30.20.10(웹 서버)으로 제한</figcaption></figure>
+     <figure><span class="p04-rb"><img data-zoom src="../assets/rb2-e10-03-a.png" width="745" height="40" alt="E10-03 "><i style="left:0.67%;top:7.50%;width:97.32%;height:42.50%"></i></span></figure>
+     <figure><span class="p04-rb"><img data-zoom src="../assets/rb2-e10-03-b.png" width="330" height="177" alt="E10-03 직원 테이블(employees) 조회 권한 회수, 6개만 남음" style="--w:0.443"><i style="left:1.82%;top:88.70%;width:61.82%;height:10.17%"></i></span><figcaption>E10-03 · 직원 테이블(employees) 조회 권한 회수, 6개만 남음</figcaption></figure>
+    </div>
+    <div class="p03-stack" style="--h:0.660;--pad:82px;gap:4px">
+     <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb-e06-01.png" width="1156" height="390" alt="E06-01 웹→메일(25) 차단 규칙 추가, 기존 허용은 비활성화"></span><figcaption>E06-01 · 웹→메일(25) 차단 규칙 추가, 기존 허용은 비활성화</figcaption></figure>
+     <figure><span class="p04-rb"><img data-zoom src="../assets/rb5-e06-02.png" width="1393" height="128" alt="E06-02 웹 서버에서 메일 서버 25 연결 시간 초과"><i style="left:52.4%;top:44.0%;width:13.4%;height:27.0%"></i></span><figcaption>E06-02 · 웹 서버에서 메일 서버(25) 연결 실패</figcaption></figure>
+     <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb5-e14-02.png" width="620" height="148" alt="E14-02 SMTP 인증 필수, 외부끼리 전달 해제"><i style="left:58.1%;top:24.0%;width:37.6%;height:37.0%"></i><i style="left:4.5%;top:82.0%;width:40.0%;height:16.0%"></i></span><figcaption>E14-02 · 내부 발신 인증 필수, 외부끼리 전달 금지</figcaption></figure>
+    </div>
+   </div>
   </div>
+  <p class="p03-src"><b>장비·증적</b>skylogis-web-ec2 · skylogis-web-sg · SKY-DB01 · SKY-FW01 · 2026-12-24 배포 · 증적 E08-01, E07-02·03, E09-02, E10-03, E06-01·02, E14-02</p>
  </section>
 
- <!-- 관리적 원인 (보고서 6.2) -->
- <section class="slide p04" data-title="관리적 원인" data-key="p04-mgmt">
-  <div class="eyebrow">07 · Root Cause</div><h2>관리적 <em>원인</em></h2>
-  <div class="p04-c2">
-   <div class="card f"><h3>퇴사자 계정(EMP-011) 방치</h3><p>비활성화하지 않고 방치</p><small>3.6</small></div>
-   <div class="card f"><h3>탐지해도 차단·경보로 이어지지 않음</h3><p>Suricata 차단 미사용·사용자 룰 미운영, Sysmon 기록의 경보 연계 부재</p><small>3.4~3.7, 3.9</small></div>
-   <div class="card f"><h3>자산·SW 목록과 정기 패치 절차 부재</h3><p>정기 취약점 진단·패치 프로세스 부재(Log4j·WinRAR 방치)</p><small>3.1, 3.4</small></div>
-   <div class="card f"><h3>초동대응 절차·훈련 미흡</h3><p>호스트별 수집 최대 9시간 시차</p><small>1.1</small></div>
+ <section class="slide p04 p03-col" data-title="기술적 원인 · 업무 PC 감염" data-key="p04-tech-pc" data-m="0">
+  <div class="eyebrow">07 · Root Cause</div><h2 class="p03-h">기술적 <em>원인</em> · 업무 PC 감염</h2>
+  <p class="p03-key">취약한 소프트웨어(WinRAR 6.22)로 감염됐고, 외부에서 업무 PC로 바로 접속할 수 있었다.<br>WinRAR를 7.30으로 업데이트하고, 외부 접속은 방화벽에서 막았다.</p>
+  <div class="p03-body p03-focus" style="--fs:380px">
+   <div class="p03-facts">
+    <ol class="p03-ev">
+     <li><b class="h">1</b><strong>취약한 WinRAR <small class="p04-cat">취약점 관리</small></strong>
+      <ul><li><b>왜 뚫렸나</b> 취약한 WinRAR 6.22를 쓰고 있었다.</li> <li><b>어떻게 고쳤나</b> WinRAR를 7.30으로 업데이트했다.</li></ul></li>
+     <li class="f"><b class="h">2</b><strong>열린 원격 접속 <small class="p04-cat">네트워크 통제</small></strong>
+      <ul><li><b>왜 뚫렸나</b> 외부 RDP(3389)가 허용됐고 클립보드 공유를 막지 않았다.</li> <li><b>어떻게 고쳤나</b> 외부 RDP 차단, 클립보드·드라이브 공유 차단. 다시 시도해 막히는 것을 확인했다.</li></ul></li>
+     <li class="f"><b class="h">3</b><strong>열린 업무망 <small class="p04-cat">네트워크 통제</small></strong>
+      <ul><li><b>왜 뚫렸나</b> 업무망 아웃바운드가 전부 허용됐고 구간 간 차단 규칙이 꺼져 있었다.</li> <li><b>어떻게 고쳤나</b> 인터넷은 80·443만, 구간 간 차단 켬, 공격자 서버 차단.</li></ul></li>
+    </ol>
+   </div>
+   <div class="p03-shots g3b">
+    <div class="p03-stack" style="--h:0.616;--pad:40px;gap:4px">
+     <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb2-e17-01.png" width="588" height="362" alt="E17-01 업데이트 파일 속성: 제품 버전 7.30.0"><i style="left:4.76%;top:56.35%;width:39.12%;height:5.25%"></i></span><figcaption>E17-01 · 업데이트 파일 속성: 제품 버전 7.30.0</figcaption></figure>
+    </div>
+    <div class="p03-stack" style="--h:0.463;--pad:64px;gap:4px">
+     <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb5-e05-04.png" width="1290" height="200" alt="E05-04 pfSense가 10.30.10.20의 3389 접속을 차단한 기록"><i style="left:31.5%;top:2.0%;width:19.5%;height:95.0%"></i><i style="left:52.6%;top:2.0%;width:38.6%;height:95.0%"></i></span><figcaption>E05-04 · pfSense 차단 기록: 10.30.10.20 → 10.20.20.10:3389</figcaption></figure>
+     <figure><span class="p04-rb"><img data-zoom src="../assets/rb-e20-02.png" width="780" height="240" alt="E20-02 클립보드·드라이브 공유 차단 값 0x1 (1 = 차단)"><i style="left:5.26%;top:26.25%;width:41.92%;height:8.33%"></i><i style="left:5.26%;top:84.58%;width:40.77%;height:7.50%"></i></span><figcaption>E20-02 · 클립보드·드라이브 공유 차단 값 0x1 (1 = 차단)</figcaption></figure>
+    </div>
+    <div class="p03-stack" style="--h:0.426;--pad:64px;gap:4px">
+     <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb-e04-03.png" width="980" height="215" alt="E04-03 공격자 서버(H_ATTACKER) 차단 규칙"></span><figcaption>E04-03 · 공격자 서버(H_ATTACKER) 차단 규칙</figcaption></figure>
+     <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb-e03-01.png" width="980" height="202" alt="E03-01 그 외 구간 차단, 인터넷은 P_WEB_OUT, 나머지 차단"><i style="left:62.24%;top:38.61%;width:14.29%;height:13.86%"></i></span><figcaption>E03-01 · 그 외 구간 차단, 인터넷은 P_WEB_OUT, 나머지 차단</figcaption></figure>
+    </div>
+   </div>
   </div>
+  <p class="p03-src"><b>장비·증적</b>SKY-PC01 · SKY-FW01 · 증적 E17-01, E05-04, E20-02, E04-03, E03-01</p>
  </section>
 
- <!-- 조치 (보고서 7.1·7.2·7.3). 세 시기: 맨 아래 i.f 2개가 → 두 번을 받는다. Local AI는 05로 이어지게 맨 끝 -->
+ <section class="slide p04 p03-col" data-title="기술적 원인 · 권한 획득" data-key="p04-tech-priv" data-m="0">
+  <div class="eyebrow">07 · Root Cause</div><h2 class="p03-h">기술적 <em>원인</em> · 권한 획득</h2>
+  <p class="p03-key">추측 가능한 서비스 계정 비밀번호와 꺼진 보호 기능이 권한 탈취로 이어졌다.<br>암호 방식을 RC4에서 AES로 바꾸고 비밀번호를 교체했으며, '실시간 보호' 기능을 켰다.</p>
+  <div class="p03-body p03-focus" style="--fs:380px">
+   <div class="p03-facts">
+    <ol class="p03-ev">
+     <li><b class="h">1</b><strong>약한 서비스 계정 <small class="p04-cat">계정·권한</small></strong>
+      <ul><li><b>왜 뚫렸나</b> RC4 전용 암호화에 추측 가능한 비밀번호였다.</li> <li><b>어떻게 고쳤나</b> svc_backup을 AES 전용으로 바꾸고 비밀번호를 교체했다.</li></ul></li>
+     <li class="f"><b class="h">2</b><strong>꺼진 보호 기능 <small class="p04-cat">보안 설정</small></strong>
+      <ul><li><b>왜 뚫렸나</b> 백신 실시간 보호가 꺼졌고 LSA 보호와 Credential Guard가 없었다.</li> <li><b>어떻게 고쳤나</b> PC와 DC의 실시간 보호·방화벽 켬, LSA 보호 적용. Credential Guard는 구성만 마쳤다.</li></ul></li>
+    </ol>
+   </div>
+   <div class="p03-shots g2">
+    <div class="p03-stack" style="--h:0.359;--pad:64px;gap:4px">
+     <figure><span class="p04-rb"><img data-zoom src="../assets/rb-e21-02.png" width="880" height="180" alt="E21-02 암호화 방식 24 = AES만 사용"><i style="left:37.50%;top:75.00%;width:4.32%;height:13.89%"></i></span><figcaption>E21-02 · 암호화 방식 24 = AES만 사용</figcaption></figure>
+     <figure><span class="p04-rb"><img data-zoom src="../assets/rb2-e21-01-pw.png" width="700" height="108" alt="E21-01 비밀번호 변경 시각 2026-12-23"><i style="left:14.29%;top:75.93%;width:28.00%;height:16.67%"></i></span><figcaption>E21-01 · 비밀번호 변경 시각 2026-12-23</figcaption></figure>
+    </div>
+    <div class="p03-stack" style="--h:0.432;--pad:64px;gap:4px">
+     <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb-e18-01.png" width="700" height="160" alt="E18-01 업무 PC 백신 실시간 보호 켬"><i style="left:5.14%;top:76.25%;width:14.00%;height:17.50%"></i></span><figcaption>E18-01 · 업무 PC 백신 실시간 보호 켬</figcaption></figure>
+     <figure><span class="p04-rb"><img data-zoom src="../assets/rb-e23-04.png" width="640" height="130" alt="E23-04 LSASS가 보호된 프로세스로 시작 (LSA 보호)"><i style="left:0.00%;top:76.92%;width:95.78%;height:13.85%"></i></span><figcaption>E23-04 · LSASS가 보호된 프로세스로 시작 (LSA 보호)</figcaption></figure>
+    </div>
+   </div>
+  </div>
+  <p class="p03-src"><b>장비·증적</b>SKY-DC01 · SKY-PC01 · 2026-12-23 (E21-01, E23-04) · 증적 E21-01·02, E18-01, E23-04</p>
+ </section>
+
+ <section class="slide p04 p03-col" data-title="기술적 원인 · 확산·암호화" data-key="p04-tech-spread" data-m="0">
+  <div class="eyebrow">07 · Root Cause</div><h2 class="p03-h">기술적 <em>원인</em> · 확산·암호화</h2>
+  <p class="p03-key">svc_backup 하나가 도메인 관리자 권한과 Finance 쓰기 권한을 함께 가졌다.<br>필요한 권한만 남기고 파일 변경을 감시한다.</p>
+  <div class="p03-body p03-focus" style="--fs:380px">
+   <div class="p03-facts">
+    <ol class="p03-ev">
+     <li><b class="h">1</b><strong>과도한 계정 권한 <small class="p04-cat">계정·권한</small></strong>
+      <ul><li><b>왜 뚫렸나</b> svc_backup이 <span class="p04-nw">Domain Admins</span>이면서 Finance 폴더에 쓸 수 있었다.</li> <li><b>어떻게 고쳤나</b> <span class="p04-nw">Domain Admins</span>에서 제외하고, Finance 쓰기는 GG_Finance만.</li></ul></li>
+     <li class="f"><b class="h">2</b><strong>교체 가능한 배포 파일 <small class="p04-cat">보안 설정</small></strong>
+      <ul><li><b>왜 뚫렸나</b> 웹 서비스 계정이 다운로드 폴더에 쓸 수 있었고 무결성 검증이 미흡했다.</li> <li><b>어떻게 고쳤나</b> 쓰기 권한을 제거하고 파일 변경을 실시간 감시한다.</li></ul></li>
+    </ol>
+   </div>
+   <div class="p03-shots g2">
+    <div class="p03-stack" style="--h:0.690;--pad:74px;gap:4px">
+     <figure><span class="p04-rb"><img data-zoom src="../assets/rb-e21-01-group.png" width="870" height="104" alt="E21-01 Domain Admins에서 제거, 남은 그룹은 Domain Users"><i style="left:0.23%;top:78.85%;width:13.10%;height:17.31%"></i></span><figcaption>E21-01 · Domain Admins에서 제거, 남은 그룹은 Domain Users</figcaption></figure>
+     <figure><span class="p04-rb"><img data-zoom src="../assets/rb5-e24-04.png" width="515" height="343" alt="E24-04 Finance valid users·write list가 GG_Finance, other 권한 없음" style="--w:0.76"><i style="left:13.0%;top:15.4%;width:55.0%;height:4.8%"></i><i style="left:13.0%;top:24.8%;width:53.0%;height:4.8%"></i><i style="left:0.8%;top:86.2%;width:17.0%;height:5.2%"></i></span><figcaption>E24-04 · Finance 접근·쓰기는 GG_Finance만</figcaption></figure>
+     <figure><span class="p04-rb"><img data-zoom src="../assets/rb5-e24-05.png" width="660" height="50" alt="E24-05 svc_backup의 Finance 접근 NT_STATUS_ACCESS_DENIED"><i style="left:0.0%;top:66.0%;width:54.0%;height:32.0%"></i></span><figcaption>E24-05 · svc_backup 접근 거부(NT_STATUS_ACCESS_DENIED)</figcaption></figure>
+    </div>
+    <div class="p03-stack" style="--h:0.324;--pad:64px;gap:4px">
+     <figure><span class="p04-rb"><img data-zoom src="../assets/rb-e12-01.png" width="1100" height="333" alt="E12-01 소유자 root, 웹 서비스 계정 쓰기 시험 결과 Not writable" style="--w:0.87"><i style="left:0.09%;top:54.35%;width:17.64%;height:8.11%"></i><i style="left:0.09%;top:72.37%;width:17.64%;height:8.11%"></i><i style="left:0.09%;top:90.69%;width:17.64%;height:7.81%"></i></span><figcaption>E12-01 · 소유자 root, 웹 서비스 계정 쓰기 시험 결과 Not writable</figcaption></figure>
+     <figure><span class="p04-rb"><img data-zoom src="../assets/rb-e13-03.png" width="1420" height="86" alt="E13-03 다운로드 폴더 실시간 감시 시작"><i style="left:0.14%;top:66.28%;width:96.62%;height:33.72%"></i></span><figcaption>E13-03 · 다운로드 폴더 실시간 감시 시작</figcaption></figure>
+    </div>
+   </div>
+  </div>
+  <p class="p03-src"><b>장비·증적</b>SKY-DC01 · SKY-FS01 · skylogis-web-ec2 · 2026-12-23 (E13-03) · 증적 E21-01, E24-04·05, E12-01, E13-03</p>
+ </section>
+
+ <section class="slide p04 p03-col" data-title="관리적 원인" data-key="p04-mgmt" data-m="0">
+  <div class="eyebrow">07 · Root Cause</div><h2 class="p03-h">관리적 <em>원인</em></h2>
+  <p class="p03-key">퇴사자 계정이 남아 있었고, 탐지해도 경보로 이어지지 않았다.<br>계정과 경보를 고치고, 점검과 훈련을 지침으로 정했다.</p>
+  <div class="p03-body p03-focus" style="--fs:380px">
+   <div class="p03-facts">
+    <ol class="p03-ev">
+     <li><b class="h">1</b><strong>퇴사자 계정 방치 <small class="p04-cat">인적 오류</small></strong>
+      <ul><li><b>무엇이 문제였나</b> 퇴사자 <span class="p04-nw">계정(EMP-011)을</span> 비활성화하지 않고 뒀다.</li> <li><b>어떻게 고쳤나</b> <span class="p04-nw">EMP-011을</span> 비활성화하고 GG_ITOps 그룹에서 뺐다.</li></ul></li>
+     <li class="f"><b class="h">2</b><strong>경보로 이어지지 않는 탐지 <small class="p04-cat">보안 관제</small></strong>
+      <ul><li><b>무엇이 문제였나</b> Suricata 차단 미사용·사용자 룰 미운영, Sysmon 기록의 경보 연계가 없었다.</li> <li><b>어떻게 고쳤나</b> 공격 유형별 경보 룰 등록, 중앙 경보 연계, 메일 로그 기록, Suricata 차단 모드 전환.</li></ul></li>
+     <li class="f"><b class="h">3</b><strong>자산·SW 목록과 정기 패치 절차 부재 <small class="p04-cat">정책</small></strong>
+      <ul><li><b>무엇이 문제였나</b> 정기 취약점 진단·패치 절차가 없어 Log4j·WinRAR가 방치됐다.</li> <li><b>어떻게 고쳤나</b> 자산 식별 대장을 만들고, 패치와 취약점 점검을 대응 지침에 정했다.</li></ul></li>
+     <li class="f"><b class="h">4</b><strong>초동대응 절차·훈련 미흡 <small class="p04-cat">정책</small></strong>
+      <ul><li><b>무엇이 문제였나</b> 호스트별 수집에 최대 9시간 시차가 났다.</li> <li><b>어떻게 고쳤나</b> 신고 10분, 담당 지정 15분, 우선 증거 보전 30분 안에 시작하도록 지침에 정했다. 훈련은 연 1회 이상.</li></ul></li>
+    </ol>
+   </div>
+   <div class="p03-shots g2">
+    <div class="p03-stack" style="--h:0.458;--pad:40px;gap:4px">
+     <figure><span class="p04-rb"><img data-zoom src="../assets/rb-e22-01.png" width="830" height="380" alt="E22-01 계정 비활성화(Enabled False)와 그룹 제외"><i style="left:30.84%;top:57.63%;width:6.75%;height:4.74%"></i><i style="left:0.12%;top:94.47%;width:13.37%;height:4.74%"></i></span><figcaption>E22-01 · 계정 비활성화(Enabled False)와 그룹 제외</figcaption></figure>
+    </div>
+    <div class="p03-stack" style="--h:0.298;--pad:62px;gap:8px">
+     <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb5-e25-10.png" width="1160" height="228" alt="E25-10 실제 웹 요청에 Wazuh 룰 100102 경보 2건"><i style="left:74.8%;top:1.0%;width:6.4%;height:12.5%"></i><i style="left:0.3%;top:61.5%;width:99.4%;height:37.5%"></i></span><figcaption>E25-10 · 실제 웹 요청에 Wazuh 경보 2건 (룰 100102)</figcaption></figure>
+     <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb5-e25-11.png" width="910" height="92" alt="E25-11 Suricata IPS Mode: Inline Mode"><i style="left:25.2%;top:60.0%;width:18.8%;height:37.0%"></i></span><figcaption>E25-11 · Suricata 차단 모드 설정 (Inline Mode)</figcaption></figure>
+    </div>
+    <div class="p04-doc"><div><table><colgroup><col style="width:56%"><col style="width:44%"></colgroup><thead><tr><th>할 일</th><th>주기·기준</th></tr></thead><tbody><tr><td>보안 패치·지원 종료 점검</td><td>유지보수 일정에 따라</td></tr><tr><td>바로 못 고치는 항목</td><td>사유와 조치 일정 기록</td></tr><tr><td>서버·PC 취약점 점검</td><td>연 1회 이상</td></tr><tr><td>퇴직·직무 변경 계정 정리</td><td>유지보수 일정에 따라</td></tr><tr><td>백업 복구 시험</td><td>연 1회 이상</td></tr><tr><td>KISA 보안 권고 확인</td><td>상시</td></tr></tbody></table></div></div>
+    <div class="p04-doc"><div><table><colgroup><col style="width:56%"><col style="width:44%"></colgroup><thead><tr><th>훈련에서 볼 것</th><th>목표 기준</th></tr></thead><tbody><tr><td>최초 인지·신고</td><td>즉시(10분 이내)</td></tr><tr><td>비상연락망 전파·담당 지정</td><td>15분 이내</td></tr><tr><td>자산별 증거 보전 착수</td><td>우선 30분, 기타 1시간 이내</td></tr><tr><td>네트워크 격리·초기 대응</td><td>확산 중 즉시, 기타 1시간 이내</td></tr></tbody></table><p class="p04-note"><b>훈련 유형</b>웹 서비스 침해, 피싱, 계정 탈취, 내부 확산, 개인정보 유출, 랜섬웨어</p></div></div>
+   </div>
+  </div>
+  <p class="p03-src"><b>장비·증적</b>SKY-DC01 · SKY-SIEM01 · 증적 E22-01, E25-10·11 · 대응 지침 v1.1 제13조·제21조·첨부 8 · 자산 식별 대장</p>
+ </section>
+
+ <!-- 조치 (보고서 7.1·7.2·7.3). 세 시기: 맨 아래 i.f 2개가 → 두 번을 받는다. 순서는 보고서 7장 번호 -->
  <section class="slide p04" data-title="조치" data-key="p04-action" data-m="0">
   <div class="eyebrow">08 · Response</div><h2>시기별 <em>조치</em></h2>
   <div class="p04-flow"><div>즉시</div><div>단기</div><div>중장기</div></div>
   <div class="p04-box">
    <ul class="p04-pn" style="--r:4">
-    <li><b>탈취 계정 비밀번호 교체</b> <small>svc_backup, EMP-014, Administrator, webapp_user</small></li>
-    <li><b>퇴사자 계정 비활성화, krbtgt 2회 재설정</b> <small>EMP-011, krbtgt</small></li>
-    <li><b>공격자 서버·외부 RDP 차단</b> <small>10.30.10.20, SKY-FW01</small></li>
-    <li><b>부록 A IOC·YARA 룰로 전 호스트 점검</b> <small>전체 호스트 (112.218.95.58 차단 제외)</small></li>
-    <li><b>감염 PC·웹 서버 격리·재구축, 공격 도구 삭제</b> <small>SKY-PC01, skylogis-web-ec2</small></li>
-    <li><b>웹 다운로드 파일 원본 복원, 교체본 내려받은 PC 점검</b> <small>skylogis-web-ec2, 다운로드 사용자 1명</small></li>
-    <li><b>암호화 파일(101개) XOR 복원·무결성 검증(몸값 미지불)</b> <small>SKY-DC01, SKY-FS01, SKY-PC01</small></li>
-    <li><b>법적 신고·통지, 보완 신고</b> <small>KISA·개인정보위, 정보주체</small></li>
+    <li><b>탈취 계정 비밀번호 교체</b> <small>svc_backup, EMP-014, Administrator, webapp_user <i class="st">완료 12/11 11:47</i></small></li>
+    <li><b>퇴사자 계정(EMP-011) 비활성화, krbtgt 2회 재설정</b> <small>EMP-011, krbtgt <i class="st">완료 12/11 09:42 · krbtgt 2차 12/12 15:18</i></small></li>
+    <li><b>공격자 서버·외부 RDP 차단</b> <small>10.30.10.20, SKY-FW01 <i class="st">완료 12/11 10:36</i></small></li>
+    <li><b>부록 A IOC·YARA 룰로 전 호스트 점검</b> <small>전체 호스트 (112.218.95.58 차단 제외) <i class="st">완료 12/12 18:23</i></small></li>
+    <li><b>감염 PC·웹 서버 격리·재구축, 공격 도구 삭제</b> <small>SKY-PC01, <span class="p04-nw">skylogis-web-ec2</span> <i class="st">격리 12/11 09:15(PC)·10:25(웹 서버), 재구축 12/15 17:52</i></small></li>
+    <li><b>웹 다운로드 파일 원본 복원, 교체본 내려받은 PC 점검</b> <small>skylogis-web-ec2, 다운로드 사용자 1명 <i class="st">완료 12/11 13:14</i></small></li>
+    <li><b>암호화 파일(101개) XOR 복원·무결성 검증</b> <small>SKY-DC01, SKY-FS01, SKY-PC01 <i class="st">완료 12/14 16:09</i></small></li>
+    <li><b>법적 신고·통지, 보완 신고</b> <small>KISA·개인정보위, 정보주체 <i class="st">1차 12/11 09:30, 보완 12/12 10:41 완료</i></small></li>
    </ul>
    <ul class="p04-pn" style="--r:5">
-    <li><b>Log4j·WinRAR 패치, JVM trustURLCodebase 해제, WAF jndi: 탐지</b> <small>skylogis-web-ec2, 전체 PC</small></li>
-    <li><b>웹 서버 아웃바운드 최소화(LDAP·RMI 포함, 보안 그룹·ufw), 메일 서버(25) 접속 차단</b> <small>skylogis-web-ec2</small></li>
-    <li><b>메일 서버 SMTP 인증 필수화</b> <small>메일 서버</small></li>
-    <li><b>설정 파일 DB 비밀번호 암호화, DB 계정 최소권한·접속 호스트 제한</b> <small>skylogis-web-ec2, SKY-DB01</small></li>
-    <li><b>서비스 계정 RC4 비활성화(AES만)·gMSA 전환, svc_backup Domain Admins 제외</b> <small>AD</small></li>
-    <li><b>Temp·압축 해제 폴더 실행 차단(ASR·AppLocker), csc.exe 등 컴파일러(LoLBin) 제한</b> <small>전체 PC</small></li>
-    <li><b>백신 실시간 차단 적용, EDR 도입 검토</b> <small>전체 PC·서버</small></li>
-    <li><b>RDP 접근통제(IP·MFA), GPO 클립보드·드라이브 리다이렉션 차단</b> <small>SKY-FW01, 전체 PC</small></li>
-    <li><b>업무망 아웃바운드 허용 포트 외 차단(4444·8080 등), 구간 간 차단 규칙 활성화</b> <small>SKY-FW01</small></li>
-    <li><b>웹 다운로드 폴더 쓰기 권한 제거, 배포 파일 해시 검증</b> <small>skylogis-web-ec2</small></li>
+    <li><b>Log4j·WinRAR 패치, JVM trustURLCodebase 해제, WAF jndi: 탐지</b> <small>skylogis-web-ec2, 전체 PC <i class="st">Log4j·WinRAR 완료</i></small></li>
+    <li><b>웹 서버 아웃바운드 최소화(LDAP·RMI 포함, 보안 그룹), 메일 서버(25) 접속 차단</b> <small>skylogis-web-ec2 <i class="st">완료 12/16 17:08</i></small></li>
+    <li><b>메일 서버 SMTP 인증 필수화</b> <small>메일 서버 <i class="st">완료 12/18 11:34</i></small></li>
+    <li><b>설정 파일 DB 비밀번호 암호화, DB 계정 최소권한·접속 호스트 제한</b> <small>skylogis-web-ec2, SKY-DB01 <i class="st">완료 12/19 16:12</i></small></li>
+    <li><b>서비스 계정 RC4 비활성화(AES만)·gMSA 전환, svc_backup Domain Admins 제외</b> <small>AD <i class="st">완료 12/22 17:46</i><i class="st ing">gMSA 검토중</i></small></li>
+    <li><b>Temp·압축 해제 폴더 실행 차단(ASR·AppLocker), csc.exe 등 컴파일러(LoLBin) 제한</b> <small>전체 PC <i class="st">완료 12/23 15:21</i></small></li>
+    <li><b>백신 실시간 차단 적용, EDR 도입 검토</b> <small>전체 PC·서버 <i class="st">완료 12/19 10:53</i><i class="st ing">EDR 승인 검토중</i></small></li>
+    <li><b>RDP 접근통제(IP·MFA), GPO 클립보드·드라이브 리다이렉션 차단</b> <small>SKY-FW01, 전체 PC <i class="st">완료 12/17 15:39</i><i class="st ing">MFA 도입 검토중</i></small></li>
+    <li><b>업무망 아웃바운드 허용 포트 외 차단(4444·8080 등), 구간 간 차단 규칙 활성화</b> <small>SKY-FW01 <i class="st">완료 12/17 11:16</i></small></li>
+    <li><b>웹 다운로드 폴더 쓰기 권한 제거, 배포 파일 해시 검증</b> <small>skylogis-web-ec2 <i class="st">완료 12/16 10:58</i></small></li>
    </ul>
    <ul class="p04-pn" style="--r:6">
-    <li><b>Credential Guard·LSA 보호, LAPS 도입</b> <small>전체 Windows</small></li>
-    <li><b>AD Tiering(도메인 관리자 일반 PC 로그온 차단)</b> <small>AD</small></li>
-    <li><b>SIEM 경보 룰 등록(RC4 4769, 로그온 유형 9, jndi:, 대량 확장자 변경)</b> <small>전체 서버·PC</small></li>
-    <li><b>Suricata 차단 모드 전환·사용자 룰 운영</b> <small>SKY-FW01</small></li>
-    <li><b>공유 권한 최소화</b> <small>SKY-FS01</small></li>
-    <li><b>오프라인 백업 구축·복구 훈련</b> <small>전사 인프라</small></li>
-    <li><b>악성 첨부 대응 교육, 메일 첨부 검사</b> <small>전 직원, 메일 서버</small></li>
-    <li><b>SIEM으로 배포 파일 무결성 감시(FIM)</b> <small>skylogis-web-ec2</small></li>
-    <li><b>자산·SW 목록 관리, 정기 취약점 진단·패치</b> <small>전체 서버·PC</small></li>
-    <li><b>퇴사자 계정 정기 점검</b> <small>AD</small></li>
-    <li><b>초동대응 절차(IR Playbook) 수립·정기 훈련</b> <small>보안 담당 조직, 전 직원</small></li>
-    <li><b>Local AI로 SIEM 로그 보조 분석, 오탐 선별·경보 우선순위 판단(내부 처리)</b> <small>SIEM 로그 · 기본 통제·SIEM 경보 안정화 후</small></li>
+    <li><b>Credential Guard·LSA 보호, LAPS 도입</b> <small>전체 Windows <i class="st">LSA 보호 적용</i><i class="st plan">나머지 2027 1Q 예정</i></small></li>
+    <li><b>AD Tiering(도메인 관리자 일반 PC 로그온 차단)</b> <small>AD <i class="st plan">2027 2Q 예정</i></small></li>
+    <li><b>SIEM 경보 룰 등록(RC4 4769, 로그온 유형 9, jndi:, 대량 확장자 변경)</b> <small>전체 서버·PC <i class="st">완료 12/18 15:12</i></small></li>
+    <li><b>Suricata 차단 모드 전환·사용자 룰 운영</b> <small>SKY-FW01 <i class="st">완료 12/17 17:04</i></small></li>
+    <li><b>Local AI로 SIEM 로그 보조 분석, 오탐 선별·경보 우선순위 판단(내부 처리)</b> <small>SIEM 로그 · 기본 통제·SIEM 경보 안정화 후 <i class="st ing">진행중</i></small></li>
+    <li><b>공유 권한 최소화</b> <small>SKY-FS01 <i class="st">Finance 완료</i><i class="st plan">전체 2027 1월 예정</i></small></li>
+    <li><b>오프라인 백업 구축·복구 훈련</b> <small>전사 인프라 <i class="st">복구 완료 12/15 17:52</i><i class="st plan">정기 운영 필요</i></small></li>
+    <li><b>악성 첨부 대응 교육, 메일 첨부 검사</b> <small>전 직원, 메일 서버 <i class="st plan">향후 추진</i></small></li>
+    <li><b>SIEM으로 배포 파일 무결성 감시(FIM)</b> <small>skylogis-web-ec2 <i class="st">완료 12/21 16:44</i></small></li>
+    <li><b>자산·SW 목록 관리, 정기 취약점 진단·패치</b> <small>전체 서버·PC <i class="st">대장 완료 12/18 16:37</i><i class="st plan">정기 운영 필요</i></small></li>
+    <li><b>퇴사자 계정 정기 점검</b> <small>AD <i class="st">개별 완료 12/11 09:42</i><i class="st plan">정기 운영 필요</i></small></li>
+    <li><b>침해사고 초동대응 절차(IR Playbook) 수립·정기 훈련</b> <small>보안 담당 조직, 전 직원 <i class="st">수립 완료 12/22 14:08</i><i class="st plan">정기 훈련 필요</i></small></li>
    </ul>
   </div><i class="f stepm"></i><i class="f stepm"></i>
  </section>
 
- <!-- 재발방지 검증: 결과는 12/23에 넣는다 -->
- <section class="slide p04" data-title="재발방지 검증" data-key="p04-verify">
-  <div class="eyebrow">08 · Verification</div><h2>재발방지 <em>검증</em></h2>
-  <div class="p04-vf"><div>룰 OFF</div><div>같은 공격 재수행</div><div>룰 ON</div></div>
-  <div class="p04-rs"><div><b>룰 OFF</b><span>결과 입력 예정(12/23)</span></div><div><b>룰 ON</b><span>결과 입력 예정(12/23)</span></div></div>
+ <!-- 재발방지 검증: 공격 단계별 전 → 후. 사진은 SkyLogis_취약부분조치정리.docx의 E번호. 넘김 4번은 PHASE 1~4 -->
+ <section class="slide p04 p03-col" data-title="재발방지 검증" data-key="p04-verify" data-m="0">
+  <div class="eyebrow">08 · Verification</div><h2 class="p03-h">재발방지 <em>검증</em></h2>
+  <p class="p03-key">공격에 쓰인 경로를 다시 시도했다. 접속은 막혔고, Log4Shell 시도는 경보로 남았다.</p>
+  <div class="p04-vw">
+  <div class="p03-body p03-focus" style="--fs:380px">
+   <div class="p03-facts">
+    <ol class="p03-ev">
+     <li><b class="h">1</b><strong>외부 RDP 접속</strong>
+      <ul><li><b>그때</b> 공격 서버가 업무 PC 세션에 접속했다.</li> <li><b>지금</b> pfSense가 3389 접속을 차단했다.</li></ul></li>
+     <li class="f"><b class="h">2</b><strong>웹 서버 → 메일 서버</strong>
+      <ul><li><b>그때</b> 웹 서버에서 피싱 메일을 보냈다.</li> <li><b>지금</b> 메일 서버(25) 연결이 실패했다.</li></ul></li>
+     <li class="f"><b class="h">3</b><strong>svc_backup의 Finance 접근</strong>
+      <ul><li><b>그때</b> 이 계정으로 DC01의 Finance 파일을 암호화했다.</li> <li><b>지금</b> FS01의 Finance 공유 접근이 거부됐다.</li></ul></li>
+     <li class="f"><b class="h">4</b><strong>Log4Shell 시도</strong>
+      <ul><li><b>그때</b> JNDI 요청으로 서버에서 명령이 실행됐다.</li> <li><b>지금</b> 시도는 경보로 잡혔고, 패치 뒤에는 통하지 않았다.</li></ul></li>
+     <li class="f"><b class="h">5</b><strong>나머지 조치</strong>
+      <ul><li>공격 단계별 전 → 후와 확인 화면</li></ul></li>
+    </ol>
+   </div>
+   <div class="p03-shots g2">
+    <div class="p03-stack" style="--h:0.420;--pad:62px;gap:6px">
+     <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb5-then-rdp-time.png" width="900" height="52" alt="RDP 접속 기록 시각 2026-12-10 18:15:57"></span></figure>
+     <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb5-then-rdp.png" width="520" height="198" alt="10.30.10.20의 EMP-014 RDP 세션 연결 성공" style="--w:0.55"></span><figcaption>그때 · 10.30.10.20이 RDP로 EMP-014 세션 접속 (12/10 18:15)</figcaption></figure>
+     <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb5-e05-04.png" width="1290" height="200" alt="pfSense 3389 차단 기록"><i style="left:31.5%;top:2.0%;width:19.5%;height:95.0%"></i><i style="left:52.6%;top:2.0%;width:38.6%;height:95.0%"></i></span><figcaption>지금 · pfSense가 3389 접속을 차단 (12/24 14:01)</figcaption></figure>
+    </div>
+    <div class="p03-stack" style="--h:0.154;--pad:62px;gap:6px">
+     <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb5-then-mail-a.png" width="1195" height="37" alt="swaks 메일 발송 명령"></span></figure>
+     <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb5-then-mail-b.png" width="547" height="37" alt="메일 서버 10.20.30.10 25번 포트" style="--w:0.458"><i style="left:0.5%;top:3.0%;width:99.0%;height:94.0%"></i></span><figcaption>그때 · 웹 서버에서 메일 서버(25)로 피싱 메일 발송 (12/10 18:10)</figcaption></figure>
+     <figure><span class="p04-rb"><img data-zoom src="../assets/rb5-e06-02.png" width="1393" height="128" alt="메일 서버 25 연결 시간 초과"><i style="left:52.4%;top:44.0%;width:13.4%;height:27.0%"></i></span><figcaption>지금 · 웹 서버에서 10.20.30.10:25 연결 실패, 시간 초과 (12/24)</figcaption></figure>
+    </div>
+    <div class="p03-stack" style="--h:0.262;--pad:62px;gap:6px">
+     <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb5-then-finance-time.png" width="1300" height="38" alt="암호화 명령 실행 시각 2026-12-10 18:42:42"></span></figure>
+     <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb5-then-finance.png" width="1671" height="262" alt="svc_backup의 Finance 파일 XOR 암호화 명령"></span><figcaption>그때 · svc_backup이 DC01의 Finance 파일 암호화 (12/10 18:42)</figcaption></figure>
+     <figure><span class="p04-rb"><img data-zoom src="../assets/rb5-e24-05.png" width="660" height="50" alt="svc_backup Finance 접근 거부"><i style="left:0.0%;top:66.0%;width:54.0%;height:32.0%"></i></span><figcaption>지금 · svc_backup의 FS01 Finance 공유 접근 거부 (12/24)</figcaption></figure>
+    </div>
+    <div class="p03-stack" style="--h:0.383;--pad:100px;gap:0;justify-content:space-evenly">
+     <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb5-then-jndi.png" width="1500" height="200" alt="app.log의 JNDI 문자열 요청"></span><figcaption>그때 · JNDI 문자열을 넣은 요청 (app.log, 12/10 18:05)</figcaption></figure>
+     <figure><span class="p04-rb p04-edge"><img data-zoom src="../assets/rb8-alert-after.png" width="1090" height="84" alt="Wazuh 룰 100102 경보, 12/24 17:24:21"><i style="left:0.30%;top:52.00%;width:99.40%;height:45.00%"></i></span><figcaption>지금 · 패치 뒤에도 시도는 경보로 탐지 (12/24 17:24)</figcaption></figure>
+     <figure><span class="p04-rb"><img data-zoom src="../assets/rb7-patchtest.png" width="952" height="164" alt="패치 뒤 재시도: nc는 Listening만, app.log에 jndi 문자열이 글자로 기록"><i style="left:0.63%;top:28.05%;width:51.26%;height:21.34%"></i><i style="left:2.73%;top:72.56%;width:96.64%;height:21.95%"></i></span><figcaption>지금 · 같은 방식으로 다시 시도: 접속 없음, 글자로만 기록 (12/24 17:38)</figcaption></figure>
+    </div>
+   </div>
+  </div>
+  <div class="p04-all"><table class="p04-tbl">
+   <colgroup><col style="width:112px"><col style="width:176px"><col style="width:236px"><col style="width:216px"><col></colgroup>
+   <thead><tr><th colspan="2">공격 단계</th><th>전</th><th>후</th><th>확인 화면</th></tr></thead>
+   <tbody>
+    <tr class="c1"><td class="ph" rowspan="2">PHASE 1<br>초기 침투</td><td class="t"><i>1</i>정찰 · Log4Shell</td><td>Log4j 2.14.1</td><td>2.25.6 배포, 외부 LDAP 허용 제거</td><td class="two"><img data-zoom src="../assets/rb6-log4j-deployed.png" style="--v:inset(202px 268px 0px 534px)" alt="운영 서버 jar 안의 log4j-core-2.25.6.jar"><img data-zoom src="../assets/rb5-e07-03-title.png" alt="E07-03 아웃바운드 규칙 8개"></td></tr>
+    <tr class="c1"><td class="t"><i>2</i>DB 정보 조회</td><td>모든 곳에서 DB 접속, 직원 테이블 조회 가능</td><td>웹 서버에서만 접속, 직원 테이블 조회 권한 회수</td><td class="two"><img data-zoom src="../assets/rem-e09-02.png" style="--v:inset(114px 499px 38px 0px)" alt="E09-02 DB 접속 호스트 10.30.20.10"><img data-zoom src="../assets/rem-e10-03.png" style="--v:inset(3px 872px 244px 149px)" alt="E10-03 직원 테이블 조회 권한 회수"></td></tr>
+    <tr class="c2"><td class="ph" rowspan="3">PHASE 2<br>내부 거점</td><td class="t"><i>3</i>피싱 메일 발송</td><td>웹 서버에서 메일 서버(25) 접속 허용</td><td>차단</td><td><img data-zoom src="../assets/rb5-e06-02.png" style="--v:inset(40px 400px 34px 0px)" alt="E06-02 메일 서버 25 연결 시간 초과"></td></tr>
+    <tr class="c2"><td class="t"><i>4</i>악성 ZIP 실행</td><td>WinRAR 6.22</td><td>WinRAR 7.30</td><td><img data-zoom src="../assets/rem-e17-01.png" style="--v:inset(255px 395px 208px 40px)" alt="E17-01 WinRAR 제품 버전 7.30.0"></td></tr>
+    <tr class="c2"><td class="t"><i>5</i>RDP · 도구 반입</td><td>외부 RDP(3389) 허용</td><td>차단</td><td><img data-zoom src="../assets/rb5-e05-04.png" style="--v:inset(0px 110px 132px 400px)" alt="E05-04 외부 RDP 차단 기록"></td></tr>
+    <tr class="c3"><td class="ph">PHASE 3<br>권한 상승</td><td class="t"><i>6</i>AD 권한 상승</td><td>svc_backup이 도메인 관리자, RC4 암호화</td><td>도메인 관리자에서 제외, AES만 사용</td><td class="two"><img data-zoom src="../assets/rem-e21-01.png" style="--v:inset(4px 221px 702px 245px)" alt="E21-01 Domain Admins에서 svc_backup 제거"><img data-zoom src="../assets/rem-e21-02.png" style="--v:inset(13px 115px 181px 547px)" alt="E21-02 암호화 유형 24(AES)"></td></tr>
+    <tr class="c4"><td class="ph" rowspan="2">PHASE 4<br>확산 · 암호화</td><td class="t"><i>7</i>워터링 홀 변조</td><td>웹 서비스 계정이 다운로드 폴더에 쓰기 가능</td><td>쓰기 불가</td><td><img data-zoom src="../assets/rem-e12-01.png" style="--v:inset(545px 1180px 335px 0px)" alt="E12-01 skylogis 계정 쓰기 시험: Not writable"></td></tr>
+    <tr class="c4"><td class="t"><i>8·9</i>암호화</td><td>도메인 관리자가 Finance 공유에 쓰기 가능</td><td>재무 그룹(GG_Finance)만 쓰기 가능</td><td class="two"><img data-zoom src="../assets/rb5-e24-04.png" style="--v:inset(82px 165px 241px 70px)" alt="E24-04 write list = GG_Finance"><img data-zoom src="../assets/rb5-e24-05.png" style="--v:inset(30px 280px 0px 0px)" alt="E24-05 svc_backup 접근 거부"></td></tr>
+   </tbody>
+  </table></div>
+  </div>
+  <p class="p04-sum">조치 뒤에도 배송 조회는 정상 동작 (12/24 확인)</p>
  </section>
+ <section class="slide p04 p03-col" data-title="대응 지침" data-key="p04-guide" data-m="0">
+  <div class="eyebrow">08 · Guideline</div><h2 class="p03-h">대응 <em>지침</em></h2>
+  <p class="p03-key">사고가 나면 누가, 얼마 안에, 무엇을 할지 정했다.<br>내부 신고는 10분, 증거 보전은 30분 안에 시작, 격리는 1시간 이내다.</p>
+  <div class="p03-body p03-focus" style="--fs:380px">
+   <div class="p03-facts">
+    <ol class="p03-ev">
+     <li><b class="h">1</b><strong>대응 조직과 역할</strong>
+      <ul><li>CISO가 총괄하고 세 실무반이 나눠 맡는다.</li></ul></li>
+     <li class="f"><b class="h">2</b><strong>사고 등급</strong>
+      <ul><li>네 등급마다 보고 시한과 목표 복구시간이 다르다.</li><li>이번 사고는 도메인 관리자 권한이 뚫려 전사로 번졌으므로 심각에 해당한다.</li></ul></li>
+     <li class="f"><b class="h">3</b><strong>대응 절차</strong>
+      <ul><li>네 단계마다 담당과 목표 시간을 정했다.</li></ul></li>
+     <li class="f"><b class="h">4</b><strong>신고와 비상 연락</strong>
+      <ul><li>내부 승인 때문에 법정 신고를 늦추지 않는다.</li><li>이번 사고는 12/11 09:30 KISA 1차 신고, 12/12 10:41 보완 신고를 마쳤다.</li></ul></li>
+    </ol>
+   </div>
+   <div class="p04-doc">
+    <div><div class="p04-bx"><b>대표이사</b>중대사고 보고, 대외 공표 승인</div><div class="p04-arw">↓</div><div class="p04-row"><div class="p04-bx"><b>대응책임자 · CISO</b>등급 최종 판정, 서비스 중단·신고 승인</div><div class="p04-bx"><b>개인정보 보호책임자 · CPO</b>개인정보 유출 조사, 신고·통지 총괄</div></div><div class="p04-arw">↓</div><div class="p04-bx"><b>대응담당자 · 정보보안팀</b>접수, 초동 분류, 상황 전파, 15분 안에 담당 지정</div><div class="p04-arw">↓</div><div class="p04-row"><div class="p04-bx"><b>기술대응반</b>정보보안팀·IT운영팀<br>격리, 증거 수집, 분석, 복구</div><div class="p04-bx"><b>서비스운영반</b>물류운영팀·고객지원팀<br>영향 파악, 고객·거래처 안내</div><div class="p04-bx"><b>행정지원반</b>경영지원팀<br>법률·행정, 모기업 보고</div></div></div>
+    <div><table><colgroup><col style="width:17%"><col style="width:49%"><col style="width:17%"><col style="width:17%"></colgroup><thead><tr><th>등급</th><th>기준</th><th>CISO 보고</th><th>목표 복구</th></tr></thead><tbody><tr class="hit"><td>심각 4단계<em>이번 사고</em></td><td>도메인 관리자 권한 침해로 전사 확산, 핵심 서비스 전면 중단, 대규모 유출</td><td>30분 이내</td><td>4시간 이내</td></tr><tr><td>경계 3단계</td><td>공개 웹 서버 침해, 주요 권한 탈취, DB 비인가 접근</td><td>1시간 이내</td><td>12시간 이내</td></tr><tr><td>주의 2단계</td><td>일부 단말 감염, 피싱 메일 유입</td><td>4시간 이내</td><td>24시간 이내</td></tr><tr><td>관심 1단계</td><td>차단된 접근, 단순 스캔</td><td>정기 보고</td><td>해당 없음</td></tr></tbody></table></div>
+    <div><div class="p04-steps"><div><b>예방·탐지</b><small>대응담당자·<br>기술대응반</small>의심 신고 접수,<br>등급 분류<span>신고 10분 이내,<br>초동 분류 30분 이내</span></div><i>→</i><div><b>초기 대응·격리</b><small>대응책임자·담당자,<br>기술대응반,<br>서비스운영반</small>담당 지정,<br>격리와 증거 보전 병행,<br>최초 신고<span>담당 지정 15분,<br>우선 보전 30분,<br>격리 1시간</span></div><i>→</i><div><b>분석·복구</b><small>기술대응반,<br>대응담당자·책임자</small>증거 보전,<br>원인 제거,<br>정상 백업 복원<span>등급별 복구시간,<br>재개 뒤 7일 집중 점검</span></div><i>→</i><div><b>재발 방지·보고</b><small>대응담당자,<br>전 실무반·책임자</small>최종 보고서,<br>개선 과제 추적<span>종결 후 7영업일 이내</span></div></div><p class="p04-note">훈련 연 1회 이상, 비상연락망 반기 1회 이상 점검, 기록 3년 이상 보관</p></div>
+    <div><table><colgroup><col style="width:27%"><col style="width:27%"><col style="width:23%"><col style="width:23%"></colgroup><thead><tr><th>어디에</th><th>언제</th><th>기한</th><th>연락처</th></tr></thead><tbody><tr><td>과기정통부·KISA</td><td>침해사고 신고</td><td>인지 후 24시간 이내</td><td>118</td></tr><tr><td>개인정보보호위원회·KISA</td><td>개인정보 유출 신고(요건 해당 시)</td><td>72시간 이내</td><td>118<br>privacy.go.kr</td></tr><tr><td>정보주체</td><td>유출 통지</td><td>72시간 이내</td><td>CPO 총괄</td></tr><tr><td>경찰청 사이버수사국</td><td>랜섬웨어·협박 수사 의뢰</td><td>CISO 승인 후</td><td>182</td></tr><tr><td>내부 · 대응책임자 CISO</td><td>사고 보고</td><td>30분 이내(심각)</td><td>비상연락망</td></tr></tbody></table></div>
+   </div>
+  </div>
+  <p class="p03-src"><b>출처</b>침해사고 예방 및 대응 지침 v1.1 제7~21조, 첨부 1~3·6</p>
+ </section>
+
+ <section class="slide p04 p03-col" data-title="유형별 대응 매뉴얼" data-key="p04-manual" data-m="0">
+  <div class="eyebrow">08 · Playbook</div><h2 class="p03-h">유형별 대응 <em>매뉴얼</em></h2>
+  <p class="p03-key">모든 유형에 공통인 첫 1시간 행동을 정하고, 유형마다 다섯 단계로 나눴다.<br>이번 사고에 해당하는 세 유형에는 실제로 적용한 차단과 패치를 붙였다.</p>
+  <div class="p03-body p03-focus tight" style="--fs:300px">
+   <div class="p03-facts">
+    <ol class="p03-ev">
+     <li><b class="h">1</b><strong>웹 해킹</strong>
+      <ul><li><b>하지 말 것</b> 증거 확보 전 변조 파일 삭제</li> <li>취약점이 남은 채 서비스 재개</li></ul></li>
+     <li class="f"><b class="h">2</b><strong>계정 탈취·해킹메일</strong>
+      <ul><li><b>하지 말 것</b> 의심 메일 링크·첨부 실행</li> <li>원본(EML) 없이 메일 삭제</li></ul></li>
+     <li class="f"><b class="h">3</b><strong>랜섬웨어</strong>
+      <ul><li><b>하지 말 것</b> 임의 전원 종료·포맷</li> <li>몸값 지불·협상</li></ul></li>
+    </ol>
+    <p class="p04-etc">그 밖의 유형: DDoS, 외부 수탁사·클라우드</p>
+   </div>
+   <div class="p04-doc">
+    <div><table><colgroup><col style="width:11%"><col style="width:63%"><col style="width:26%"></colgroup><thead><tr><th>단계</th><th>할 일</th><th>시간·기준</th></tr></thead><tbody><tr><td>탐지</td><td>비정상 요청·웹 프로세스, DB 대량 조회, Wazuh·Suricata 경보</td><td>30분 이내</td></tr><tr><td>격리</td><td>AWS 보안 그룹·pfSense 차단, ALB 대상 제외, 변조 파일 배포 중단</td><td>1시간 이내</td></tr><tr><td>증거</td><td>웹·앱·DB 로그, EBS 스냅샷, 변조 파일 해시</td><td>30분 이내 착수, 3년 보관</td></tr><tr><td>제거</td><td>침입·확산 경로 확인, 악성 파일 제거, 배포 파일 회수</td><td>신고는 지침 제18조</td></tr><tr><td>복구</td><td>취약점 보완, 검증된 이미지로 재개</td><td>7일 집중 점검</td></tr></tbody></table><p class="p04-note"><b>점검할 로그</b><code>/var/log/nginx/skylogis_access.json</code> · <code>/var/log/skylogis/app.log</code> · <code>/var/log/suricata/*/eve.json</code></p><p class="p04-note on"><b>이번에 적용한 차단·패치</b>공격자 서버 차단, 웹 아웃바운드 최소화, Wazuh 룰 100100~100102</p></div>
+    <div><table><colgroup><col style="width:11%"><col style="width:63%"><col style="width:26%"></colgroup><thead><tr><th>단계</th><th>할 일</th><th>시간·기준</th></tr></thead><tbody><tr><td>탐지</td><td>비정상 로그인·RDP, 권한 변경, 피싱 메일·악성 첨부</td><td>10분 이내 신고, 30분 내 확인</td></tr><tr><td>격리</td><td>계정 잠금·세션 종료, 비밀번호 교체, 첨부 실행 단말 격리</td><td>계정 즉시, 단말 1시간 이내</td></tr><tr><td>증거</td><td>메일 원본(EML), hMailServer 로그, Windows 인증·RDP 기록</td><td>30분 이내 착수, 3년 보관</td></tr><tr><td>제거</td><td>사칭과 계정 침해 구분, 권한 변경·유출 확인</td><td>신고는 지침 제18조</td></tr><tr><td>복구</td><td>단말 복구, 압축 프로그램 패치, 퇴직·서비스 계정 점검</td><td>종결 후 7영업일 내 보고</td></tr></tbody></table><p class="p04-note"><b>점검할 로그</b>Windows 보안 4624·4662·4769, Sysmon 1·3·10, <code>/var/ossec/logs/alerts/alerts.json</code></p><p class="p04-note on"><b>이번에 적용한 차단·패치</b>웹→메일(25)·외부 RDP(3389) 차단, WinRAR 7.30, svc_backup 권한 축소, Wazuh 룰 100201, 100300~100304</p></div>
+    <div><table><colgroup><col style="width:11%"><col style="width:63%"><col style="width:26%"></colgroup><thead><tr><th>단계</th><th>할 일</th><th>시간·기준</th></tr></thead><tbody><tr><td>탐지</td><td>확장자 변조, 랜섬노트, 대량 파일 변경</td><td>30분 이내</td></tr><tr><td>격리</td><td>단말 격리, SMB·RDP 제한, 계정 잠금, 공유·백업 접근 차단</td><td>1시간 이내</td></tr><tr><td>증거</td><td>메모리·이벤트 로그, 랜섬노트·피해 파일, SHA-256 기록</td><td>30분 이내 착수, 3년 보관</td></tr><tr><td>제거</td><td>감염 경로·피해 범위 확인, 악성코드 제거</td><td>신고는 지침 제18조</td></tr><tr><td>복구</td><td>정상 백업 복원, 공유·계정 권한 확인</td><td>7일 집중 점검</td></tr></tbody></table><p class="p04-note"><b>점검할 로그</b>Sysmon 11, Windows 보안 1102, <code>/var/log/audit/audit.log</code></p><p class="p04-note on"><b>이번에 적용한 차단·패치</b>업무망 아웃바운드 80·443만, 구간 간 차단, Finance 쓰기는 GG_Finance만, Wazuh 룰 100401·100402, 100500~100502</p></div>
+   </div>
+  </div>
+  <p class="p03-src"><b>출처</b>침해사고 유형별 대응 매뉴얼 v1.1 제5~10조·첨부 1, 취약 부분 조치 정리</p>
+ </section>
+
+<script>if(new URLSearchParams(location.search).has('all'))document.documentElement.classList.add('p03-all');</script>
 
 <!--/PART--> <div id="foot"><span>SKY LOGIS · Incident Response</span><span id="pg"></span></div>
 </div>
@@ -329,7 +715,7 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
 // 파트 파일을 따로 열면 다른 파트의 요소가 없다. 슬라이드 전용 초기화는 요소가 있을 때만 한다.
 const S=[...document.querySelectorAll('.slide')],stage=document.getElementById('stage');
 // TOC는 build.py가 각 파트의 data-title로 채운다: [파일, 파트 이름, [제목…]]. TC는 지금 파트 번호(주소에 .html이 없어도 된다), 합친 파일이면 -1
-const TOC=[["00-opening.html", "시작", ["표지", "목차"]], ["01-company-infra.html", "회사·인프라", ["간지 · 회사", "회사 소개", "팀 소개", "프로젝트 진행", "4주 일정", "인프라 소개", "실제 환경"]], ["02-incident.html", "침해사고 개요", ["간지 · 사고", "피해 한 줄", "침해사고 개요", "분석 대상 7대", "초동대응과 증거 보존", "인터뷰"]], ["03-analysis.html", "분석", ["간지 · 분석", "분석 · 공격 흐름", "분석 · 웹 서버 침투", "분석 · DB 조회", "분석 · 사칭 메일", "분석 · PC 감염 ① 압축파일 실행", "분석 · PC 감염 ② 리버스 셸과 정찰", "분석 · RDP 장악과 도구 반입", "분석 · 계정 탈취", "분석 · 권한 상승", "분석 · 워터링 홀", "분석 · 파일 암호화", "분석 · 타임라인", "분석 · 악성코드", "분석 · 악성코드 ② LiOUGKWO.exe", "분석 · IOC", "분석 · 영향", "분석 · 분석 도구", "공격 영상"]], ["04-response.html", "원인·대응", ["간지 · 대응", "기술적 원인", "관리적 원인", "조치", "재발방지 검증"]], ["05-ai.html", "AI 관제", ["AI 관제 · 표지", "왜 만들었나", "버린 설계 셋 · 네 원칙", "8단계 파이프라인", "로그 수집", "원본 로그 정규화", "AI 판단 프롬프트", "실시간 관제 화면", "분석가에게 넘기기", "이 도구의 자리"]], ["06-closing.html", "마무리", ["마무리"]]],TC=TOC.findIndex(p=>location.pathname.replace(/\.html$/,'').endsWith('/'+p[0].replace(/\.html$/,'')));
+const TOC=[["00-opening.html", "시작", ["표지", "팀 소개", "프로젝트 진행", "4주 일정", "목차"]], ["01-company-infra.html", "회사·인프라", ["간지 · 회사", "회사 소개", "인프라 소개", "실제 환경"]], ["02-incident.html", "침해사고 개요", ["간지 · 사고", "피해 한 줄", "침해사고 개요", "분석 대상 7대", "초동대응과 증거 보존", "인터뷰"]], ["03-analysis.html", "분석", ["간지 · 분석", "분석 · 공격 흐름", "분석 · 웹 서버 침투", "분석 · DB 조회", "분석 · 피싱 메일", "분석 · PC 감염 ① 압축파일 실행", "분석 · PC 감염 ② 리버스 셸과 정찰", "분석 · RDP 장악과 도구 반입", "분석 · 계정 탈취 ① 도메인 정보 수집·반출", "분석 · 계정 탈취 ② Kerberoasting", "분석 · 계정 탈취 ③ 계정 전환과 Mimikatz", "분석 · 권한 상승", "분석 · 워터링 홀", "분석 · 파일 암호화", "분석 · 타임라인", "분석 · 악성코드", "분석 · 악성코드 ② LiOUGKWO.exe", "분석 · IOC", "분석 · 영향", "분석 · 분석 도구", "공격 영상"]], ["04-response.html", "원인·대응", ["간지 · 대응", "기술적 원인 · 웹 서버 침투", "기술적 원인 · 업무 PC 감염", "기술적 원인 · 권한 획득", "기술적 원인 · 확산·암호화", "관리적 원인", "조치", "재발방지 검증", "대응 지침", "유형별 대응 매뉴얼"]], ["05-ai.html", "AI 관제", ["AI 관제 · 표지", "왜 만들었나", "버린 설계 셋 · 네 원칙", "8단계 파이프라인", "로그 수집", "원본 로그 정규화", "AI 판단 프롬프트", "실시간 관제 화면", "사건 집중 분석", "관제탑은 AI, 조종은 사람"]], ["06-closing.html", "마무리", ["마무리"]]],TC=TOC.findIndex(p=>location.pathname.replace(/\.html$/,'').endsWith('/'+p[0].replace(/\.html$/,'')));
 // 발표 전체의 제목 목록. 목차 카드의 GATE 번호와 장수는 이것으로 센다
 const ALL=TC>=0?TOC.flatMap(p=>p[2]):S.map(s=>s.dataset.title);
 // 제목으로 이동. 이 파일에 없으면 그 장이 있는 파트 파일을 연다
@@ -341,7 +727,7 @@ function frags(s){return [...s.querySelectorAll('.f')]}
 const RP=document.getElementById('rpath'),RD=document.getElementById('rdone'),RL=RP?RP.getTotalLength():0,RPL=document.getElementById('rplane'),RSV=document.getElementById('rsvg');
 const RW=[...document.querySelectorAll('.leg2')].map((c,k)=>{const cx=(k+.5)/document.querySelectorAll('.leg2').length*1112;let best=0,bd=1e9;for(let L=0;L<=RL;L+=2){const d=Math.abs(RP.getPointAtLength(L).x-cx);if(d<bd){bd=d;best=L}}return best});
 if(RP)document.getElementById('rwps').innerHTML=RW.map((L,k)=>{const p=RP.getPointAtLength(L);return `<div class="rwp ${k===1?'r':''}" style="left:${p.x/1112*100}%;top:${p.y}px">${String(k*2+1).padStart(2,'0')}</div>`}).join('');
-document.querySelectorAll('.leg2').forEach((c,k)=>{const t=ALL.indexOf(c.dataset.go);const ds=[...document.querySelectorAll('.leg2')].map(x=>ALL.indexOf(x.dataset.go)),e2=(k<ds.length-1?ds[k+1]:ALL.length)-1+1,P=v=>String(v).padStart(2,'0');c.querySelector('.lf span').textContent=`GATE ${P(t+1)} – ${P(e2)} · ${e2-t}장`;c.querySelector('.gt').textContent='바로 가기 →';
+document.querySelectorAll('.leg2').forEach((c,k)=>{const t=ALL.indexOf(c.dataset.go);const ds=[...document.querySelectorAll('.leg2')].map(x=>ALL.indexOf(x.dataset.go)),e2=(k<ds.length-1?ds[k+1]:ALL.indexOf('마무리')),P=v=>String(v).padStart(2,'0');c.querySelector('.lf span').textContent=`GATE ${P(t+1)} – ${P(e2)} · ${e2-t}장`;c.querySelector('.gt').textContent='→';
  c.addEventListener('click',e=>{e.stopPropagation();goTitle(c.dataset.go)})});
 if(RD)RD.style.strokeDasharray=RL;let RCUR=0,RA=0;
 function rpos(L){const w=RSV.getBoundingClientRect().width/1112||1,p=RP.getPointAtLength(L),q=RP.getPointAtLength(Math.min(RL,L+3)),a=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;
@@ -369,7 +755,7 @@ function show(){
  if(s.dataset.title==='인프라 소개')infMode(step>3?0:step);
  if(s.dataset.title==='로그 수집'&&typeof cmRender==='function'){const v=step>=1?'r4':'n12';if(CMV!==v){CMV=v;cmRender()}}
  if(s.dataset.title==='원본 로그 정규화'&&typeof jstep==='function')jstep(Math.min(step,3));
- if(s.dataset.title==='목차')rfly(Math.min(step,4)-1);
+ if(s.dataset.title==='목차')rfly(Math.min(step,RW.length)-1);
  history.replaceState(null,'','#'+(i+1));
 }
 function go(d){

@@ -155,17 +155,17 @@ html,body{height:100%;background:#DCEAF5;font-family:"PretendardSub",Pretendard,
 .slide:not(.p05) .rwp.on{border-color:var(--sky);background:var(--sky);color:#fff;box-shadow:0 0 0 7px #3BA0DA22}
 .slide:not(.p05) .rwp.on.r{border-color:var(--alert);background:var(--alert);box-shadow:0 0 0 7px #E5484D22}
 .slide:not(.p05) .rplane{position:absolute;left:0;top:0;font-size:30px;color:var(--navy);margin:-21px 0 0 -15px;line-height:1;will-change:transform;filter:drop-shadow(0 6px 8px #12355b33)}
-.slide:not(.p05) .legs2{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
-.slide:not(.p05) .leg2{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;box-shadow:0 8px 22px #12355b10;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.slide:not(.p05) .legs2{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:22px}
+.slide:not(.p05) .leg2{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 16px 14px;box-shadow:0 8px 22px #12355b10;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
 .slide:not(.p05) .leg2:before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--sky)}
 .slide:not(.p05) .leg2.r:before{background:var(--alert)}.slide:not(.p05) .leg2.g:before{background:#1C8C5A}
 .slide:not(.p05) .leg2:hover{transform:translateY(-3px);box-shadow:0 14px 30px #12355b22}
 .slide:not(.p05) .leg2 .lt{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--sky)}
 .slide:not(.p05) .leg2.r .lt{color:var(--alert)}.slide:not(.p05) .leg2.g .lt{color:#1C8C5A}
 .slide:not(.p05) .leg2 .lt i{font-style:normal;font-weight:700;letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
-.slide:not(.p05) .leg2>b{display:block;font-size:27px;color:var(--navy);margin:12px 0 12px;letter-spacing:-.03em}
+.slide:not(.p05) .leg2>b{display:block;font-size:24px;line-height:32px;color:var(--navy);margin:12px 0 12px;letter-spacing:-.03em}
 .slide:not(.p05) .leg2 ul{list-style:none;border-top:1px dashed var(--line);padding-top:10px;min-height:86px}
-.slide:not(.p05) .leg2 li{display:flex;gap:8px;font-size:15px;color:var(--ink);line-height:1.4;margin-bottom:7px}
+.slide:not(.p05) .leg2 li{display:flex;gap:8px;word-break:keep-all;font-size:15px;color:var(--ink);line-height:1.4;margin-bottom:7px}
 .slide:not(.p05) .leg2 li em{font:800 12px/1.6 "PretendardSub",Pretendard;font-style:normal;color:var(--sky);flex:none}
 .slide:not(.p05) .leg2.r li em{color:var(--alert)}.slide:not(.p05) .leg2.g li em{color:#1C8C5A}
 .slide:not(.p05) .leg2 .lf{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding-top:9px;border-top:1px solid var(--line);font-size:12px;color:var(--mute);font-weight:700}
@@ -207,63 +207,6 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
 /* 01 보강 (storyboard/content-01-02.md, 보고서 2026-12-22 받은 본). 이 파트 CSS는 .p01 안에서만 쓴다 */
 .slide.p01.p01-col{display:flex;flex-direction:column}
 .slide.p01 h2.p01-h{margin-bottom:14px}
-/* 프로젝트 진행: 위 6칸 줄은 그대로 두고 아래 상자 내용만 단계(0~5)마다 바뀐다. 단계는 _frame.html show()가 data-m으로 넘긴다.
-   ?all(99)과 인쇄는 여섯 단계를 2열로 모두 펼친다. 크기는 em이라 .p01-pn 글자 크기만 바꾸면 함께 준다 */
-.p01 .p01-flow{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:14px}
-.p01 .p01-flow>div{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:16px;font-weight:700;color:var(--navy);line-height:1.3;word-break:keep-all}
-.p01 .p01-flow>div i{display:block;font:800 12px/1.4 "PretendardSub",Pretendard;font-style:normal;color:var(--sky);letter-spacing:.1em}
-.p01 .p01-flow>div:not(:first-child)::before,.p01 .p01-ar>div:not(:first-child)::before{content:"→";position:absolute;z-index:1;left:-6px;top:50%;transform:translate(-50%,-50%);font-size:13px;color:var(--sky);font-weight:800}
-.p01 .p01-box{flex:1;min-height:0;position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;align-content:space-between;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px;box-shadow:0 6px 20px #12355b0d}
-.p01 .p01-pn{display:flex;flex-direction:column;font-size:12px;line-height:1.3;color:var(--ink);word-break:keep-all}
-.p01 .p01-pn h3{flex:none;font:700 1.4em/1.3 "GmarketSans","PretendardSub",Pretendard;color:var(--navy);margin-bottom:.15em}
-.p01 .p01-pn h3 i{font-style:normal;color:var(--sky);margin-right:.4em}
-.p01 .p01-pn h3 span{font:600 .68em/1 "PretendardSub",Pretendard;color:var(--mute);margin-left:.7em}
-.p01 .p01-bd{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly}
-.p01 .p01-ln,.p01 .p01-ol li{display:flex;gap:.7em;align-items:center;padding:.12em 0;border-bottom:1px dashed var(--line)}
-.p01 .p01-bd>.p01-ln:last-child,.p01 .p01-ol li:last-child{border-bottom:0}
-.p01 .p01-ln>b{flex:none;width:4.2em;color:var(--sky);font-weight:800}
-.p01 .p01-ln>span{text-wrap:balance}
-.p01 .p01-ln>strong{flex:none;width:5.2em;color:var(--navy);font-size:1.1em}
-.p01 .p01-ol{list-style:none}
-.p01 .p01-ol li>b{flex:none;width:1.6em;height:1.6em;border-radius:50%;background:var(--navy);color:#fff;font:800 .87em/1.6em "PretendardSub",Pretendard;text-align:center}
-.p01 .p01-gr{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.6em}
-.p01 .p01-gr>div{position:relative;display:flex;flex-direction:column;justify-content:center;background:var(--bg);border:1px solid var(--line);border-radius:.6em;padding:.15em .7em}
-.p01 .p01-gr strong{line-height:1.3;color:var(--navy)}
-.p01 .p01-gr strong+b{color:var(--sky);margin:.1em 0 .4em}
-.p01 .p01-ar{gap:1.6em}.p01 .p01-ar>div,.p01 .p01-tw .p01-gr>div{text-align:center}
-.p01 .p01-tm>div{justify-content:flex-start}
-.p01 .p01-ar>div:not(:first-child)::before{left:-.8em;font-size:1.2em;margin-left:0}
-.p01 .p01-bl{list-style:none}.p01 .p01-bl li{padding:.12em 0 .12em .8em;position:relative}
-.p01 .p01-bl li::before{content:"";position:absolute;left:0;top:.75em;width:.3em;height:.3em;border-radius:50%;background:var(--sky)}
-/* 4주 일정: 막대는 --s(시작일)~--e(끝일), 12월 날짜. 진행 중인 줄의 끝은 .p01-gt의 --today 하나로 바꾼다 */
-.p01 .p01-gt{--w:236px;--today:23;flex:1;min-height:0;position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px 22px 10px 20px;box-shadow:0 6px 20px #12355b0d;color:var(--ink)}
-.p01 .p01-lg{position:absolute;right:84px;top:138px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--ink)}
-.p01 .p01-lg i{width:34px;height:14px;border-radius:4px;border:1.5px solid var(--navy);background:#fff}.p01 .p01-lg i.a{margin-left:14px;border:0;background:var(--sky)}
-.p01 .p01-bgd{position:absolute;left:calc(20px + var(--w));right:22px;top:32px;bottom:10px}
-.p01 :is(.p01-bgd,.p01-ga) i{position:absolute;left:calc((var(--s) - 2)/27*100%);width:calc((var(--e) - var(--s) + 1)/27*100%)}
-.p01 .p01-bgd i{top:0;bottom:0;background:var(--sky3)}
-.p01 .p01-bgd b{position:absolute;right:-6px;top:-24px;bottom:0;padding-right:8px;border-right:2px solid var(--navy);font-size:15px;line-height:20px;color:var(--navy)}
-.p01 .p01-dy{position:relative;display:grid;grid-template-columns:repeat(27,1fr);margin-left:var(--w);height:28px;align-items:center;font-size:12px;color:var(--mute)}
-.p01 .p01-dy>*{justify-self:center}.p01 .p01-dy b{font-size:13px;color:var(--navy);letter-spacing:-.03em}
-.p01 .p01-gw{position:relative;flex:1 1 auto;display:grid;grid-template-columns:var(--w) 1fr;align-items:center;border-top:1px solid var(--line);padding:4px 0;font-size:14px;line-height:1.3}
-.p01 .p01-gw strong{display:block;font-size:17px;color:var(--navy)}
-.p01 .p01-ga{position:relative;height:42px;font-style:normal}
-.p01 .p01-ga i{height:18px;border-radius:5px;font-style:normal}
-.p01 .p01-ga .pl{top:1px;border:1.5px solid var(--navy);background:#fff}
-.p01 .p01-ga .ac{top:23px;background:var(--sky)}
-.p01 .p01-ga .op{border-radius:5px 0 0 5px;padding-left:10px;font-weight:700;line-height:18px;white-space:nowrap}
-.p01 .p01-ga em{position:absolute;left:calc(9/27*100% + 8px);top:21px;font-style:normal;font-weight:800;font-size:16px;line-height:22px;color:var(--navy);white-space:nowrap}
-@media screen{
-.p01:not([data-m="99"]) .p01-box{display:block}
-.p01:not([data-m="99"]) .p01-pn{position:absolute;inset:20px 32px;font-size:21px;line-height:1.4;opacity:0;visibility:hidden}
-.p01:not([data-m="99"]) .p01-pn h3{margin-bottom:.5em}
-.p01:not([data-m="99"]) :is(.p01-ln,.p01-ol li){padding:.3em 0}
-.p01:not([data-m="99"]) .p01-gr>div{padding:.35em .9em}.p01:not([data-m="99"]) .p01-gr strong{font-size:1.25em;line-height:1.35}
-.p01:not([data-m="99"]) .p01-tm>div{font-size:23px;padding:44px 24px}.p01:not([data-m="99"]) .p01-tm strong{font-size:32px}
-.p01:not([data-m="99"]) .p01-ar strong{font-size:32px}
-.p01:not([data-m="99"]) .p01-tw>.p01-ln{flex:1;align-items:stretch;padding:12px 0;font-size:23px}.p01:not([data-m="99"]) .p01-tw>.p01-ln>b{align-self:center;font-size:26px}
-.p01[data-m="0"] .p01-pn:nth-child(1),.p01[data-m="1"] .p01-pn:nth-child(2),.p01[data-m="2"] .p01-pn:nth-child(3),.p01[data-m="3"] .p01-pn:nth-child(4),.p01[data-m="4"] .p01-pn:nth-child(5),.p01[data-m="5"] .p01-pn:nth-child(6){opacity:1;visibility:visible;transition:opacity .35s}
-.p01[data-m="0"] .p01-flow>:nth-child(1),.p01[data-m="1"] .p01-flow>:nth-child(2),.p01[data-m="2"] .p01-flow>:nth-child(3),.p01[data-m="3"] .p01-flow>:nth-child(4),.p01[data-m="4"] .p01-flow>:nth-child(5),.p01[data-m="5"] .p01-flow>:nth-child(6){border-color:var(--sky2);background:var(--sky3)}}
 /* 인프라 구조도 (보고서 1.2 구성도를 옮긴 그림). 단계는 _frame.html infMode()가 data-m으로 넘긴다 */
 .slide.p01 h2:has(+.p01-inf){margin-bottom:6px}
 .p01 .p01-inf{position:relative;width:1200px;height:484px;margin-left:-44px}
@@ -300,133 +243,32 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
 .p01 .p01-env ol{list-style:none;display:flex;flex-direction:column;justify-content:space-between}
 .p01 .p01-env li{display:flex;gap:14px;font-size:16px;line-height:1.4;color:var(--ink)}
 .p01 .p01-env strong{font-size:21px;color:var(--navy)}.p01 .p01-env small{font-size:15px;font-weight:600;color:var(--mute);margin-left:10px}
-/* 팀 소개: 옆으로 긴 탑승권을 위아래로 쌓는다. 왼쪽 본권(.bh 띠 + .bm), 오른쪽 뜯는 쪽(.bs) */
-.slide:not(.p05) .bps{--stub:226px;--band:30px;display:grid;gap:12px}
-.slide:not(.p05) .bp{display:grid;grid-template:var(--band) 1fr/1fr var(--stub);height:142px;border-radius:18px;box-shadow:0 6px 18px #12355b1c}
-.slide:not(.p05) .bp.f{transform:translateY(30px) rotate(-1.2deg)}.slide:not(.p05) .bp.f.show{transform:none}
-/* 절취선 위아래 반원 홈은 양쪽 조각을 실제로 파낸다(벌어져도 자연스럽게) */
-.slide:not(.p05) .bh{display:flex;justify-content:space-between;align-items:center;background:var(--navy);color:#fff;padding:0 22px;font:800 14px/1 "PretendardSub",Pretendard;letter-spacing:.16em;border-radius:18px 0 0 0;-webkit-mask:radial-gradient(circle at 100% 0,transparent 9px,#000 9.5px);mask:radial-gradient(circle at 100% 0,transparent 9px,#000 9.5px)}
-.slide:not(.p05) .cap .bh{background:linear-gradient(90deg,#12355B,#1E4E80)}.slide:not(.p05) .cap .bh span:first-child:after{content:" ★";color:#F0C36A}
-.slide:not(.p05) .bm{display:grid;grid-template-columns:172px 270px 1fr;align-items:center;background:#fff;padding:0 14px 0 22px;border-radius:0 0 0 18px;-webkit-mask:radial-gradient(circle at 100% 100%,transparent 9px,#000 9.5px);mask:radial-gradient(circle at 100% 100%,transparent 9px,#000 9.5px)}
-.slide:not(.p05) .bn small,.slide:not(.p05) .bf small,.slide:not(.p05) .bg small{display:block;font:800 12px/1 "PretendardSub",Pretendard;letter-spacing:.16em;color:var(--mute);margin-bottom:6px}
-.slide:not(.p05) .bn b{display:block;font:700 38px/1.1 "GmarketSans","PretendardSub",Pretendard;color:var(--navy);letter-spacing:-.03em}
-.slide:not(.p05) .bn i{display:block;font-style:normal;font-size:15px;line-height:1.2;font-weight:700;color:var(--sky);margin-top:3px}.slide:not(.p05) .cap .bn i{color:#B7791F}
-.slide:not(.p05) .bf{display:grid;grid-template-columns:92px 54px 1fr;gap:8px;padding:14px 0 14px 18px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
-.slide:not(.p05) .bf b{font:800 16px/1.2 "PretendardSub",Pretendard;color:var(--navy);white-space:nowrap}
-.slide:not(.p05) .bm ul{list-style:none;display:grid;grid-template:repeat(3,auto)/190px auto;grid-auto-flow:column;justify-content:start;column-gap:14px;padding-left:16px}
-.slide:not(.p05) .bm li{font-size:14px;line-height:1.35;padding:4px 0 4px 14px;position:relative;white-space:nowrap}
-.slide:not(.p05) .bm li:before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--sky2)}
-.slide:not(.p05) .bs{will-change:transform;grid-area:1/2/3/3;position:relative;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 20px 0 22px;background:#F8FBFE;border-top:var(--band) solid var(--navy);border-radius:0 18px 18px 0;-webkit-mask:radial-gradient(circle at 0 0,transparent 9px,#000 9.5px) top/100% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 9px,#000 9.5px) bottom/100% 50% no-repeat;mask:radial-gradient(circle at 0 0,transparent 9px,#000 9.5px) top/100% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 9px,#000 9.5px) bottom/100% 50% no-repeat;mask-origin:border-box;mask-clip:border-box}
-.slide:not(.p05) .cap .bs{border-top-color:#1E4E80}
-.slide:not(.p05) .bs:before{content:"";position:absolute;left:0;top:calc(12px - var(--band));bottom:12px;border-left:2px dashed var(--sky2)}
-.slide:not(.p05) .bc{height:40px;background:repeating-linear-gradient(90deg,var(--navy) 0 2px,transparent 2px 4px,var(--navy) 4px 7px,transparent 7px 9px,var(--navy) 9px 10px,transparent 10px 13px);opacity:.85;border-radius:2px}
-.slide:not(.p05) .bg{display:grid;grid-template-columns:1fr auto;align-items:end}.slide:not(.p05) .bg b{grid-area:2/1;font:800 18px/1 "PretendardSub",Pretendard;color:var(--navy);letter-spacing:.04em}
-.slide:not(.p05) .bg small:last-child{grid-area:2/2;margin:0;font-size:14px;letter-spacing:.02em;font-weight:700}
-/* 넘길 때: 오른쪽 조각만 10px 떨어지고 200ms 뒤 다음 장(_frame.html go()). 다시 들어오면 show()가 붙인다 */
-@media screen{.slide.tear.slide:not(.p05) .bs{transform:translateX(10px);transition:transform .18s ease-out}}
-@media print{.slide:not(.p05) .bp.f{opacity:1;transform:none}}
 </style>
  <section class="slide photo" data-title="간지 · 회사" style="background-image:url(../assets/photo/photo-cargo.jpg)"><div class="in">
-  <div class="sn">01</div><div class="eyebrow">Company</div><h1>하늘길로 잇는<br><em>종합물류</em></h1><p class="lead">택배 · 3PL · 운송 중개, 거래처 2,000개사의 물류를 잇는 하늘로지스</p></div></section>
+  <div class="sn">01</div><div class="eyebrow">Company</div><h1>하늘길로 잇는<br><em>종합물류</em></h1><p class="lead">택배 · 3PL · 운송 중개, 거래처 200개사의 물류를 잇는 하늘로지스</p></div></section>
 
  <!-- 3 회사 소개 -->
  <section class="slide" data-title="회사 소개">
   <div class="eyebrow">01 · Company</div><h2>하늘로지스 <em>Sky Logis</em></h2>
-  <div class="grid" style="grid-template-columns:max-content 1fr 1fr max-content;grid-template-rows:162.6px">
-   <div class="card f"><div class="k">GROUP</div><h3 style="line-height:28px">하늘그룹</h3><p>지주회사 · 하늘로지스 지분 100%<br>자회사의 월간 · 연간 결산을 받는 모기업</p></div>
-   <div class="card f"><div class="k">BUSINESS</div><h3 style="line-height:28px">중견 종합물류</h3><p>택배 배송 · 3PL 창고<br>기업 간 운송 중개</p></div>
-   <div class="card f"><div class="k">STAFF</div><div class="big">120<small>명</small></div></div>
-   <div class="card f"><div class="k">PARTNERS</div><div class="big">2,000<small>개사</small></div></div>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);grid-template-rows:176px">
+   <div class="card f"><div class="k">GROUP</div><h3 style="line-height:28px;font-size:22px;margin-bottom:12px">하늘그룹</h3><p>하늘로지스 지분 100% 보유<br>월간 · 연간 결산을 받는 모기업</p></div>
+   <div class="card f"><div class="k">BUSINESS</div><h3 style="line-height:28px;font-size:22px;margin-bottom:12px">중견 종합물류</h3><p>택배 배송 · 3PL 창고<br>기업 간 운송 중개</p></div>
+   <div class="card f" style="display:flex;flex-direction:column"><div class="k">STAFF</div><div class="big" style="margin:auto 0;font-size:64px">120<small>명</small></div></div>
+   <div class="card f" style="display:flex;flex-direction:column"><div class="k">PARTNERS</div><div class="big" style="margin:auto 0;font-size:64px">200<small>개사</small></div></div>
   </div>
-  <div class="card f" style="margin-top:20px">
-   <div class="k">HISTORY</div>
+  <div class="card f" style="margin-top:20px;padding-bottom:30px">
+   <div class="k" style="margin-bottom:16px">HISTORY</div>
    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px;font-size:15px;color:var(--mute)">
     <div><b style="color:var(--navy);font-size:20px">2015</b><br>설립, 이천 제1센터</div>
     <div><b style="color:var(--navy);font-size:20px">2018</b><br>배송·운송 관리 웹 포털</div>
     <div><b style="color:var(--navy);font-size:20px">2021</b><br>음성 제2센터, WMS 고도화</div>
-    <div><b style="color:var(--navy);font-size:20px">2023</b><br>거래처 2,000개사 돌파</div>
-    <div><b class="red" style="font-size:20px">2026</b><br>그룹 통합 결산 체계 편입 <span class="tag r">공격 배경</span></div>
+    <div><b style="color:var(--navy);font-size:20px">2023</b><br>거래처 200개사 돌파</div>
+    <div><b style="color:var(--navy);font-size:20px">2026</b><br>그룹 통합 결산 체계 편입</div>
    </div>
   </div>
  </section>
 
  <!-- 4 인프라 -->
- <!-- 팀 소개 -->
- <section class="slide" data-title="팀 소개">
-  <div class="eyebrow">Crew · 대응팀</div><h2>이번 비행의 <em>대응팀</em></h2>
-  <div class="bps"><div class="bp f cap"><div class="bh"><span>SKY LOGIS IR</span><span>BOARDING PASS</span></div>
- <div class="bm"><div class="bn"><small>PASSENGER</small><b>심수용</b><i>팀장 · 총괄</i></div>
-  <div class="bf"><div><small>CREW</small><b>CAPTAIN</b></div><div><small>SEAT</small><b>01A</b></div><div><small>ZONE</small><b>온프레미스</b></div></div>
-  <ul><li>총괄 · 최종 결정</li><li>경계망 pfSense · Suricata</li><li>Windows 표적 환경 (DC · PC)</li><li>공격 시나리오 실행</li><li>재발방지 · ISMS-P 취합</li></ul></div>
- <div class="bs"><div class="bc"></div><div class="bg"><small>FLIGHT</small><b>SKY 1210</b><small>12.28 · 발표</small></div></div></div><div class="bp f "><div class="bh"><span>SKY LOGIS IR</span><span>BOARDING PASS</span></div>
- <div class="bm"><div class="bn"><small>PASSENGER</small><b>최락영</b><i>관제 · 사고 분석</i></div>
-  <div class="bf"><div><small>CREW</small><b>ANALYST</b></div><div><small>SEAT</small><b>01B</b></div><div><small>ZONE</small><b>관제망</b></div></div>
-  <ul><li>Wazuh SIEM · 탐지 룰</li><li>DB · API 서버</li><li>사고 분석 (메모리 · 디스크)</li><li>증거 대장 (CoC)</li></ul></div>
- <div class="bs"><div class="bc"></div><div class="bg"><small>FLIGHT</small><b>SKY 1210</b><small>12.28 · 발표</small></div></div></div><div class="bp f "><div class="bh"><span>SKY LOGIS IR</span><span>BOARDING PASS</span></div>
- <div class="bm"><div class="bn"><small>PASSENGER</small><b>구건호</b><i>클라우드 · AI · 문서</i></div>
-  <div class="bf"><div><small>CREW</small><b>ENGINEER</b></div><div><small>SEAT</small><b>01C</b></div><div><small>ZONE</small><b>AWS · AI</b></div></div>
-  <ul><li>AWS · 배송 포털</li><li>AI 관제</li><li>웹 EC2 · 워터링홀 분석</li><li>docs · 일정 관리 · 발표 자료</li></ul></div>
- <div class="bs"><div class="bc"></div><div class="bg"><small>FLIGHT</small><b>SKY 1210</b><small>12.28 · 발표</small></div></div></div></div>
- </section>
-
- <!-- 01-A 프로젝트 진행 (docs project-plan §1·§2.1·§3·§4, 보고서 1.3 표·1.4). 여섯 단계: 맨 아래 i.f 5개가 → 다섯 번을 받는다 -->
- <section class="slide p01 p01-col" data-title="프로젝트 진행" data-key="p01-project" data-m="0">
-  <div class="eyebrow">01 · Project</div><h2 class="p01-h">프로젝트 <em>진행</em></h2>
-  <div class="p01-flow">
-   <div><i>01</i>기획</div>
-   <div><i>02</i>피해 환경 구축</div>
-   <div><i>03</i>공격 수행</div>
-   <div><i>04</i>사고 대응·분석</div>
-   <div><i>05</i>재발방지 검증</div>
-   <div><i>06</i>ISMS 지침·매뉴얼</div>
-  </div>
-  <div class="p01-box">
-   <div class="p01-pn"><h3><i>01</i>기획</h3>
-    <div class="p01-bd">
-     <div class="p01-ln"><b>기간</b><span>2026-12-02 ~ 12-28 (4주) · 3명</span></div>
-     <div class="p01-ln"><b>목적</b><span>통합 로그·메모리·디스크 증거로 모의 사고의 원인과 피해 범위를 조사하고, 탐지·접근통제·보안 패치의 효과를 검증한다</span></div>
-     <div class="p01-ln"><b>정한 것</b><div class="p01-gr"><div><strong>가상기업</strong></div><div><strong>자산 식별 대장</strong></div><div><strong>인프라 구성도</strong></div><div><strong>WBS</strong></div></div></div></div></div>
-   <div class="p01-pn"><h3><i>02</i>피해 환경 구축<span>룰 OFF · 로그 연동 사전 테스트</span></h3>
-    <div class="p01-bd">
-     <div class="p01-ln"><b>방화벽</b><strong>pfSense</strong><span>AWS↔온프레미스 WireGuard 경계 통제, 망분리</span></div>
-     <div class="p01-ln"><b>IDS</b><strong>Suricata</strong><span>pfSense 내장. 내부 DB 조회, 피싱 C2, 내부 이동, 유출 패킷 탐지</span></div>
-     <div class="p01-ln"><b>SIEM</b><strong>Wazuh</strong><span>웹·에이전트·FW/IDS 로그 통합 수집, 상관분석, ATT&amp;CK 매핑</span></div>
-     <div class="p01-ln"><span>3종 외 WAF·ELK·EDR은 도입하지 않는다</span></div></div></div>
-   <div class="p01-pn"><h3><i>03</i>공격 수행<span>룰 OFF</span></h3>
-    <ol class="p01-ol p01-bd">
-     <li><b>1</b><span>웹 포털 Log4j 취약점으로 침투 → 설정파일의 평문 DB 계정 → DB에서 거래처·직원 정보 조회</span></li>
-     <li><b>2</b><span>내부 직원을 사칭한 결산 피싱, 취약 WinRAR로 업무 PC 감염</span></li>
-     <li><b>3</b><span>AD 정찰·Kerberoasting·자격증명 덤프·Pass-the-Hash로 도메인 장악</span></li>
-     <li><b>4</b><span>포털 다운로드 파일을 악성 압축파일로 교체(워터링 홀)</span></li>
-     <li><b>5</b><span>DC·파일 서버·업무 PC의 업무 파일 101개를 XOR로 암호화</span></li>
-    </ol></div>
-   <div class="p01-pn"><h3><i>04</i>사고 대응·분석</h3>
-    <div class="p01-gr p01-tm"><div><strong>초동대응</strong><b>12/11 ~ 12/12</b><ul class="p01-bl"><li>7대 증거 수집</li></ul></div><div><strong>증거 분석</strong><b>12/12 ~ 12/17</b><ul class="p01-bl"><li>타임라인 재구성</li><li>아티팩트와 악성 파일 분석</li></ul></div><div><strong>보고서 작성</strong><b>12/12 ~ 12/18</b><ul class="p01-bl"><li>원인·피해 정리</li><li>대응 권고 수립</li></ul></div></div></div>
-   <div class="p01-pn"><h3><i>05</i>재발방지 검증<span>룰 ON · 계획 기준</span></h3>
-    <div class="p01-gr p01-ar"><div><strong>룰·시큐어코딩 적용</strong></div><div><strong>같은 공격 재수행</strong></div><div><strong>경보·차단 확인</strong></div><div><strong>조치 전/후 대조</strong></div></div></div>
-   <div class="p01-pn"><h3><i>06</i>ISMS 지침·매뉴얼</h3>
-    <div class="p01-bd p01-tw">
-     <div class="p01-ln"><b>지침</b><div class="p01-gr"><div><strong>조직도</strong></div><div><strong>R&amp;R</strong></div><div><strong>비상연락망</strong></div><div><strong>등급 기준</strong></div><div><strong>사고대응 프로세스</strong></div></div></div>
-     <div class="p01-ln"><b>매뉴얼</b><div class="p01-gr"><div><strong>유형별 대응 매뉴얼</strong></div></div></div></div></div>
-  </div><i class="f stepm"></i><i class="f stepm"></i><i class="f stepm"></i><i class="f stepm"></i><i class="f stepm"></i>
- </section>
-
- <!-- 4주 일정 (계획: docs wbs-schedule §2·§3, 실제: 공격 3.1~3.5, 분석은 앞 장). 단계 넘기기 없음 -->
- <section class="slide p01 p01-col" data-title="4주 일정">
-  <div class="eyebrow">01 · Schedule</div><h2 class="p01-h">4주 <em>일정</em></h2>
-  <div class="p01-lg"><i></i>계획<i class="a"></i>실제</div>
-  <div class="p01-gt">
-   <div class="p01-bgd"><i style="--s:5;--e:6"></i><i style="--s:12;--e:13"></i><i style="--s:19;--e:20"></i><i style="--s:25;--e:27"></i><b>제출·발표</b></div>
-   <div class="p01-dy"><b>12/02</b><span>3</span><span>4</span><span>5</span><span>6</span><b>12/07</b><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><b>12/14</b><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><b>12/21</b><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><b>12/28</b></div>
-   <div class="p01-gw"><div><strong>기획</strong>전원</div><div class="p01-ga"><i class="pl" style="--s:2;--e:4"></i><i class="ac" style="--s:2;--e:4"></i></div></div>
-   <div class="p01-gw"><div><strong>피해 환경 구축</strong>심수용 방화벽·Windows<br>최락영 SIEM·DB<br>구건호 AWS·포털</div><div class="p01-ga"><i class="pl" style="--s:3;--e:11"></i><i class="ac" style="--s:3;--e:10"></i></div></div>
-   <div class="p01-gw"><div><strong>공격 수행</strong>심수용</div><div class="p01-ga"><i class="pl" style="--s:14;--e:16"></i><i class="ac" style="--s:10;--e:10"></i><em>계획보다 4일 앞당김 (12/14 → 12/10)</em></div></div>
-   <div class="p01-gw"><div><strong>사고 대응·분석</strong>최락영 (전원 참여)</div><div class="p01-ga"><i class="pl" style="--s:16;--e:21"></i><i class="ac" style="--s:11;--e:18"></i></div></div>
-   <div class="p01-gw"><div><strong>재발방지 검증</strong>심수용 (전원 참여)</div><div class="p01-ga"><i class="pl" style="--s:21;--e:23"></i><i class="ac op" style="--s:21;--e:var(--today)">진행 중</i></div></div>
-   <div class="p01-gw"><div><strong>ISMS 지침·매뉴얼</strong>심수용 (전원 참여)</div><div class="p01-ga"><i class="pl" style="--s:21;--e:28"></i><i class="ac op" style="--s:21;--e:var(--today)">진행 중</i></div></div>
-  </div>
- </section>
-
  <!-- 인프라 구조도: 보고서 1.2 구성도(assets/report/1.2-infra-architecture.png)를 옮긴 그림.
       묶음 표시: b=① 고객 조회, l=② 로그 수집, t=③ 외부와 맞닿은 두 곳. 표시가 없는 묶음(x)과 상자(z)는 그 단계에서 옅어진다 -->
  <section class="slide p01" data-title="인프라 소개">
@@ -495,7 +337,7 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
     </g>
     <!-- 웹 → 게이트웨이 → WireGuard → SKY-FW01 -->
     <g class="x b l">
-     <path class="w" d="M381 315H422V295M422 276V245M422 226V210" marker-end="url(#p01-a)"/><text x="422" y="239" class="k">VPC 라우팅</text><text x="424" y="289" class="q">3306·5000·1514</text>
+     <path class="w" d="M381 315H422V295M422 276V245M422 226V210" marker-end="url(#p01-a)"/><text x="422" y="239" class="k">VPC 라우팅</text><text x="424" y="289" class="q" style="font-size:13px">3306·5000·25·1514</text>
      <use href="#p01-ec2" x="405" y="100" width="34" height="34"/>
      <text x="422" y="151" class="n">skylogis-gw-ec2</text><text x="422" y="168" class="p">10.30.10.10 (EIP)</text><text x="422" y="185" class="s">WG VPN · NAT</text><text x="422" y="202" class="v">wg0: 10.99.0.1</text>
      <path class="u" d="M562 154V117H444" marker-end="url(#p01-av)"/>
@@ -506,7 +348,7 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
      <text x="682" y="278" class="n">SKY-FW01</text><text x="682" y="295" class="p">pfSense + Suricata</text><text x="682" y="312" class="v">wg0: 10.99.0.2</text>
      <path class="w" d="M708 239H838" marker-start="url(#p01-a)" marker-end="url(#p01-a)"/><text x="753" y="231" class="k">em2 (.1)</text><text x="753" y="256" class="p">3306·5000·25</text>
      <path d="M841 226h42v26h-42z" fill="#fff" stroke="#1e293b" stroke-width="1.5"/><path class="i" style="stroke-width:1.2" d="M848 235h26M870 232l4 3-4 3M876 243h-26M854 240l-4 3 4 3"/>
-     <text x="862" y="270" class="n">가상 스위치</text><text x="862" y="287" class="s">VLAN / Segment</text>
+     <text x="862" y="270" class="n">가상 스위치</text><text x="862" y="287" class="s">LAN Segment</text>
      <path class="w" d="M884 239H922"/>
     </g>
     <!-- 업무망 -->
@@ -547,14 +389,14 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
  <section class="slide p01 p01-col" data-title="실제 환경">
   <div class="eyebrow">02 · Infrastructure</div><h2 class="p01-h">실제로 만든 <em>환경</em></h2>
   <div class="p01-env">
-   <div class="p01-ph"><img src="../assets/photo/env-desk.jpg" alt="책상 위에 놓인 실습 장비"><b style="--x:37.5%;--y:45.5%">1</b><b style="--x:81.7%;--y:55.2%">2</b><b style="--x:60%;--y:59.9%">3</b><b style="--x:31.2%;--y:17%">4</b><b style="--x:41.6%;--y:10.5%">5</b><b style="--x:85.6%;--y:25.9%">6</b></div>
+   <div class="p01-ph"><img src="../assets/photo/env-desk.jpg" alt="책상 위에 놓인 실습 장비"><b style="--x:37.5%;--y:45.5%">1</b><b style="--x:81.7%;--y:55.2%">2</b><b style="--x:60%;--y:59.9%">3</b><b style="--x:31.2%;--y:17%">4</b><b style="--x:41.6%;--y:10.5%">5</b><b style="--x:91.5%;--y:30.2%">6</b></div>
    <ol>
-    <li><b>1</b><div><strong>사내 장비 6대</strong><small>노트북 1</small><br>SKY-FW01 · DC01 · DB01 · API01 · FS01 · PC01</div></li>
-    <li><b>2</b><div><strong>SKY-SIEM01</strong><small>노트북 2</small><br>Wazuh로 보안 로그 수집 · 관제</div></li>
-    <li><b>3</b><div><strong>관제망 L2 스위치</strong><small>공유기</small><br>폐쇄 관제망 유선 연결</div></li>
-    <li><b>4</b><div><strong>Kali Linux</strong><small>공격자 PC</small><br>모의 공격을 실행한 장비</div></li>
-    <li><b>5</b><div><strong>배송 포털</strong><small>AWS</small><br>skylogis-web-ec2 · 배송 조회 · 양식 배포</div></li>
-    <li><b>6</b><div><strong>SKY-AI01</strong><small>AI 서버</small><br>대응 단계에서 추가, 로그 분석 · 티켓 생성</div></li>
+    <li><b>1</b><div><strong>사내 서버 · 업무 PC</strong><small>노트북 1</small><br>SKY-FW01 · DC01 · DB01 · API01 · FS01 · PC01</div></li>
+    <li><b>2</b><div><strong>관제 서버</strong><small>노트북 2</small><br>SKY-SIEM01 · Wazuh로 보안 로그 수집</div></li>
+    <li><b>3</b><div><strong>L2 스위치</strong><small>공유기</small><br>폐쇄 관제망 유선 연결</div></li>
+    <li><b>4</b><div><strong>공격자 PC</strong><small>노트북 3</small><br>Kali Linux · 모의 공격 실행</div></li>
+    <li><b>5</b><div><strong>웹 서버</strong><small>AWS</small><br>skylogis-web-ec2 · 배송 조회, 양식 배포</div></li>
+    <li><b>6</b><div><strong>AI 서버</strong><small>맥미니</small><br>SKY-AI01 · 로그 분석, 티켓 생성 (대응 단계에서 추가)</div></li>
    </ol>
   </div>
  </section>
@@ -569,7 +411,7 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
 // 파트 파일을 따로 열면 다른 파트의 요소가 없다. 슬라이드 전용 초기화는 요소가 있을 때만 한다.
 const S=[...document.querySelectorAll('.slide')],stage=document.getElementById('stage');
 // TOC는 build.py가 각 파트의 data-title로 채운다: [파일, 파트 이름, [제목…]]. TC는 지금 파트 번호(주소에 .html이 없어도 된다), 합친 파일이면 -1
-const TOC=[["00-opening.html", "시작", ["표지", "목차"]], ["01-company-infra.html", "회사·인프라", ["간지 · 회사", "회사 소개", "팀 소개", "프로젝트 진행", "4주 일정", "인프라 소개", "실제 환경"]], ["02-incident.html", "침해사고 개요", ["간지 · 사고", "피해 한 줄", "침해사고 개요", "분석 대상 7대", "초동대응과 증거 보존", "인터뷰"]], ["03-analysis.html", "분석", ["간지 · 분석", "분석 · 공격 흐름", "분석 · 웹 서버 침투", "분석 · DB 조회", "분석 · 사칭 메일", "분석 · PC 감염 ① 압축파일 실행", "분석 · PC 감염 ② 리버스 셸과 정찰", "분석 · RDP 장악과 도구 반입", "분석 · 계정 탈취", "분석 · 권한 상승", "분석 · 워터링 홀", "분석 · 파일 암호화", "분석 · 타임라인", "분석 · 악성코드", "분석 · 악성코드 ② LiOUGKWO.exe", "분석 · IOC", "분석 · 영향", "분석 · 분석 도구", "공격 영상"]], ["04-response.html", "원인·대응", ["간지 · 대응", "기술적 원인", "관리적 원인", "조치", "재발방지 검증"]], ["05-ai.html", "AI 관제", ["AI 관제 · 표지", "왜 만들었나", "버린 설계 셋 · 네 원칙", "8단계 파이프라인", "로그 수집", "원본 로그 정규화", "AI 판단 프롬프트", "실시간 관제 화면", "분석가에게 넘기기", "이 도구의 자리"]], ["06-closing.html", "마무리", ["마무리"]]],TC=TOC.findIndex(p=>location.pathname.replace(/\.html$/,'').endsWith('/'+p[0].replace(/\.html$/,'')));
+const TOC=[["00-opening.html", "시작", ["표지", "팀 소개", "프로젝트 진행", "4주 일정", "목차"]], ["01-company-infra.html", "회사·인프라", ["간지 · 회사", "회사 소개", "인프라 소개", "실제 환경"]], ["02-incident.html", "침해사고 개요", ["간지 · 사고", "피해 한 줄", "침해사고 개요", "분석 대상 7대", "초동대응과 증거 보존", "인터뷰"]], ["03-analysis.html", "분석", ["간지 · 분석", "분석 · 공격 흐름", "분석 · 웹 서버 침투", "분석 · DB 조회", "분석 · 피싱 메일", "분석 · PC 감염 ① 압축파일 실행", "분석 · PC 감염 ② 리버스 셸과 정찰", "분석 · RDP 장악과 도구 반입", "분석 · 계정 탈취 ① 도메인 정보 수집·반출", "분석 · 계정 탈취 ② Kerberoasting", "분석 · 계정 탈취 ③ 계정 전환과 Mimikatz", "분석 · 권한 상승", "분석 · 워터링 홀", "분석 · 파일 암호화", "분석 · 타임라인", "분석 · 악성코드", "분석 · 악성코드 ② LiOUGKWO.exe", "분석 · IOC", "분석 · 영향", "분석 · 분석 도구", "공격 영상"]], ["04-response.html", "원인·대응", ["간지 · 대응", "기술적 원인 · 웹 서버 침투", "기술적 원인 · 업무 PC 감염", "기술적 원인 · 권한 획득", "기술적 원인 · 확산·암호화", "관리적 원인", "조치", "재발방지 검증", "대응 지침", "유형별 대응 매뉴얼"]], ["05-ai.html", "AI 관제", ["AI 관제 · 표지", "왜 만들었나", "버린 설계 셋 · 네 원칙", "8단계 파이프라인", "로그 수집", "원본 로그 정규화", "AI 판단 프롬프트", "실시간 관제 화면", "사건 집중 분석", "관제탑은 AI, 조종은 사람"]], ["06-closing.html", "마무리", ["마무리"]]],TC=TOC.findIndex(p=>location.pathname.replace(/\.html$/,'').endsWith('/'+p[0].replace(/\.html$/,'')));
 // 발표 전체의 제목 목록. 목차 카드의 GATE 번호와 장수는 이것으로 센다
 const ALL=TC>=0?TOC.flatMap(p=>p[2]):S.map(s=>s.dataset.title);
 // 제목으로 이동. 이 파일에 없으면 그 장이 있는 파트 파일을 연다
@@ -581,7 +423,7 @@ function frags(s){return [...s.querySelectorAll('.f')]}
 const RP=document.getElementById('rpath'),RD=document.getElementById('rdone'),RL=RP?RP.getTotalLength():0,RPL=document.getElementById('rplane'),RSV=document.getElementById('rsvg');
 const RW=[...document.querySelectorAll('.leg2')].map((c,k)=>{const cx=(k+.5)/document.querySelectorAll('.leg2').length*1112;let best=0,bd=1e9;for(let L=0;L<=RL;L+=2){const d=Math.abs(RP.getPointAtLength(L).x-cx);if(d<bd){bd=d;best=L}}return best});
 if(RP)document.getElementById('rwps').innerHTML=RW.map((L,k)=>{const p=RP.getPointAtLength(L);return `<div class="rwp ${k===1?'r':''}" style="left:${p.x/1112*100}%;top:${p.y}px">${String(k*2+1).padStart(2,'0')}</div>`}).join('');
-document.querySelectorAll('.leg2').forEach((c,k)=>{const t=ALL.indexOf(c.dataset.go);const ds=[...document.querySelectorAll('.leg2')].map(x=>ALL.indexOf(x.dataset.go)),e2=(k<ds.length-1?ds[k+1]:ALL.length)-1+1,P=v=>String(v).padStart(2,'0');c.querySelector('.lf span').textContent=`GATE ${P(t+1)} – ${P(e2)} · ${e2-t}장`;c.querySelector('.gt').textContent='바로 가기 →';
+document.querySelectorAll('.leg2').forEach((c,k)=>{const t=ALL.indexOf(c.dataset.go);const ds=[...document.querySelectorAll('.leg2')].map(x=>ALL.indexOf(x.dataset.go)),e2=(k<ds.length-1?ds[k+1]:ALL.indexOf('마무리')),P=v=>String(v).padStart(2,'0');c.querySelector('.lf span').textContent=`GATE ${P(t+1)} – ${P(e2)} · ${e2-t}장`;c.querySelector('.gt').textContent='→';
  c.addEventListener('click',e=>{e.stopPropagation();goTitle(c.dataset.go)})});
 if(RD)RD.style.strokeDasharray=RL;let RCUR=0,RA=0;
 function rpos(L){const w=RSV.getBoundingClientRect().width/1112||1,p=RP.getPointAtLength(L),q=RP.getPointAtLength(Math.min(RL,L+3)),a=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;
@@ -609,7 +451,7 @@ function show(){
  if(s.dataset.title==='인프라 소개')infMode(step>3?0:step);
  if(s.dataset.title==='로그 수집'&&typeof cmRender==='function'){const v=step>=1?'r4':'n12';if(CMV!==v){CMV=v;cmRender()}}
  if(s.dataset.title==='원본 로그 정규화'&&typeof jstep==='function')jstep(Math.min(step,3));
- if(s.dataset.title==='목차')rfly(Math.min(step,4)-1);
+ if(s.dataset.title==='목차')rfly(Math.min(step,RW.length)-1);
  history.replaceState(null,'','#'+(i+1));
 }
 function go(d){

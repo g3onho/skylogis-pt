@@ -155,17 +155,17 @@ html,body{height:100%;background:#DCEAF5;font-family:"PretendardSub",Pretendard,
 .slide:not(.p05) .rwp.on{border-color:var(--sky);background:var(--sky);color:#fff;box-shadow:0 0 0 7px #3BA0DA22}
 .slide:not(.p05) .rwp.on.r{border-color:var(--alert);background:var(--alert);box-shadow:0 0 0 7px #E5484D22}
 .slide:not(.p05) .rplane{position:absolute;left:0;top:0;font-size:30px;color:var(--navy);margin:-21px 0 0 -15px;line-height:1;will-change:transform;filter:drop-shadow(0 6px 8px #12355b33)}
-.slide:not(.p05) .legs2{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
-.slide:not(.p05) .leg2{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;box-shadow:0 8px 22px #12355b10;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.slide:not(.p05) .legs2{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:22px}
+.slide:not(.p05) .leg2{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 16px 14px;box-shadow:0 8px 22px #12355b10;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
 .slide:not(.p05) .leg2:before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--sky)}
 .slide:not(.p05) .leg2.r:before{background:var(--alert)}.slide:not(.p05) .leg2.g:before{background:#1C8C5A}
 .slide:not(.p05) .leg2:hover{transform:translateY(-3px);box-shadow:0 14px 30px #12355b22}
 .slide:not(.p05) .leg2 .lt{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--sky)}
 .slide:not(.p05) .leg2.r .lt{color:var(--alert)}.slide:not(.p05) .leg2.g .lt{color:#1C8C5A}
 .slide:not(.p05) .leg2 .lt i{font-style:normal;font-weight:700;letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
-.slide:not(.p05) .leg2>b{display:block;font-size:27px;color:var(--navy);margin:12px 0 12px;letter-spacing:-.03em}
+.slide:not(.p05) .leg2>b{display:block;font-size:24px;line-height:32px;color:var(--navy);margin:12px 0 12px;letter-spacing:-.03em}
 .slide:not(.p05) .leg2 ul{list-style:none;border-top:1px dashed var(--line);padding-top:10px;min-height:86px}
-.slide:not(.p05) .leg2 li{display:flex;gap:8px;font-size:15px;color:var(--ink);line-height:1.4;margin-bottom:7px}
+.slide:not(.p05) .leg2 li{display:flex;gap:8px;word-break:keep-all;font-size:15px;color:var(--ink);line-height:1.4;margin-bottom:7px}
 .slide:not(.p05) .leg2 li em{font:800 12px/1.6 "PretendardSub",Pretendard;font-style:normal;color:var(--sky);flex:none}
 .slide:not(.p05) .leg2.r li em{color:var(--alert)}.slide:not(.p05) .leg2.g li em{color:#1C8C5A}
 .slide:not(.p05) .leg2 .lf{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding-top:9px;border-top:1px solid var(--line);font-size:12px;color:var(--mute);font-weight:700}
@@ -282,12 +282,17 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
 /* 초동대응과 증거 보존 */
 .p02 .p02-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:16px}
 .p02 .p02-tl{list-style:none}
-.p02 .p02-tl li{display:flex;gap:10px;font-size:14.5px;line-height:1.3;color:var(--ink);padding:2px 0;border-bottom:1px dashed var(--line);word-break:keep-all}
+.p02 .p02-tl li{display:flex;gap:10px;font-size:14.5px;line-height:1.3;color:var(--ink);padding:1px 0;border-bottom:1px dashed var(--line);word-break:keep-all}
 .p02 .p02-tl li:last-child{border-bottom:0}
 .p02 .p02-tl li>b{flex:none;width:128px;font:700 12px/1.6 ui-monospace,Consolas,monospace;color:var(--navy)}
 .p02 .p02-tl li>span>i{font:12px ui-monospace,Consolas,monospace;font-style:normal;color:var(--sky);margin-left:6px}
 .p02 .p02-tl small{font-size:12.5px;color:var(--mute);margin-left:6px}
 .p02 .p02-tl li.x>span{color:var(--alert);font-weight:700}
+.p02[data-key="p02-firstresponse"] .p02-body>.p02-box{display:flex;flex-direction:column}
+.p02[data-key="p02-firstresponse"] .p02-tl{flex:1;display:flex;flex-direction:column;margin-top:4px}
+.p02[data-key="p02-firstresponse"] .p02-tl li{flex:1;align-items:center;font-size:17px}
+.p02[data-key="p02-firstresponse"] .p02-tl li>b{width:158px;font-size:14.5px}
+.p02[data-key="p02-firstresponse"] .p02-tl small{font-size:14px;margin-left:10px}
 .p02 .p02-tl li .tag{font-size:11px;padding:2px 8px;margin-right:6px;vertical-align:1px}
 .p02 .p02-right{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;min-height:0}
 .p02 .p02-right figure.p02-fig figcaption{white-space:normal;line-height:1.35}
@@ -302,12 +307,42 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
   <div class="sn">03</div><div class="eyebrow">Incident</div><h1>48분,<br><em class="red">하늘길이</em><br><em class="red">뚫렸다</em></h1><p class="lead">2026.12.10 18:02 ~ 18:50 KST</p></div></section>
 
  <section class="slide p02 p02-imp" data-title="피해 한 줄">
-  <div class="eyebrow">Impact</div><h2>업무 파일이 <em class="red">암호화</em>됐습니다</h2>
+  <div class="eyebrow">03 · Impact</div><h2>업무 파일이 <em class="red">암호화</em>됐습니다</h2>
   <div class="bd"></div>
   <div class="nt f"><p>12/11 09:13:25 · SKY-PC01에서 발견</p><img src="../assets/img/readme-skylock.png" alt="README_SKYLOCK 랜섬노트"></div></section>
  <script>(D=>{
  const NT=D.querySelector('.nt'),$=q=>D.querySelector(q),$$=q=>[...D.querySelectorAll(q)];
- const calm=new URLSearchParams(location.search).has('all')||matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const all=new URLSearchParams(location.search).has('all'),calm=all||matchMedia('(prefers-reduced-motion:reduce)').matches;
+ // 소리. 알림음은 파일(없으면 소리 없이 지나간다), 현황판은 아래 FLAPS(합성음, 낱장 소리 4개를 이은 WAV, 16비트 모노 24000Hz)
+ const ALERT='sound-local/Windows Notify System Generic +6dB.wav',ALERT_VOL=1;
+ const BOARD_VOL=.1,FLAP_GAP=[42,20]; // 크기, 낱장 소리 사이의 최소 간격(ms): 첫 줄 → 마지막 줄. 초당 개수와 겹치는 수가 이것으로 묶인다
+ const FLAPS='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';
+ let bell,ac,flaps,amp,hits=[],pr0=false; // amp 지금 나는 소리가 지나는 곳, hits 소리를 예약한 때(ms), pr0 인쇄 중
+ const quiet=()=>all||pr0||document.hidden||!document.getElementById('toc').hidden;
+ // 파일이 있는지 object로 먼저 본다: audio로 바로 부르면 파일이 없을 때 브라우저가 콘솔에 오류를 남긴다. 확인한 object는 소리가 나기 전에 없앤다
+ if(!all)addEventListener('DOMContentLoaded',()=>{
+  const o=document.createElement('object'),u=(TC<0?'':'../')+ALERT;o.style.cssText='position:fixed;width:0;height:0;visibility:hidden';
+  o.onload=()=>{o.remove();bell=new Audio(u);bell.preload='auto';bell.volume=ALERT_VOL};o.onerror=()=>o.remove();o.data=u;document.body.append(o);
+  new MutationObserver(()=>quiet()&&hush()).observe(document.getElementById('toc'),{attributes:true,attributeFilter:['hidden']});
+  // 소리 장치를 처음 여는 동안 화면이 멈출 수 있어(0.03~0.7초) 장에 들어올 때가 아니라 파일을 열 때 만들어 둔다
+  try{ac=new AudioContext();const p=new Int16Array(Uint8Array.from(atob(FLAPS),x=>x.charCodeAt()).buffer,44),L=p.length>>2;
+   flaps=[0,1,2,3].map(k=>{const b=ac.createBuffer(1,L,24000);b.getChannelData(0).set(Float32Array.from(p.subarray(k*L,k*L+L),v=>v/32768));return b})}catch{ac=null}});
+ // 첫 키나 클릭 전에는 브라우저가 막는다. 그 뒤 처음 부를 때 켠다
+ function audio(){
+  if(!ac||quiet()||navigator.userActivation?.hasBeenActive===false)return false;
+  if(ac.state!=='running'){ac.resume().catch(()=>{});return false}
+  return true}
+ // 나던 소리와 예약한 소리를 바로 끊는다
+ function hush(){bell?.pause();amp?.gain.setTargetAtTime(0,ac.currentTime,.004);amp=null;hits=[]}
+ function ring(){if(!bell||quiet())return;bell.currentTime=0;bell.play().catch(()=>{})}
+ // 낱장이 닿는 때 t(ms, performance.now 기준)에 맞춰 예약한다. 이미 예약한 소리와 너무 가깝거나 때를 놓쳤으면 내지 않는다
+ function clack(t){
+  if(!audio())return;
+  const now=performance.now(),lat=(ac.outputLatency||0)*1000,x=Math.random,gap=FLAP_GAP[0]+(FLAP_GAP[1]-FLAP_GAP[0])*(K-1)/(N-1);
+  if(t<now+lat-20||hits.some(h=>Math.abs(h-t)<gap))return;
+  hits.push(t);if(!amp){amp=ac.createGain();amp.gain.value=BOARD_VOL;amp.connect(ac.destination)}
+  const s=ac.createBufferSource(),g=ac.createGain();s.buffer=flaps[x()*4|0];s.playbackRate.value=.92+x()*.16;g.gain.value=10**(-x()*4/20);
+  s.connect(g).connect(amp);s.start(Math.max(0,ac.currentTime+(t-now-lat)/1000))}
  // [시각, 파일, 위치, 수량]. 수량 합 = 101
  const PC=['2026_Q3_분기_재무제표','2026_Q4_분기_재무제표','2026년_10월_결산_보고서','2026년_11월_결산_보고서','2026년_11월_급여대장','2026년_12월_4대보험_납부내역','2026년_12월_거래처별_매출현황','2026년_12월_결산_보고서'];
  const R=[['18:42','skygroup_settlement_202612.xlsx','SKY-DC01',1],['18:48','Finance 공유 폴더 파일','SKY-FS01',41],
@@ -332,6 +367,7 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
    const o={duration:last?d*1.5:d,delay:w+j*gap,fill:'both'},hit=last?.67:1;
    end=l.animate([{transform:A(0),easing:'cubic-bezier(.45,.05,.85,.6)'},{transform:A(180),offset:hit,easing:'ease-out'},...(last?[{transform:A(168),offset:.83,easing:'ease-in'},{transform:A(180)}]:[])],o);
    const [f,b]=l.querySelectorAll('s');f.animate([{opacity:0},{opacity:.6,offset:hit*.55},{opacity:.6}],o);b.animate([{opacity:.6},{opacity:.6,offset:hit*.5},{opacity:0,offset:hit},{opacity:0}],o)}
+  end.ready.then(()=>{if(sp.isConnected)for(let j=0;j<n;j++)clack(end.startTime+w+j*gap+d)},()=>{}); // 화면이 실제로 시작한 때부터 센다
   end.onfinish=()=>{if(sp.isConnected){put(k,...seq[n]);cb?.()}}}
  // 멈추기 전에 스쳐 가는 글자 2~3개
  const via=(s,a,m,n)=>Array.from({length:n},(_,j)=>[s[(a*5+m*3+j*4+1)%s.length],0]);
@@ -347,8 +383,8 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
   if(!mv){put(MIN,n?'8':'2');total()}else if(!K)roll(MIN,[...'2345678'].map(c=>[c,0]),{gap:88,d:150,w:40});
   K=n}
  let raf=0;
- const stop=n=>{cancelAnimationFrame(raf);set(n)};
- function run(){stop(0);const T=performance.now();
+ const stop=n=>{cancelAnimationFrame(raf);hush();set(n)};
+ function run(){stop(0);audio();const T=performance.now();
   (function f(t){const n=AT.filter(a=>t-T>=a).length;if(n!==K)set(n,1);if(n<N)raf=requestAnimationFrame(f)})(T)}
  let on0=false,st0=false;
  function sync(){const on=D.classList.contains('on'),st=NT.classList.contains('show');
@@ -356,12 +392,13 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
   if(!on0)D.classList.toggle('still',calm||st);else if(st0&&!st)D.classList.toggle('still',calm);
   if(on&&!on0&&!st)NT.getAnimations().forEach(a=>a.finish()); // 다시 들어올 때 닫히는 움직임이 비치지 않게
   if(on&&!on0&&!st&&!calm)run();else stop(N); // 넘어가는 중에 →를 눌러도 남은 것을 먼저 다 끝낸 뒤 노트가 보인다
+  if(on&&on0&&st&&!st0)ring();
   on0=on;st0=st}
  new MutationObserver(sync).observe(D,{attributes:true,attributeFilter:['class']});
  new MutationObserver(sync).observe(NT,{attributes:true,attributeFilter:['class']});
  stop(calm?N:0);
  // 인쇄(PDF): 마지막 모습
- const pr=on=>{if(on){NT.classList.add('show');stop(N)}else show()};
+ const pr=on=>{pr0=on;if(on){NT.classList.add('show');stop(N)}else show()};
  matchMedia('print').addEventListener('change',e=>pr(e.matches));addEventListener('beforeprint',()=>pr(1));addEventListener('afterprint',()=>pr(0));
  // 노트가 열린 상태에서 ←는 앞 장이 아니라 안내판으로 한 단계만 돌아간다. 장 목록이 열려 있으면 목록이 키를 받는다
  const back=e=>{if(!D.classList.contains('on')||!NT.classList.contains('show')||calm&&step>1||!document.getElementById('toc').hidden)return;
@@ -375,15 +412,15 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
   <div class="grid" style="grid-template-columns:repeat(4,1fr)">
    <div class="card f"><div class="k">ATTACK TIME</div><div class="big"><span class="cnt" data-to="48">0</span><small>분</small></div><p style="margin-top:10px">12/10 18:02 ~ 18:50</p></div>
    <div class="card alert f"><div class="k">ENCRYPTED</div><div class="big"><span class="cnt" data-to="101">0</span><small>개 파일</small></div><p style="margin-top:10px">재무·결산 자료</p></div>
-   <div class="card alert f"><div class="k">ACCOUNTS</div><div class="big"><span class="cnt" data-to="5">0</span><small>개 탈취</small></div><p style="margin-top:10px">도메인 계정 + DB 계정 1</p></div>
+   <div class="card alert f"><div class="k">ACCOUNTS</div><div class="big"><span class="cnt" data-to="5">0</span><small>개 탈취</small></div><p style="margin-top:10px">도메인 계정 4 + DB 계정 1</p></div>
    <div class="card f"><div class="k">MALWARE</div><div class="big"><span class="cnt" data-to="2">0</span><small>종 분석</small></div><p style="margin-top:10px">랜섬웨어 · 리버스 셸</p></div>
   </div>
   <div class="p02-ovb">
-   <figure class="p02-fig f"><img data-zoom src="../assets/report/summary-attack-timeline.png" alt="시간대별 공격 행위"><figcaption>요약 · 시간대별 공격 행위 (2026-12-10, KST)</figcaption></figure>
+   <figure class="p02-fig f"><img data-zoom src="../assets/report/summary-attack-timeline-pt.png" alt="시간대별 공격 행위"><figcaption>요약 · 시간대별 공격 행위 (2026-12-10, KST)</figcaption></figure>
    <div class="card f p02-det">
     <span class="tag r">DETECTED</span>
     <b style="font:800 26px/1 ui-monospace,Consolas,monospace;color:var(--navy)">12/11 09:13:25</b>
-    <p>EMP-014 직원이 SKY-PC01에서 랜섬노트(README_SKYLOCK.txt)를 발견하며 사고 인지 · 몸값 미지불, XOR 키로 복구 가능</p>
+    <p>EMP-014 직원이 업무 <span style="white-space:nowrap">PC(SKY-PC01)에서</span> 랜섬노트(README_SKYLOCK.txt)를 발견하며 사고 인지</p>
    </div>
   </div>
  </section>
@@ -391,7 +428,7 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
  <!-- 02 분석 대상 7대 (보고서 1.1·1.2, IP는 1.2 구성도·2장) -->
  <section class="slide p02 p02-col" data-title="분석 대상 7대" data-key="p02-assets">
   <div class="eyebrow">03 · Assets</div><h2 class="p02-h">분석 대상 <em>7대</em></h2>
-  <p class="p02-key">분석 대상은 서버 5대, 업무 PC 1대, 방화벽 1대, 모두 7대다. 피해는 5대에 생겼다.</p>
+  <p class="p02-key">분석 대상은 모두 7대다. 서버 5대, 업무 PC 1대, 방화벽 1대이며 이 중 5대가 피해를 입었다.</p>
   <div class="p02-as">
    <h3 class="r">피해 5대</h3>
    <div>
@@ -407,43 +444,40 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
     <div class="p02-ac"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 9.7h18M3 14.3h18M12 5v4.7M7.5 9.7v4.6M16.5 9.7v4.6M12 14.3V19"/></svg>SKY-FW01</b><div><span>방화벽</span><span>pfSense (Suricata, WireGuard)</span><span>wg0 10.99.0.2</span></div><p>방화벽·Suricata 로그로 공격 통신 확인</p></div>
    </div>
   </div>
-  <p class="p02-src"><b>근거</b>보고서 1.1·1.2 표 · IP는 1.2 구성도와 2장 · SKY-SIEM01(관제망)은 분석 대상이 아니다</p>
+  <p class="p02-src"><b>근거</b>보고서 1.1·1.2 표, 부록 D · SKY-SIEM01(관제망)은 분석 대상이 아니다</p>
  </section>
 
  <!-- 02-A 초동대응과 증거 보존 (보고서 1.1·1.3·부록 B) -->
  <section class="slide p02 p02-col" data-title="초동대응과 증거 보존" data-key="p02-firstresponse">
   <div class="eyebrow">03 · First Response</div><h2 class="p02-h">초동대응과 <em>증거 보존</em></h2>
-  <p class="p02-key">12/11 09:13 발견 뒤 PC·DC를 먼저 수집했고, 웹·DB·API·파일 서버는 10:10~12:52에, 방화벽은 18:29에 수집했다. 분석은 해시를 기록한 사본으로만 했다.</p>
+  <p class="p02-key">발견 직후 업무 PC를 망에서 분리하고, 그날 장비 7대의 증거를 수집했다.</p>
   <div class="p02-body">
    <div class="p02-box"><div class="k">KST · 2026-12-11</div>
     <ul class="p02-tl">
-     <li><b>09:13:25</b><span>최초 발견 · EMP-014, 랜섬노트 README_SKYLOCK.txt</span></li>
+     <li><b>09:13</b><span>최초 발견<small>EMP-014, 랜섬노트</small></span></li>
      <li class="x"><b>09:15</b><span><span class="tag r">긴급 조치</span>SKY-PC01 망분리</span></li>
-     <li><b>09:16:00~09:26:17</b><span>SKY-PC01 수집<i>TRI-PC-001</i><small>· 메모리 5 GB, EVTX 10개, NTFS·레지스트리·실행 흔적, 사용자·메일 파일</small></span></li>
-     <li><b>09:17:11~09:26:38</b><span>SKY-DC01 수집<i>TRI-DC-001</i><small>· 메모리 5 GB, EVTX 13개, NTFS·레지스트리, EML 17개</small></span></li>
-     <li><b>10:10~12:52</b><span>웹 서버(AWS) 수집<i>AWS-001~009</i><small>· 휘발성 정보, 메모리, CloudTrail, VPC Flow, Route 53, ALB 로그, 스냅샷</small></span></li>
+     <li><b>09:16~09:26</b><span>PC01 · DC01 수집<small>메모리, 이벤트 로그, 메일</small></span></li>
+     <li><b>09:30</b><span><span class="tag">신고</span>KISA 1차 신고</span></li>
+     <li><b>10:10~12:52</b><span>웹 서버(AWS) 수집<small>메모리, AWS 로그, 디스크 이미지</small></span></li>
      <li class="x"><b>10:25</b><span><span class="tag r">긴급 조치</span>웹 서버 완전 격리</span></li>
-     <li><b>11:00:10~11:07:34</b><span>SKY-DB01 수집<i>TRI-DB-001</i><small>· 메모리, In-depth 결과</small></span></li>
-     <li><b>11:04:57~11:06:46</b><span>SKY-API01 수집<i>TRI-API-001~002</i><small>· 메모리, API·인증·감사 로그 원본</small></span></li>
-     <li><b>11:05:06~11:06:11</b><span>SKY-FS01 수집<i>TRI-FS-001~002</i><small>· 보존본 11:06:20 · 메모리, Finance·downloads 공유, Samba 로그 원본</small></span></li>
-     <li><b>12:16:05 · 12:22:00</b><span>웹 서버 볼륨 이미지<i>DSK-AWS-001~002</i><small>· 웹 루트 볼륨 이미지(30 GB), 키트 볼륨 이미지(12 GB)</small></span></li>
-     <li><b>18:29:00</b><span>SKY-FW01 수집<i>FW-001</i><small>· filter.log, Suricata eve.json, 설정, 네트워크 상태</small></span></li>
-     <li><b>12/12</b><span>PC·DC EVTX 재수집 (12:25~12:36), DB·FS 저널·로그·설정 (12:44, 14:13)</span></li>
+     <li><b>11:00~11:07</b><span>DB01 · API01 · FS01 수집<small>메모리, 서버 로그, 공유 폴더</small></span></li>
+     <li><b>18:29</b><span>FW01 수집<small>방화벽 · Suricata 로그</small></span></li>
+     <li><b>12/12 10:41</b><span><span class="tag">신고</span>KISA 보완 신고</span></li>
+     <li><b>12/12 12:25~14:13</b><span>이벤트 로그 · 저널 추가 수집<small>PC01, DC01, DB01, FS01</small></span></li>
     </ul>
    </div>
    <div class="p02-right">
-    <figure class="p02-fig"><img data-zoom src="../assets/report/appendix-ftk-hash-verify.png" alt="웹 루트 볼륨 이미지 해시 검증 결과"><figcaption>부록 · 웹 루트 볼륨 이미지(web-root.img)의 해시 검증 결과 (FTK Imager) · 해시 일치</figcaption></figure>
-    <div class="p02-box"><div class="k">증거 보존 · 1.3</div>
+    <figure class="p02-fig"><img data-zoom src="../assets/report/appendix-ftk-hash-verify.png" alt="웹 루트 볼륨 이미지 해시 계산 (FTK Imager)"><figcaption>웹 루트 볼륨 이미지 해시 계산 (FTK Imager)</figcaption></figure>
+    <div class="p02-box"><div class="k">증거 보존</div>
      <div class="p02-chain"><span>초동 수집</span><em>→</em><span>해시 기록</span><em>→</em><span>로그·아티팩트 분석</span><em>→</em><span>악성 파일 분석</span><em>→</em><span>원인·피해 정리</span></div>
      <ul class="p02-pt">
-      <li>분석은 해시를 기록한 사본으로만 했다</li>
+      <li>분석은 해시를 기록한 사본으로 했다</li>
       <li>악성 파일은 실행하지 않았다</li>
-      <li>긴급 차단: SKY-PC01 망분리(09:15), 웹 서버 완전 격리(10:25)</li>
      </ul>
     </div>
    </div>
   </div>
-  <p class="p02-src"><b>도구·근거</b>FTK Imager · 수집 묶음 ID는 보고서 부록 B · 시각은 보고서 1.1·1.3</p>
+  <p class="p02-src"><b>도구·근거</b>FTK Imager · 수집 상세와 시각은 보고서 요약·1.1·부록 B</p>
  </section>
 
  <!-- 6 인터뷰 -->
@@ -468,7 +502,7 @@ html:fullscreen #tocb,body:has(#zoomv.on,#pm.on,#gm.on,#ndm.on) #tocb{display:no
 // 파트 파일을 따로 열면 다른 파트의 요소가 없다. 슬라이드 전용 초기화는 요소가 있을 때만 한다.
 const S=[...document.querySelectorAll('.slide')],stage=document.getElementById('stage');
 // TOC는 build.py가 각 파트의 data-title로 채운다: [파일, 파트 이름, [제목…]]. TC는 지금 파트 번호(주소에 .html이 없어도 된다), 합친 파일이면 -1
-const TOC=[["00-opening.html", "시작", ["표지", "목차"]], ["01-company-infra.html", "회사·인프라", ["간지 · 회사", "회사 소개", "팀 소개", "프로젝트 진행", "4주 일정", "인프라 소개", "실제 환경"]], ["02-incident.html", "침해사고 개요", ["간지 · 사고", "피해 한 줄", "침해사고 개요", "분석 대상 7대", "초동대응과 증거 보존", "인터뷰"]], ["03-analysis.html", "분석", ["간지 · 분석", "분석 · 공격 흐름", "분석 · 웹 서버 침투", "분석 · DB 조회", "분석 · 사칭 메일", "분석 · PC 감염 ① 압축파일 실행", "분석 · PC 감염 ② 리버스 셸과 정찰", "분석 · RDP 장악과 도구 반입", "분석 · 계정 탈취", "분석 · 권한 상승", "분석 · 워터링 홀", "분석 · 파일 암호화", "분석 · 타임라인", "분석 · 악성코드", "분석 · 악성코드 ② LiOUGKWO.exe", "분석 · IOC", "분석 · 영향", "분석 · 분석 도구", "공격 영상"]], ["04-response.html", "원인·대응", ["간지 · 대응", "기술적 원인", "관리적 원인", "조치", "재발방지 검증"]], ["05-ai.html", "AI 관제", ["AI 관제 · 표지", "왜 만들었나", "버린 설계 셋 · 네 원칙", "8단계 파이프라인", "로그 수집", "원본 로그 정규화", "AI 판단 프롬프트", "실시간 관제 화면", "분석가에게 넘기기", "이 도구의 자리"]], ["06-closing.html", "마무리", ["마무리"]]],TC=TOC.findIndex(p=>location.pathname.replace(/\.html$/,'').endsWith('/'+p[0].replace(/\.html$/,'')));
+const TOC=[["00-opening.html", "시작", ["표지", "팀 소개", "프로젝트 진행", "4주 일정", "목차"]], ["01-company-infra.html", "회사·인프라", ["간지 · 회사", "회사 소개", "인프라 소개", "실제 환경"]], ["02-incident.html", "침해사고 개요", ["간지 · 사고", "피해 한 줄", "침해사고 개요", "분석 대상 7대", "초동대응과 증거 보존", "인터뷰"]], ["03-analysis.html", "분석", ["간지 · 분석", "분석 · 공격 흐름", "분석 · 웹 서버 침투", "분석 · DB 조회", "분석 · 피싱 메일", "분석 · PC 감염 ① 압축파일 실행", "분석 · PC 감염 ② 리버스 셸과 정찰", "분석 · RDP 장악과 도구 반입", "분석 · 계정 탈취 ① 도메인 정보 수집·반출", "분석 · 계정 탈취 ② Kerberoasting", "분석 · 계정 탈취 ③ 계정 전환과 Mimikatz", "분석 · 권한 상승", "분석 · 워터링 홀", "분석 · 파일 암호화", "분석 · 타임라인", "분석 · 악성코드", "분석 · 악성코드 ② LiOUGKWO.exe", "분석 · IOC", "분석 · 영향", "분석 · 분석 도구", "공격 영상"]], ["04-response.html", "원인·대응", ["간지 · 대응", "기술적 원인 · 웹 서버 침투", "기술적 원인 · 업무 PC 감염", "기술적 원인 · 권한 획득", "기술적 원인 · 확산·암호화", "관리적 원인", "조치", "재발방지 검증", "대응 지침", "유형별 대응 매뉴얼"]], ["05-ai.html", "AI 관제", ["AI 관제 · 표지", "왜 만들었나", "버린 설계 셋 · 네 원칙", "8단계 파이프라인", "로그 수집", "원본 로그 정규화", "AI 판단 프롬프트", "실시간 관제 화면", "사건 집중 분석", "관제탑은 AI, 조종은 사람"]], ["06-closing.html", "마무리", ["마무리"]]],TC=TOC.findIndex(p=>location.pathname.replace(/\.html$/,'').endsWith('/'+p[0].replace(/\.html$/,'')));
 // 발표 전체의 제목 목록. 목차 카드의 GATE 번호와 장수는 이것으로 센다
 const ALL=TC>=0?TOC.flatMap(p=>p[2]):S.map(s=>s.dataset.title);
 // 제목으로 이동. 이 파일에 없으면 그 장이 있는 파트 파일을 연다
@@ -480,7 +514,7 @@ function frags(s){return [...s.querySelectorAll('.f')]}
 const RP=document.getElementById('rpath'),RD=document.getElementById('rdone'),RL=RP?RP.getTotalLength():0,RPL=document.getElementById('rplane'),RSV=document.getElementById('rsvg');
 const RW=[...document.querySelectorAll('.leg2')].map((c,k)=>{const cx=(k+.5)/document.querySelectorAll('.leg2').length*1112;let best=0,bd=1e9;for(let L=0;L<=RL;L+=2){const d=Math.abs(RP.getPointAtLength(L).x-cx);if(d<bd){bd=d;best=L}}return best});
 if(RP)document.getElementById('rwps').innerHTML=RW.map((L,k)=>{const p=RP.getPointAtLength(L);return `<div class="rwp ${k===1?'r':''}" style="left:${p.x/1112*100}%;top:${p.y}px">${String(k*2+1).padStart(2,'0')}</div>`}).join('');
-document.querySelectorAll('.leg2').forEach((c,k)=>{const t=ALL.indexOf(c.dataset.go);const ds=[...document.querySelectorAll('.leg2')].map(x=>ALL.indexOf(x.dataset.go)),e2=(k<ds.length-1?ds[k+1]:ALL.length)-1+1,P=v=>String(v).padStart(2,'0');c.querySelector('.lf span').textContent=`GATE ${P(t+1)} – ${P(e2)} · ${e2-t}장`;c.querySelector('.gt').textContent='바로 가기 →';
+document.querySelectorAll('.leg2').forEach((c,k)=>{const t=ALL.indexOf(c.dataset.go);const ds=[...document.querySelectorAll('.leg2')].map(x=>ALL.indexOf(x.dataset.go)),e2=(k<ds.length-1?ds[k+1]:ALL.indexOf('마무리')),P=v=>String(v).padStart(2,'0');c.querySelector('.lf span').textContent=`GATE ${P(t+1)} – ${P(e2)} · ${e2-t}장`;c.querySelector('.gt').textContent='→';
  c.addEventListener('click',e=>{e.stopPropagation();goTitle(c.dataset.go)})});
 if(RD)RD.style.strokeDasharray=RL;let RCUR=0,RA=0;
 function rpos(L){const w=RSV.getBoundingClientRect().width/1112||1,p=RP.getPointAtLength(L),q=RP.getPointAtLength(Math.min(RL,L+3)),a=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;
@@ -508,7 +542,7 @@ function show(){
  if(s.dataset.title==='인프라 소개')infMode(step>3?0:step);
  if(s.dataset.title==='로그 수집'&&typeof cmRender==='function'){const v=step>=1?'r4':'n12';if(CMV!==v){CMV=v;cmRender()}}
  if(s.dataset.title==='원본 로그 정규화'&&typeof jstep==='function')jstep(Math.min(step,3));
- if(s.dataset.title==='목차')rfly(Math.min(step,4)-1);
+ if(s.dataset.title==='목차')rfly(Math.min(step,RW.length)-1);
  history.replaceState(null,'','#'+(i+1));
 }
 function go(d){
